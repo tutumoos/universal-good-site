@@ -41,7 +41,10 @@ figure{overflow:hidden;background:#111}
 .large{font:500 15px/18px var(--sans);letter-spacing:.02em;text-transform:uppercase}   /* Large */
 .cap{font:400 11px/1.3 var(--sans);text-transform:uppercase}                             /* CAP small case */
 .meta{font:500 11px/13px var(--sans);text-transform:uppercase}
-.section{font:400 34px/40px var(--display)}                                               /* Section Desktop */
+.section{position:relative;font:400 34px/40px var(--display)}                                               /* Section Desktop */
+.tw{display:inline-block;height:1em;vertical-align:-.22em;overflow:visible;fill:currentColor}         /* a title word drawn as a shape */
+.tw.lead{margin-left:calc(420em/2048)}   /* space after a mobile-only line break */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .body{font:400 15px/1.5 var(--sans);color:var(--text-2)}                                  /* Body */
 .body.primary{color:var(--text)}
 .muted{color:var(--muted)}.sec{color:var(--text-2)}
@@ -100,8 +103,7 @@ main{position:relative;min-height:100vh}
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,593px) 343px;grid-template-areas:"a p" "b p";grid-template-rows:auto 1fr;column-gap:40px;justify-content:space-between;align-items:start;padding-top:133px;max-width:1342px}
 .about .ab-a{grid-area:a}.about .ab-b{grid-area:b}.about .portrait{grid-area:p;margin-top:9px;aspect-ratio:343/511}
-.about h1,.about h2{display:flex;align-items:flex-start;gap:12px}
-.about .cjk{height:21px;width:auto;margin-top:9px;flex:none}
+.about .cjk{display:inline-block;height:.655em;width:auto;margin-left:12px;vertical-align:baseline} /* .655em = height of the title's capitals */
 .about .body{margin-top:25px}
 .about .tutu{margin-top:64px}
 .about .certs{margin-top:40px}
@@ -237,9 +239,8 @@ main figure img,.home .m-cover{cursor:zoom-in}
   .about .portrait{margin:40px 0 48px}
   .about .tutu{margin-top:0}
   .about .certs{font-size:11px;line-height:1.3;margin-top:96px}
-  .about h1 .cjk{margin-top:39px}
-  .about h2 .cjk{margin-top:7px}
   .m-br{display:inline}
+  .tw.lead{margin-left:0}
 
   .svc .label{font:500 11px/13px var(--sans)}
   .svc .hl{margin-top:19px}
@@ -289,6 +290,7 @@ main figure img,.home .m-cover{cursor:zoom-in}
   <div class="card" role="dialog" aria-modal="true" aria-labelledby="cardTitle" id="card"></div>
 </div>
 
+<script src="titles.js?v=1"></script>
 <script>
 const IG='https://www.instagram.com/universalgood.ikebana',TT='https://www.tiktok.com/@universalgoodikebana',YT='https://www.youtube.com/@universalgood.ikebana',MAIL='hallo@universalgood.de';
 /* photos: [file, desktop column, desktop row, flags]  flags: w = wide on desktop, mw = wide on mobile, m = mobile only */
@@ -380,7 +382,7 @@ const home=()=>`<section class="home">
 </section>`;
 const about=()=>`<section class="page about">
   <div class="ab-a">
-    <h1 class="section"><span>About<br class="m-br"> Universal Good</span><img class="cjk" src="img/cjk-wanwu.svg" alt="万物向美"></h1>
+    <h1 class="section"><span>About<br class="m-br"> Universal Good</span><img class="cjk" src="img/cjk-wanwu.svg?v=2" alt="万物向美"></h1>
     <div class="body">
       <p>A floral design studio founded in Berlin in 2026 by Tutu.</p>
       <p>Tutu believes arranging can give flowers a second life, beyond their transient beauty as decoration only.</p>
@@ -389,7 +391,7 @@ const about=()=>`<section class="page about">
     </div>
   </div>
   <div class="ab-b">
-    <h2 class="section tutu"><span>About Tutu</span><img class="cjk" src="img/cjk-tutu.svg" alt="土土"></h2>
+    <h2 class="section tutu"><span>About Tutu</span><img class="cjk" src="img/cjk-tutu.svg?v=2" alt="土土"></h2>
     <div class="body">
       <p>Tutu, my childhood name, means earth.</p>
       <p>I believe we can live a second life, even after decades on a default path.</p>
@@ -482,6 +484,25 @@ const menuEl=document.getElementById('menu'),menuBtn=document.getElementById('me
 function closeMenu(){menuEl.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');document.body.style.overflow=''}
 menuBtn.onclick=()=>{menuEl.classList.add('open');menuBtn.setAttribute('aria-expanded','true');document.body.style.overflow='hidden'};
 menuEl.addEventListener('click',e=>{if(e.target.closest('a')||e.target.id==='menuClose')closeMenu()});
+
+/* titles: swap each word for its vector shape (titles.js); words without one stay as text */
+function drawTitles(){
+  document.querySelectorAll('.section:not([data-drawn])').forEach(h=>{
+    h.dataset.drawn='';
+    const tw=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),nodes=[];
+    while(tw.nextNode())nodes.push(tw.currentNode);
+    nodes.forEach(n=>{
+      const ws=n.data.trim().split(/\s+/);
+      if(!n.data.trim()||!ws.every(w=>Object.hasOwn(TITLE_WORDS,w)))return;
+      const sr=document.createElement('span');sr.className='sr';sr.textContent=n.data;
+      const art=document.createElement('span');art.setAttribute('aria-hidden','true');
+      art.innerHTML=ws.map((w,i)=>{const [a,d]=TITLE_WORDS[w];
+        return `<svg class="tw${i===0&&/^\s/.test(n.data)&&n.previousSibling?' lead':''}" viewBox="0 -1597 ${a} 2048" style="width:${a/2048}em${i<ws.length-1?`;margin-right:${TITLE_SPACE/2048}em`:''}"><path d="${d}"/></svg>`}).join('<wbr>');
+      n.replaceWith(sr,art);
+    });
+  });
+}
+new MutationObserver(drawTitles).observe(document.body,{childList:true,subtree:true});
 
 /* router */
 const app=document.getElementById('app'),side=document.getElementById('side'),topNav=document.getElementById('topnav');
