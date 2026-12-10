@@ -3,209 +3,259 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Universal Good — Sogetsu Ikebana, Berlin</title>
+<title>Universal Good — Floral Design, Sogetsu Ikebana</title>
+<meta name="description" content="Floral Design, Sogetsu Ikebana">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Universal Good">
+<meta property="og:title" content="Universal Good — Floral Design, Sogetsu Ikebana">
+<meta property="og:description" content="Floral Design, Sogetsu Ikebana">
+<meta property="og:url" content="https://universalgood.de/">
+<meta property="og:image" content="https://universalgood.de/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="uni VERSAL good.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://universalgood.de/img/og-image.png">
 <link rel="icon" href="img/favicon.png">
-<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&amp;display=swap">
+<link rel="stylesheet" href="fonts/fonts.css?v=4">
 <style>
 :root{
-  --bg:#000;--raised:#141414;--line:#2a2a2a;
-  --text:#edede8;--text-2:#b5b5b0;--muted:#8a8a85;
+  --bg:#000;--line:#2a2a2a;
+  --text:#edede8;--text-2:#b5b5b0;--muted:#8a8a85;--link:#2f7bff;
+  --display:'Tamil MN','Cormorant Garamond',Georgia,serif;
   --serif:'Cormorant Garamond',Georgia,serif;
-  --sans:'Inter',system-ui,sans-serif;
-  --mono:'DM Mono',ui-monospace,monospace;
-  --cjk:'Songti SC','Noto Serif SC','STSong',serif;
+  --sans:'Switzer',system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
-body{font:400 17px/1.5 var(--sans);min-height:100vh}
+body{font:400 15px/1.5 var(--sans);min-height:100vh}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left;text-transform:inherit;letter-spacing:inherit}
 img,video{display:block;width:100%;height:100%;object-fit:cover}
+figure{overflow:hidden;background:#111}
 
-/* type */
-.label{font:500 12px/1.2 var(--sans);letter-spacing:.02em;text-transform:uppercase}
-.label-l{font:500 13px/18px var(--sans);letter-spacing:.02em;text-transform:uppercase}
-.title{font:500 34px/41px var(--serif);letter-spacing:.02em;text-transform:uppercase}
-.section{font:500 28px/34px var(--serif)}
-.body{font:400 17px/1.5 var(--sans);color:var(--text-2)}
-.body p+p{margin-top:8px}
-.mono{font:400 11px/1.45 var(--mono);color:var(--muted)}
-.mono-12{font:400 12px/1.45 var(--mono);color:var(--muted)}
-.muted{color:var(--muted)}
-.cjk{white-space:nowrap;font-family:var(--cjk);font-weight:400;letter-spacing:0;text-transform:none}
+/* type (Figma text styles) */
+.large{font:500 15px/18px var(--sans);letter-spacing:.02em;text-transform:uppercase}   /* Large */
+.cap{font:400 11px/1.3 var(--sans);text-transform:uppercase}                             /* CAP small case */
+.meta{font:500 11px/13px var(--sans);text-transform:uppercase}
+.section{font:400 34px/40px var(--display)}                                               /* Section Desktop */
+.body{font:400 15px/1.5 var(--sans);color:var(--text-2)}                                  /* Body */
+.body.primary{color:var(--text)}
+.muted{color:var(--muted)}.sec{color:var(--text-2)}
+.lnk{color:var(--link);text-decoration:underline;text-underline-offset:3px}
 .u{text-decoration:underline;text-underline-offset:3px}
 
-/* chrome: desktop */
+/* desktop chrome */
 .logo{position:fixed;left:29px;top:22px;z-index:20;width:82px}
 .logo img{height:auto}
-.side{position:fixed;left:29px;top:149px;z-index:20;width:240px}
+.side{position:fixed;left:29px;top:123px;z-index:20;width:240px}
 .side ul{list-style:none}
-.side li{margin-bottom:8px}
-.side a{display:inline-flex;align-items:center;gap:18px;position:relative;color:var(--text);opacity:.92}
-.side a:hover{opacity:1}
-.side .sw{width:8px;height:8px;background:#fff;flex:none}
-.side a.on::after{content:"";position:absolute;left:26px;bottom:-4px;width:27px;height:1px;background:var(--text)}
+.side li{height:26px}
+.side a,.side button{display:inline-flex;align-items:center;gap:18px;color:var(--text-2)}
+.side a:hover,.side button:hover,.side .on{color:var(--text)}
+.side .sw{width:8px;height:8px;background:var(--text-2);flex:none}
+.side .on .sw{background:var(--text)}
 .side .pages{margin-top:24px}
-.side .pages a{color:var(--text-2)}
-.side .pages a.on{color:var(--text)}
-.side .pages a.on::after{left:0}
+.topnav{position:fixed;top:24px;right:23px;z-index:20;display:flex;gap:22px;color:#fff}
+.foot{position:absolute;left:28px;bottom:40px;color:var(--text-2)}
+.foot a{display:block;line-height:13px}
+.foot .soc a+a{margin-top:7px}
+.foot .leg{display:flex;gap:30px;margin-top:24px}
+.foot a:hover{color:var(--text)}
 
-.topnav{position:fixed;top:24px;right:30px;z-index:20;display:flex;gap:28px}
-.topnav a{opacity:.92}.topnav a:hover{opacity:1}
+main{position:relative;min-height:100vh}
+.page{padding:150px 29px 155px 308px}
 
-/* page shell */
-main{min-height:100vh}
-.page{padding:150px 29px 0 308px;max-width:1440px}
-.foot{margin:155px 29px 0 29px;padding:40px 11px 52px;border-top:1px solid var(--line);max-width:1382px}
-.foot .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-.foot .cols a,.foot .cols span{display:block;margin-bottom:8px}
-.foot .copy{margin-top:56px}
+/* series: 3-column photo grid, statement in column 1 row 1 */
+.series{padding:40px 19px 155px 362px;display:grid;grid-template-columns:repeat(3,minmax(0,343px));gap:15px;align-items:start}
+.series .stmt{grid-column:1;grid-row:1;padding-top:97px}
+.series .stmt .meta{margin-top:6px}
+.series .stmt .body{margin-top:41px}
+.series figure{aspect-ratio:343/480}
+.series figure.wide{grid-column-end:span 2;aspect-ratio:701/480}
+.series .m-only{display:none}
 
-/* series */
-.series{display:grid;grid-template-columns:384px 1fr;gap:28px;padding-top:0}
-.series .stmt{position:sticky;top:150px;align-self:start;padding-top:4px}
-.series .stmt.long{position:static}
-.series .meta{margin-top:8px}
-.series .stmt .body{margin-top:32px}
-.series .stmt .body p+p{margin-top:24px}
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,343px));gap:15px;margin-top:-110px}
-.gallery figure{aspect-ratio:343/480;background:var(--raised);overflow:hidden}
-.gallery figure.wide{grid-column:span 2;aspect-ratio:686/480}
-.async-head .kicker{font:500 30px/1.1 var(--serif)}
-.async-head .big{font:500 100px/.95 var(--serif);margin-top:4px}
-.async-body h3{font:500 12px/1.2 var(--sans);letter-spacing:.02em;text-transform:uppercase;color:var(--text);margin:28px 0 8px}
-.async-body p{margin-top:0}
-.async-body a{text-decoration:underline;text-underline-offset:3px}
-.async-body ul{list-style:none}
-.async-body li{margin-bottom:6px}
+/* async */
+.async{padding:114px 19px 155px 308px;display:grid;grid-template-columns:minmax(0,765px) 328px;column-gap:24px;align-items:start}
+.async .txt{grid-column:1;grid-row:1}
+.async .ttl{width:224px}
+.async .art{grid-column:2;grid-row:1;margin-top:-40px;background:none;aspect-ratio:328/449}
+.async .art img{object-fit:contain}
+.async h2{margin-top:30px}
+.async .body p{margin-top:0}
+.async h3{font:500 15px/18px var(--sans);letter-spacing:.02em;text-transform:uppercase;color:var(--text);margin:44px 0 16px}
+.async .yt{margin-top:28px}
+.async ul{list-style:none}
 
 /* home */
 .home{position:relative;height:100vh;min-height:640px;overflow:hidden}
 .home .hero{position:absolute;left:0;right:0;top:97px;height:min(809px,calc(100vh - 215px))}
-.home .tag{position:absolute;left:65%;top:calc(97px + 47%);font:500 34px/41px var(--serif);letter-spacing:.02em;text-transform:uppercase;z-index:2}
-.home .cap{position:absolute;left:36px;bottom:24px}
-.home .m-cover{display:none}
+.home .tag{position:absolute;left:73.6%;top:calc(97px + min(809px,calc(100vh - 215px)) * .668);width:264px;z-index:2}
+.home .cap{position:absolute;left:36px;bottom:21px;color:var(--text-2)}
+.home .m-cover,.home .m-tag{display:none}
 
 /* about */
-.about{display:grid;grid-template-columns:minmax(0,593px) 343px;grid-template-areas:"a p" "b p";grid-template-rows:auto 1fr;justify-content:space-between;align-items:start}
-.about .ab-a{grid-area:a}.about .ab-b{grid-area:b}.about .portrait{grid-area:p}
-.about .title{display:flex;align-items:baseline;gap:12px}
-.about .title .cjk{font-size:32px}
-.about .body{margin-top:24px}
-.about .body p+p{margin-top:12px}
+.about{display:grid;grid-template-columns:minmax(0,593px) 343px;grid-template-areas:"a p" "b p";grid-template-rows:auto 1fr;column-gap:40px;justify-content:space-between;align-items:start;padding-top:133px;max-width:1342px}
+.about .ab-a{grid-area:a}.about .ab-b{grid-area:b}.about .portrait{grid-area:p;margin-top:9px;aspect-ratio:343/511}
+.about h1,.about h2{display:flex;align-items:flex-start;gap:12px}
+.about .cjk{height:21px;width:auto;margin-top:9px;flex:none}
+.about .body{margin-top:25px}
 .about .tutu{margin-top:64px}
 .about .certs{margin-top:40px}
-.about .portrait{aspect-ratio:343/511}
 
 /* services */
-.svc{}
-.svc .hl{font:500 46px/1.2 var(--serif);margin-top:20px;max-width:640px}
-.svc .block{margin-top:96px}
-.svc .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:37px;margin-top:20px}
-.svc .row3 figure{aspect-ratio:343/440;background:var(--raised);overflow:hidden;margin-bottom:50px}
-.svc .row3 h3{margin-bottom:12px}
-.svc .price{font:500 72px/1 var(--serif);margin:10px 0 18px}
-.opts div{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);color:var(--text-2)}
-.opts div:last-child{border-bottom:1px solid var(--line)}
-.svc .example{margin-top:48px}
+.svc .hl{margin-top:31px;max-width:960px}
+.svc .how{margin-top:47px}
+.svc .row3{display:grid;grid-template-columns:repeat(3,minmax(0,343px));column-gap:37px;margin-top:14px}
+.svc .row3 figure{aspect-ratio:343/440;margin-bottom:50px}
+.svc .row3 .body{margin-top:6px;max-width:323px}
+.svc .pricing{margin-top:126px}
+.svc .price{font:500 72px/1 var(--serif);margin:2px 0 22px}
+.opts{margin-top:63px;max-width:343px}
+.opts div{display:flex;justify-content:space-between;height:47px;color:var(--text-2)}
+.opts div span+span{color:var(--text)}
+.svc .opts-wrap .body{margin-top:6px}
+.svc .example{margin-top:56px;color:var(--text-2);text-transform:none}
 .cta{display:none}
 
 /* legal */
 .legal>*{max-width:560px}
-.legal .sub{margin-top:8px}
-.legal .sec{margin-top:36px}
-.legal .sec:first-of-type{margin-top:48px}
-.legal h2{margin-bottom:10px;color:var(--text)}
-.legal .body p{white-space:pre-line}
+.legal .sub{margin-top:9px}
+.legal .blk{margin-top:36px}
+.legal .blk:first-of-type{margin-top:48px}
+.legal .blk .body{margin-top:10px;white-space:pre-line}
 .legal .stand{margin-top:40px}
 
-/* modal */
+/* contact card */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:50;display:none;align-items:center;justify-content:center;padding:20px}
 .scrim.open{display:flex}
-.card{width:560px;max-width:100%;background:var(--raised);border:1px solid var(--line);padding:29px 41px 34px}
-.card .hd{display:flex;justify-content:space-between;margin-bottom:34px}
-.card label{display:block;margin-bottom:8px;color:var(--muted)}
-.card input,.card textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--text);font:400 17px/1.5 var(--sans);padding:4px 0 10px;outline:none;resize:none}
-.card input:focus,.card textarea:focus{border-color:var(--text-2)}
-.card textarea{height:120px}
-.card .f+.f{margin-top:30px}
-.card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:34px;gap:16px}
-.btn{border:1px solid var(--text);padding:12px 18px}
-.btn:hover{background:var(--text);color:#000}
-.card .err{color:#e6a0a0;font-size:13px;margin-top:8px;display:none}
-.card .thanks{font:500 28px/34px var(--serif);margin:12px 0 10px}
+.card{width:560px;max-width:100%;background:#000;border:1px solid var(--line);padding:28px 40px 40px}
+.card h2{margin-bottom:20px}
+.card label{display:block}
+.card .fld{padding-top:24px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.card input{width:100%;background:transparent;border:0;color:var(--text);font:400 15px/1.5 var(--sans);margin-top:8px;outline:none}
+.card input::placeholder{color:var(--muted)}
+.card .msg{margin-top:20px}
+.card textarea{display:block;width:100%;height:141px;margin-top:11px;background:transparent;border:.5px solid var(--text);color:var(--text);font:400 15px/1.5 var(--sans);padding:10px 12px;outline:none;resize:none}
+.card .act{display:flex;align-items:center;gap:42px;margin-top:20px}
+.card .act .mail{flex:1;color:var(--text);font:400 11px/1.3 var(--sans)}
+.card .btns{display:flex;gap:42px}
+.btn{font:500 11px/13px var(--sans);text-transform:uppercase;padding:14px 28px;border:1px solid var(--line)}
+.btn:hover{border-color:var(--text-2)}
+.btn.fill{background:var(--text);color:#000;border-color:var(--text)}
+.btn.fill:hover{background:#fff}
+.card .err{color:#e6a0a0;font-size:13px;margin-top:6px;display:none}
+.card .reply-body{margin:12px 0 32px}
+.card .note{margin-top:20px;color:var(--muted)}
+
+/* photo viewer: tap a photo to see it whole, tap again to go back */
+main figure img,.home .m-cover{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:60;background:#000;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lb.open{display:flex}
+.lb img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
 
 /* mobile chrome */
 .mhead,.menu{display:none}
 .m-br{display:none}
 
 @media (max-width:860px){
-  body{font-size:17px}
   .logo,.side,.topnav,.foot{display:none}
-  .mhead{display:flex;justify-content:space-between;align-items:flex-start;position:sticky;top:0;z-index:30;background:var(--bg);padding:16px 20px 12px}
+  .section{font-size:24px;line-height:30px}
+  .mhead{display:flex;justify-content:space-between;align-items:flex-start;position:fixed;top:0;left:0;right:0;height:72px;z-index:30;background:var(--bg);padding:12px 20px 0}
   .mhead .lg{width:55px}.mhead .lg img{height:auto}
-  .mhead button{padding-top:6px}
-  .menu{position:fixed;inset:0;z-index:40;background:var(--bg);padding:16px 20px 32px;overflow:auto;flex-direction:column}
+  .mhead button{padding-top:15px;color:var(--text-2)}
+  main{padding-top:72px}
+  .menu{position:fixed;inset:0;z-index:40;background:var(--bg);padding:12px 20px 34px;overflow:auto;flex-direction:column}
   .menu.open{display:flex}
-  .menu .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:56px}
-  .menu .top .lg{width:55px}
-  .menu .grp{margin-bottom:14px;color:var(--muted)}
+  .menu .top{display:flex;justify-content:space-between;align-items:flex-start;height:100px}
+  .menu .top .lg{width:55px}.menu .top .lg img{height:auto}
+  .menu .top button{padding-top:15px;color:var(--text)}
   .menu ul{list-style:none}
-  .menu .work a{display:flex;align-items:center;gap:12px;padding-left:16px;font:500 20px/26px var(--serif);margin-bottom:6px}
-  .menu .work .sw{width:6px;height:6px;background:#fff}
-  .menu .rule{height:1px;background:var(--line);margin:28px 0}
-  .menu .main a{display:block;font:500 28px/34px var(--serif);margin-bottom:10px}
-  .menu .bottom{margin-top:auto;padding-top:48px;display:flex;flex-direction:column;gap:14px}
-  .menu .bottom .row{display:flex;gap:20px}
+  .menu li{height:26px;display:flex;align-items:center}
+  .menu a,.menu button.lk{color:var(--text-2);display:inline-flex;align-items:center;gap:18px}
+  .menu .on{color:var(--text)}
+  .menu .sw{width:8px;height:8px;background:var(--text-2);flex:none}
+  .menu .on .sw{background:var(--text)}
+  .menu .pages{margin-top:24px}
+  .menu .bottom{margin-top:auto;padding-top:48px;display:flex;flex-direction:column;gap:19px}
+  .menu .bottom .row{display:flex;gap:30px}
 
-  .page{padding:24px 20px 64px}
-  .series{grid-template-columns:1fr;gap:28px}
-  .series .stmt{position:static}
-  .series .stmt .body{margin-top:20px}
-  .gallery{margin-top:0;grid-template-columns:repeat(2,1fr);gap:9px 10px}
-  .async-head .big{font-size:72px}
+  .page{padding:40px 20px 64px}
+  .series{padding:40px 20px 64px;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 10px}
+  .series .stmt{grid-column:1 / -1;grid-row:auto;padding:0 0 36px}
+  .series .stmt .meta{margin-top:17px}
+  .series .stmt .body{margin-top:41px}
+  .series figure{grid-column:auto !important;grid-row:auto !important;aspect-ratio:170/238}
+  .series figure.wide,.series figure.m-wide{grid-column:1 / -1 !important;aspect-ratio:350/245}
+  .series figure.d-only{display:none}
+  .series .m-only{display:block}
 
-  .home{height:auto;min-height:calc(100vh - 76px);display:flex;flex-direction:column;align-items:center;padding:0 0 40px}
-  .home .hero,.home .cap{display:none}
-  .home .m-cover{display:block;width:260px;aspect-ratio:260/463;margin-top:-16px}
-  .home .tag{position:static;font-size:20px;line-height:24px;text-align:left;margin-top:17px}
+  .async{display:block;position:relative;padding:24px 20px 64px}
+  .async .ttl{width:224px;margin-left:6px;position:relative;z-index:1}
+  .async .art{position:absolute;right:7px;top:4px;width:170px;margin:0}
+  .async h2{margin-top:112px}
+  .async h3{margin:36px 0 12px}
 
-  .about{grid-template-columns:1fr;grid-template-areas:"a" "p" "b";gap:40px}
+  .home{height:auto;min-height:calc(100vh - 72px);display:flex;flex-direction:column;align-items:center;padding:0 0 40px}
+  .home .hero,.home .cap,.home .tag{display:none}
+  .home .m-cover{display:block;width:260px;aspect-ratio:260/463;margin-top:-12px}
+  .home .m-tag{display:block;width:191px;margin-top:31px}
+
+  .about{display:flex;flex-direction:column;padding-top:43px}
+  .about .portrait{order:1}.about .ab-b{order:2}
+  .about .portrait{margin:40px 0 48px}
   .about .tutu{margin-top:0}
+  .about .certs{font-size:11px;line-height:1.3;margin-top:96px}
+  .about h1 .cjk{margin-top:39px}
+  .about h2 .cjk{margin-top:7px}
   .m-br{display:inline}
-  .about .title{justify-content:space-between;align-items:flex-start}
-  .svc .how .row3>div{grid-template-columns:1fr 1fr !important}
 
-  .svc .hl{font-size:28px;line-height:34px}
-  .svc .block{margin-top:44px}
-  .svc .row3{grid-template-columns:1fr;gap:32px}
-  .svc .how .row3>div{display:grid;grid-template-columns:164px 170px;gap:16px;align-items:start}
-  .svc .how .row3 figure{order:2;margin:0;aspect-ratio:170/218}
-  .svc .price{font-size:56px}
-  .cta{display:inline-block;margin-top:48px}
-  .card{padding:20px}
-  .card .ft{flex-direction:column-reverse;align-items:stretch}
-  .card .ft .btn{text-align:center}
+  .svc .label{font:500 11px/13px var(--sans)}
+  .svc .hl{margin-top:19px}
+  .svc .how{margin-top:28px}
+  .svc .row3{display:block;margin-top:17px}
+  .svc .how .row3>div{display:grid;grid-template-columns:minmax(0,164px) minmax(0,170px);grid-template-rows:auto 1fr;justify-content:space-between;margin-bottom:32px}
+  .svc .how .row3 figure{grid-column:2;grid-row:1 / span 2;margin:0;aspect-ratio:170/218}
+  .svc .how .row3 .section{grid-column:1}
+  .svc .how .row3 .body{grid-column:1;margin-top:20px}
+  .svc .pricing{margin-top:32px}
+  .svc .pricing .row3>div{margin-bottom:44px}
+  .svc .price-row{display:flex;align-items:flex-end;gap:12px}
+  .svc .price{font-size:56px;margin:12px 0 0}
+  .svc .price-row .large{margin-bottom:6px}
+  .opts{max-width:none;margin-top:32px}
+  .svc .example{margin-top:8px}
+  .cta{display:inline-block;margin-top:70px}
+
+  .scrim{align-items:flex-end;padding:0}
+  .card{width:100%;border-width:1px 0 0;padding:28px 20px 40px}
+  .card .act{flex-direction:column;align-items:flex-start;gap:16px}
+  .card .btns{gap:12px;order:-1}
 }
 </style>
 </head>
 <body>
 
 <!-- desktop chrome -->
-<a class="logo" href="#/" aria-label="Universal Good, home"><img src="img/logo.png" alt="uni VERSAL good."></a>
+<a class="logo" href="#/" aria-label="Universal Good, home"><img src="img/logo.svg" alt="uni VERSAL good."></a>
 <nav class="side" id="side" aria-label="Main"></nav>
-<nav class="topnav label-l" id="topnav" aria-label="Main">
-  <a href="#/comparison">Work</a><a href="#/services">Services</a><a href="#/about">About</a><a href="#/about">Contact</a>
+<nav class="topnav large" id="topnav" aria-label="Main">
+  <a href="#/comparison">Work</a><a href="#/services">Services</a><a href="#/about">About</a><button class="contact-open">Contact</button>
 </nav>
 
 <!-- mobile chrome -->
 <header class="mhead">
-  <a class="lg" href="#/" aria-label="Universal Good, home"><img src="img/logo.png" alt="uni VERSAL good."></a>
-  <button class="label-l" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="lg" href="#/" aria-label="Universal Good, home"><img src="img/logo.svg" alt="uni VERSAL good."></a>
+  <button class="cap" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
-<div class="menu" id="menu" role="dialog" aria-label="Menu"></div>
+<div class="menu cap" id="menu" role="dialog" aria-label="Menu"></div>
 
 <main id="app"></main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo"><img alt=""></div>
 
 <div class="scrim" id="scrim" aria-hidden="true">
   <div class="card" role="dialog" aria-modal="true" aria-labelledby="cardTitle" id="card"></div>
@@ -213,56 +263,69 @@ main{min-height:100vh}
 
 <script>
 const IG='https://www.instagram.com/universalgood.ikebana',TT='https://www.tiktok.com/@universalgoodikebana',YT='https://www.youtube.com/@universalgood.ikebana',MAIL='hallo@universalgood.de';
-const img=(f,wide)=>({f,wide});
+/* photos: [file, desktop column, desktop row, flags]  flags: w = wide on desktop, mw = wide on mobile, m = mobile only */
 const S=[
- {id:'comparison',t:'Comparison',meta:'Ikebana · Sogetsu · 2026',body:['Same material, different vessel.<br>Same material, same vessel.<br>Same material, different form.'],imgs:[1,2,3,4,5,6].map(i=>img(`comparison-0${i}.jpg`))},
- {id:'fengtu',t:'Fengtu',meta:'Ikebana · Sogetsu · 2026',body:['From my hometown. A farmer chopped it down in the early morning.'],imgs:[1,2,3,4].map(i=>img(`fengtu-0${i}.jpg`))},
- {id:'unconventional',t:'Unconventional',meta:'Ikebana · Sogetsu · 2026',body:['I found this lilac wrapping paper: like nets, like a dress, like soil.'],imgs:[1,2,3,4].map(i=>img(`unconventional-0${i}.jpg`))},
- {id:'red',t:'Red',meta:'Ikebana · Sogetsu · 2026',body:['Five arrangements made in front of one red painting, on a red coffee table. The colour stays the same; the branches, vessels and empty space around them change.','In Sogetsu, anything can become material and any place can hold an arrangement. Here the painting is the constant, so each piece becomes a study of line against a single field of colour.'],imgs:[1,2,3,4,5,6].map(i=>img(`red-0${i}.jpg`))},
- {id:'home-foraged',t:'Home Foraged',meta:'Ikebana · Sogetsu · 2026',body:["I foraged branches in the park and paired them with supermarket flowers. It's a practice of not choosing. Each ikebana in front of my radiator has a different vibe."],imgs:[1,2,3,4,5,6,7,8].map(i=>img(`home-foraged-0${i}.jpg`))},
- {id:'special-theme',t:'Special Theme',meta:'Ikebana · Sogetsu · 2026',body:['Made for a festival celebrating longevity.'],imgs:[img('special-theme-01.jpg',1),img('special-theme-02.jpg'),img('special-theme-03.jpg')]},
- {id:'line-study',t:'Line Study',meta:'Ikebana · Sogetsu · 2026',body:['A study of line. I tried to tell a story.'],imgs:[1,2,3,4].map(i=>img(`line-study-0${i}.jpg`))},
- {id:'ikenobo',t:'Ikenobo',meta:'Ikebana · Ikenobo · 2026',body:['Practising Ikenobo freestyle.'],imgs:[img('ikebono-01.jpg',1),img('ikebono-02.jpg',1),img('ikebono-03.jpg'),img('ikebono-04.jpg')]},
- {id:'nagel-stoff',t:'Nagel Stoff',meta:'Ikebana · Sogetsu · 2026',body:['Thrifted this 1970 Nagel Stoff on Vinted.'],imgs:[1,2,3,4,5,6].map(i=>img(`nagel-stoff-0${i}.jpg`))},
- {id:'async',t:'async',async:true,imgs:[img('async-01.jpg'),img('async-02.jpg'),img('async-03.jpg',1),img('async-04.jpg',1),img('async-05.jpg',1),img('async-06.jpg'),img('async-07.jpg'),img('async-08.jpg',1),img('async-09.jpg'),img('async-10.jpg'),img('async-11.jpg',1),img('async-12.jpg',1),img('async-13.jpg',1)]}
+ {id:'comparison',t:'Comparison',meta:'Ikebana · Sogetsu · 2026',body:'Same material, different vessel.<br>Same material, same vessel.<br>Same material, different form.',
+  imgs:[['comparison-01',2,1],['comparison-02',3,1],['comparison-05',1,2],['comparison-03',2,2],['comparison-04',3,2],['comparison-06',0,0,'m']]},
+ {id:'fengtu',t:'Fengtu',meta:'Ikebana · Sogetsu · 2026',body:'From my hometown. A farmer chopped it down in the early morning.',
+  imgs:[['fengtu-01',2,1],['fengtu-02',3,1],['fengtu-03',2,2],['fengtu-04',3,2]]},
+ {id:'unconventional',t:'Unconventional',meta:'Ikebana · Sogetsu · 2026',body:'I found this lilac wrapping paper: like nets, like a dress, like soil.',
+  imgs:[['unconventional-01',2,1],['unconventional-02',3,1],['unconventional-03',2,2],['unconventional-04',3,2]]},
+ {id:'red',t:'Red',meta:'Ikebana · Sogetsu · 2026',body:'Five arrangements made in front of one red painting, on a red coffee table. The colour stays the same; the branches, vessels and empty space around them change.',
+  imgs:[['red-01',2,1],['red-02',3,1],['red-05',1,2],['red-03',2,2],['red-04',3,2],['red-06',0,0,'m']]},
+ {id:'home-foraged',t:'Home Foraged',meta:'Ikebana · Sogetsu · 2026',body:"I foraged branches in the park and paired them with flowers discounted in supermarket. It's a practice of not choosing. Each ikebana in front of my radiator has a different vibe.",
+  imgs:[['home-foraged-01',2,1],['home-foraged-02',3,1],['home-foraged-05',1,2],['home-foraged-03',2,2],['home-foraged-04',3,2],['home-foraged-07',1,3],['home-foraged-08',2,3],['home-foraged-06',3,3]]},
+ {id:'special-theme',t:'Special Theme',meta:'Ikebana · Sogetsu · 2026',body:'Made for a festival celebrating longevity.',
+  imgs:[['special-theme-01',2,1,'w mw'],['special-theme-02',2,2],['special-theme-03',3,2]]},
+ {id:'line-study',t:'Line Study',meta:'Ikebana · Sogetsu · 2026',body:'A study of line. I tried to tell a story.',
+  imgs:[['line-study-01',2,1],['line-study-02',3,1],['line-study-03',2,2],['line-study-04',3,2]]},
+ {id:'ikenobo',t:'Ikenobo',meta:'Ikebana · Ikenobo · 2026',body:'Practising Ikenobo freestyle.',
+  imgs:[['ikebono-01',2,1,'w mw'],['ikebono-02',2,2,'w mw'],['ikebono-03',1,2,'d']]},
+ {id:'nagel-stoff',t:'Nagel Stoff',meta:'Photography · 2026',body:'Thrifted this 1970 Nagel Stoff on Vinted.',
+  imgs:[['nagel-stoff-01',2,1],['nagel-stoff-04',3,1],['nagel-stoff-05',1,2,'d'],['nagel-stoff-03',3,2],['nagel-stoff-06',2,2]]},
+ {id:'async',t:'async',async:true}
 ];
 
 /* nav */
-function sideNav(r){
-  const li=S.map(s=>`<li><a class="label-l${r===s.id?' on':''}" href="#/${s.id}"><span class="sw"></span>${s.t}</a></li>`).join('');
-  const pg=[['services','Services'],['about','About']].map(([k,l])=>`<li><a class="label-l${r===k?' on':''}" href="#/${k}">${l}</a></li>`).join('');
-  const contact=r==='services'?`<li><button class="label-l contact-open" style="color:var(--text-2)">Contact</button></li>`:`<li><a class="label-l" href="#/about">Contact</a></li>`;
-  return `<ul>${li}</ul><ul class="pages">${pg}${contact}</ul>`;
-}
-function menu(){
-  return `<div class="top"><a class="lg" href="#/"><img src="img/logo.png" alt="uni VERSAL good."></a><button class="label-l" id="menuClose">Close</button></div>
-  <div class="label grp">Work</div>
-  <ul class="work">${S.map(s=>`<li><a href="#/${s.id}"><span class="sw"></span>${s.t}</a></li>`).join('')}</ul>
-  <div class="rule"></div>
-  <div class="main"><a href="#/services">Services</a><a href="#/about">About</a><a href="#/about">Contact</a></div>
-  <div class="bottom label">
+const sideNav=r=>{
+  const series=S.find(s=>s.id===r);
+  return `<ul><li><a class="large${series?' on':''}" href="#/comparison">Work</a></li>${S.map(s=>`<li><a class="large${r===s.id?' on':''}" href="#/${s.id}"><span class="sw"></span>${s.t}</a></li>`).join('')}</ul>
+  <ul class="pages"><li><a class="large${r==='services'?' on':''}" href="#/services">Services</a></li><li><a class="large${r==='about'?' on':''}" href="#/about">About</a></li><li><button class="large contact-open">Contact</button></li></ul>`;
+};
+const menu=r=>{
+  const series=S.find(s=>s.id===r);
+  return `<div class="top"><a class="lg" href="#/"><img src="img/logo.svg" alt="uni VERSAL good."></a><button id="menuClose">Close ✕</button></div>
+  <ul><li><a class="${series?'on':''}" href="#/comparison">Work</a></li>${S.map(s=>`<li><a class="${r===s.id?'on':''}" href="#/${s.id}"><span class="sw"></span>${s.t}</a></li>`).join('')}</ul>
+  <ul class="pages"><li><a class="${r==='services'?'on':''}" href="#/services">Services</a></li><li><a class="${r==='about'?'on':''}" href="#/about">About</a></li><li><button class="lk contact-open">Contact</button></li></ul>
+  <div class="bottom">
     <div class="row"><a href="${IG}" target="_blank" rel="noopener">Instagram</a><a href="${TT}" target="_blank" rel="noopener">TikTok</a><a href="${YT}" target="_blank" rel="noopener">YouTube</a></div>
-    <div class="row muted"><a href="#/impressum">Impressum</a><a href="#/datenschutz">Datenschutz</a></div>
+    <div class="row"><a href="#/impressum">Impressum</a><a href="#/datenschutz">Datenschutz</a></div>
   </div>`;
-}
-const foot=()=>`<footer class="foot"><div class="cols label">
-  <span>Universal Good</span>
-  <a href="mailto:${MAIL}">${MAIL}</a>
-  <div><a href="${IG}" target="_blank" rel="noopener">Instagram</a><a href="${TT}" target="_blank" rel="noopener">TikTok</a><a href="${YT}" target="_blank" rel="noopener">YouTube</a></div>
-  <div><a href="#/impressum">Impressum</a><a href="#/datenschutz">Datenschutz</a></div>
- </div><div class="copy mono">© 2026 Universal Good. All rights reserved</div></footer>`;
+};
+const foot=()=>`<footer class="foot cap">
+  <div class="soc"><a href="${IG}" target="_blank" rel="noopener">Instagram</a><a href="${TT}" target="_blank" rel="noopener">TikTok</a><a href="${YT}" target="_blank" rel="noopener">YouTube</a></div>
+  <div class="leg"><a href="#/impressum">Impressum</a><a href="#/datenschutz">Datenschutz</a></div>
+</footer>`;
 
 /* pages */
-const fig=i=>`<figure class="${i.wide?'wide':''}"><img src="img/${i.f}" alt="" loading="lazy"></figure>`;
+function fig([f,c,r,fl='']){
+  const k=fl.split(' '),cls=[k.includes('w')?'wide':'',k.includes('mw')?'m-wide':'',k.includes('m')?'m-only':'',k.includes('d')?'d-only':''].filter(Boolean).join(' ');
+  const pos=c?`grid-column-start:${c};grid-row:${r}`:'';
+  return `<figure class="${cls}" style="${pos}"><img src="img/${f}.jpg" alt="" loading="lazy"></figure>`;
+}
 function seriesPage(s){
-  let stmt;
-  if(s.async){
-    stmt=`<div class="async-head"><div class="kicker">Ryuichi Sakamoto</div><h1 class="big">async</h1></div>
-    <div class="body async-body" style="margin-top:28px">
-      <p><a href="https://youtu.be/FkyTn18mV0A?si=2tTamo9caC7_T18a" target="_blank" rel="noopener">YouTube playlist</a></p>
+  if(s.async)return asyncPage();
+  return `<section class="series"><div class="stmt"><h1 class="section">${s.t}</h1><div class="meta">${s.meta}</div><div class="body primary"><p>${s.body}</p></div></div>${s.imgs.map(fig).join('')}</section>${foot()}`;
+}
+const asyncPage=()=>`<section class="async">
+  <div class="txt">
+    <img class="ttl" src="img/async-title.svg" alt="Ryuichi Sakamoto — async">
+    <h2 class="section">Conceptual art<br class="m-br"> with digital Ikebana</h2>
+    <p class="body primary yt"><a class="lnk" href="https://youtu.be/FkyTn18mV0A?si=2tTamo9caC7_T18a" target="_blank" rel="noopener">YouTube playlist</a></p>
+    <div class="body primary">
       <h3>Background</h3>
       <p>Since Sakamoto's passing, I have listened to his music hundreds of times, especially the album "async". At the end of October 2026, I visited Hamburger Bahnhof in Berlin with a friend to see the exhibition "Seeing Sound, Feeling Time", a retrospective of Sakamoto's work alongside European artists and composers. That dialogue between visual art and music moved me deeply, and it made me want to create my own offering to him.</p>
-      <p>Around the same time, I ran into the limits of practising Ikebana in Germany. As winter came and the days grew darker, many flowers became impossible to find or too expensive. At my partner's suggestion, I started building an app to practise Ikebana digitally, and began archiving botanical materials into a Figma library. These became the tools for this series.</p>
+      <p style="margin-top:23px">Around the same time, I ran into the limits of practising Ikebana in Germany. As winter came and the days grew darker, many flowers became impossible to find or too expensive. At my partner's suggestion, I started building an app to practise Ikebana digitally, and began archiving botanical materials into a Figma library. These became the tools for this series.</p>
       <h3>Creation process</h3>
       <p>This is my first art project, and my first project made with AI. I chose music first, arranged Ikebana digitally in a Figma library. Then I worked with Claude on how to pair my imagined story arc through Ikebana with music score.</p>
       <h3>Exploration of Style</h3>
@@ -272,25 +335,24 @@ function seriesPage(s){
       <h3>Resources &amp; Credits</h3>
       <ul>
         <li>Music: "andata" by Ryuichi Sakamoto, from the album "async" (2017)</li>
-        <li><a href="#" data-todo="exhibition link">Exhibition: Ryuichi Sakamoto, Seeing Sound, Feeling Time (Hamburger Bahnhof, Berlin)</a></li>
-        <li><a href="#" data-todo="Figma Community link">My Digital Ikebana Materials Library on Figma Community (238 assets, still growing)</a></li>
-        <li><a href="#" data-todo="Stable Fluids link">Three.js Stable Fluids ("Pour Ink" reference)</a></li>
+        <li class="lnk">Exhibition: Ryuichi Sakamoto, Seeing Sound, Feeling Time (Hamburger Bahnhof, Berlin)</li>
+        <li class="lnk">My Digital Ikebana Materials Library on Figma Community (238 assets, still growing)</li>
+        <li class="lnk">Three.js Stable Fluids ("Pour Ink" reference)</li>
       </ul>
-    </div>`;
-  } else {
-    stmt=`<h1 class="title">${s.t}</h1><div class="label muted meta">${s.meta}</div><div class="body">${s.body.map(p=>`<p>${p}</p>`).join('')}</div>`;
-  }
-  return `<section class="page series"><div class="stmt${s.async?' long':''}">${stmt}</div><div class="gallery">${s.imgs.map(fig).join('')}</div></section>${foot()}`;
-}
+    </div>
+  </div>
+  <figure class="art"><img src="img/async-life.png" alt="life, life — digital ikebana from the async series"></figure>
+</section>${foot()}`;
 const home=()=>`<section class="home">
   <video class="hero" src="media/hero.mp4" autoplay muted loop playsinline poster="img/async-01.jpg"></video>
+  <img class="tag" src="img/home-tag.svg" alt="Sogetsu Ikebana, Floral Design">
   <img class="m-cover" src="img/andata-cover.jpg" alt="andata, generative ikebana">
-  <div class="tag">SOGETSU Ikebana<br>Floral Design</div>
-  <div class="cap mono">Generative Ikebana based on Ryuichi Sakamoto ‘andata’</div>
+  <img class="m-tag" src="img/home-tag.svg" alt="Sogetsu Ikebana, Floral Design">
+  <div class="cap">Generative Ikebana based on Ryuichi Sakamoto ‘andata’</div>
 </section>`;
 const about=()=>`<section class="page about">
   <div class="ab-a">
-    <h1 class="title"><span>About<br class="m-br"> Universal Good</span> <span class="cjk">万物向美</span></h1>
+    <h1 class="section"><span>About<br class="m-br"> Universal Good</span><img class="cjk" src="img/cjk-wanwu.svg" alt="万物向美"></h1>
     <div class="body">
       <p>A floral design studio founded in Berlin in 2026 by Tutu.</p>
       <p>Tutu believes arranging can give flowers a second life, beyond their transient beauty as decoration only.</p>
@@ -299,67 +361,70 @@ const about=()=>`<section class="page about">
     </div>
   </div>
   <div class="ab-b">
-    <h2 class="title tutu"><span>About Tutu</span> <span class="cjk">土土</span></h2>
+    <h2 class="section tutu"><span>About Tutu</span><img class="cjk" src="img/cjk-tutu.svg" alt="土土"></h2>
     <div class="body">
       <p>Tutu, my childhood name, means earth.</p>
       <p>I believe we can live a second life, even after decades on a default path.</p>
       <p>I am trying to connect nature and design to find a new way of living.</p>
       <p>For me, floral arrangement is an ongoing practice of learning, thinking and creating.</p>
     </div>
-    <div class="mono-12 certs">2025 Certificate Yonkyu<br>2025 Certificate Sankyu<br>2026 Certificate Nikyu<br>2026 Certificate Ikkyu</div>
+    <div class="body certs">2025 Certificate Yonkyu<br>2025 Certificate Sankyu<br>2026 Certificate Nikyu<br>2026 Certificate Ikkyu</div>
   </div>
   <figure class="portrait"><img src="img/portrait-fig.jpg" alt="Tutu, founder of Universal Good"></figure>
 </section>${foot()}`;
-const opts=rows=>`<div class="opts">${rows.map(([a,b])=>`<div><span>${a}</span><span>${b||''}</span></div>`).join('')}</div>`;
+const opts=rows=>`<div class="opts body">${rows.map(([a,b])=>`<div><span>${a}</span><span>${b||''}</span></div>`).join('')}</div>`;
 const services=()=>`<section class="page svc">
-  <div class="label muted">Floral arrangement service</div>
-  <h1 class="hl">Flowers made for your space,<br>so your customers remember it.</h1>
-  <div class="block how">
-    <div class="label muted">How it works</div>
+  <div class="large label">Floral arrangement service</div>
+  <h1 class="section hl">Flowers arranged for your space,<br>Flowers arranged with story.<br>We see the flowers , we see the cosmos, we see ourselves.</h1>
+  <div class="how">
+    <div class="large label">How it works</div>
     <div class="row3">
-      <div><figure><img src="img/service-01.jpg" alt=""></figure><div><h3 class="section">First visit · free</h3><p class="body">We meet in your space, look at light, vessels and what you sell, and agree on a frequency. No obligation.</p></div></div>
-      <div><figure><img src="img/service-02.jpg" alt=""></figure><div><h3 class="section">Arrange</h3><p class="body">I come back and make the piece on site, from what is there or what I bring.</p></div></div>
-      <div><figure><img src="img/service-03.jpg" alt=""></figure><div><h3 class="section">Refresh</h3><p class="body">On the next visit, I replace it with a new one.</p></div></div>
+      <div><figure><img src="img/service-01.jpg" alt=""></figure><h3 class="section">First visit · free</h3><p class="body">We meet in your space, look at light, vessels and what you sell, and agree on a frequency. No obligation.</p></div>
+      <div><figure><img src="img/service-02.jpg" alt=""></figure><h3 class="section">Arrange</h3><p class="body">I come back with the appointed time and make the arrangement on site.</p></div>
+      <div><figure><img src="img/service-03.jpg" alt=""></figure><h3 class="section">Refresh</h3><p class="body">On the next visit, I replace it with a new one.</p></div>
     </div>
   </div>
-  <div class="block">
-    <div class="label muted">Pricing</div>
+  <div class="pricing">
+    <div class="large label">Pricing</div>
     <div class="row3">
-      <div><h3 class="section">Styling visit</h3><div class="price">€35</div><div class="label muted">Per visit</div><p class="body" style="margin-top:8px">45 minutes, arranged on site.</p></div>
-      <div><h3 class="section">Add flowers</h3><p class="body" style="margin-bottom:20px">Optional. I bring seasonal flowers and branches chosen for your space.</p>${opts([['Small','from €25'],['Medium','from €40'],['Large','from €60']])}</div>
-      <div><h3 class="section">How often</h3><p class="body" style="margin-bottom:20px">Each visit is invoiced on its own.</p>${opts([['One-off'],['Weekly'],['Fortnightly']])}</div>
+      <div><h3 class="section">Arrangement</h3><div class="price-row"><div class="price">€35</div><div class="large">Per session, 45mins.</div></div></div>
+      <div class="opts-wrap"><h3 class="section">Add flowers</h3><p class="body">Optional.</p>${opts([['Small','from €25'],['Medium','from €40'],['Large','from €60']])}</div>
+      <div class="opts-wrap"><h3 class="section">How often</h3><p class="body">Each visit is invoiced on its own.</p>${opts([['One-off'],['Weekly'],['Fortnightly']])}</div>
     </div>
-    <p class="mono-12 example">Example: a weekly visit with a medium piece is €75 per visit (€35 + €40).<br>Material prices follow the season and the market.</p>
-    <button class="label-l cta contact-open u">Book a free first visit →</button>
+    <p class="cap example">Example: a weekly visit with a medium piece is €75 per visit (€35 + €40).<br>Material prices follow the season and the market.</p>
+    <button class="large cta contact-open">Book a free first visit →</button>
   </div>
 </section>${foot()}`;
-const legal=(t,sub,secs)=>`<section class="page legal"><h1 class="title">${t}</h1><div class="label muted sub">${sub}</div>
-  ${secs.map(([h,b])=>`<div class="sec"><h2 class="label">${h}</h2><div class="body"><p>${b}</p></div></div>`).join('')}
-  <div class="mono stand">Stand: Dezember 2026</div></section>${foot()}`;
+const legal=(t,sub,blocks)=>`<section class="page legal"><h1 class="section">${t}</h1><div class="meta muted sub">${sub}</div>
+  ${blocks.map(([h,b])=>`<div class="blk"><h2 class="meta">${h}</h2><div class="body">${b}</div></div>`).join('')}
+  <div class="cap muted stand">Stand: Dezember 2026</div></section>${foot()}`;
+const mail=`<a class="u" href="mailto:${MAIL}">${MAIL}</a>`;
 const impressum=()=>legal('Impressum','Legal notice',[
- ['Angaben gemäß § 5 DDG','Zhiheng Wang\nMühlenstr. 61\n13187 Berlin, Germany\nE-Mail: <a class="u" href="mailto:'+MAIL+'">'+MAIL+'</a>'],
+ ['Angaben gemäß § 5 DDG','Zhiheng Wang\nMühlenstr. 61\n13187 Berlin, Germany\nE-Mail: '+mail],
  ['Streitschlichtung','Ich bin nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.'],
  ['Urheberrecht','Die Inhalte dieser Website, insbesondere Fotografien, Arrangements und Texte, unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung und jede Verwertung außerhalb der Grenzen des Urheberrechts bedürfen meiner schriftlichen Zustimmung. Downloads und Kopien sind nur für den privaten, nicht kommerziellen Gebrauch erlaubt.\nInhalte Dritter sind als solche gekennzeichnet. Sollten Sie dennoch auf eine Urheberrechtsverletzung aufmerksam werden, bitte ich um einen Hinweis; betroffene Inhalte entferne ich umgehend.'],
  ['Haftung für Inhalte','Für eigene Inhalte auf dieser Website bin ich nach den allgemeinen Gesetzen verantwortlich. Nach §§ 7 bis 10 DDG bin ich jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.\nVerpflichtungen zur Entfernung oder Sperrung von Informationen nach den allgemeinen Gesetzen bleiben unberührt. Eine Haftung ist erst ab Kenntnis einer konkreten Rechtsverletzung möglich; entsprechende Inhalte entferne ich dann umgehend.'],
  ['Kleinunternehmerstatus','Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.'],
- ['Universal Good','On-site floral arrangement in Berlin, by appointment.\n'+MAIL]]);
+ ['Universal Good','On-site floral arrangement in Berlin, by appointment.\n'+mail]]);
 const datenschutz=()=>legal('Datenschutz','Privacy policy',[
- ['Verantwortlich','Zhiheng Wang, Anschrift siehe <a class="u" href="#/impressum">Impressum</a>\nE-Mail: <a class="u" href="mailto:'+MAIL+'">'+MAIL+'</a>'],
+ ['Verantwortlich','Zhiheng Wang, Anschrift siehe <a class="u" href="#/impressum">Impressum</a>\nE-Mail: '+mail],
  ['Hosting','Diese Website wird bei [Hosting-Anbieter, Sitz] gehostet. Beim Aufruf speichert der Server technische Daten (IP-Adresse, Datum und Uhrzeit, Browser). Das ist für den sicheren Betrieb erforderlich (Art. 6 Abs. 1 lit. f DSGVO). Die Daten werden nach [7] Tagen gelöscht.'],
  ['Kontaktformular und E-Mail','Wenn Sie mir schreiben, verwende ich Ihre E-Mail-Adresse und Nachricht nur, um Ihre Anfrage zu beantworten (Art. 6 Abs. 1 lit. b DSGVO). Das Formular wird über [Formular-Dienst, Sitz] versendet. Nach Abschluss der Anfrage werden die Daten gelöscht, soweit keine Aufbewahrungspflichten bestehen.'],
  ['Soziale Netzwerke','Instagram, TikTok und YouTube sind nur verlinkt. Es werden keine Plugins geladen. Erst wenn Sie einen Link anklicken, gelten die Datenschutzbestimmungen des jeweiligen Anbieters.'],
- ['Cookies und Tracking','Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Dienste. Schriftarten werden lokal geladen.'],
+ ['Schriftarten','Die Schrift „Switzer“ wird von Fontshare geladen, einem Dienst der Indian Type Foundry (Ahmedabad, Indien). Dabei übermittelt Ihr Browser Ihre IP-Adresse an die Server von Fontshare; dies kann eine Übermittlung in ein Land außerhalb der EU sein. Rechtsgrundlage ist unser berechtigtes Interesse an einer einheitlichen Darstellung der Website (Art. 6 Abs. 1 lit. f DSGVO). Weitere Informationen: <a class="u" href="https://www.fontshare.com/terms" target="_blank" rel="noopener">fontshare.com/terms</a>. Alle anderen Schriftarten werden lokal geladen.'],
+ ['Cookies und Tracking','Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Dienste.'],
  ['Ihre Rechte','Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO). Außerdem können Sie sich bei einer Aufsichtsbehörde beschweren, zum Beispiel bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit.'],
- ['Universal Good','Questions about your data: <a class="u" href="mailto:'+MAIL+'">'+MAIL+'</a>']]);
+ ['Universal Good','Questions about your data: '+mail]]);
 
 /* contact card */
 const card=document.getElementById('card'),scrim=document.getElementById('scrim');
 function openCard(){
-  card.innerHTML=`<div class="hd label"><span id="cardTitle">Contact</span><button class="label" data-close>Close ✕</button></div>
+  closeMenu();
+  card.innerHTML=`<h2 class="section" id="cardTitle">Contact</h2>
   <form novalidate id="cform">
-    <div class="f"><label class="label" for="em">Your email</label><input id="em" type="email" placeholder="you@shop.de" autocomplete="email" required><div class="err" id="emErr">Please enter a valid email address.</div></div>
-    <div class="f"><label class="label" for="msg">Message</label><textarea id="msg" placeholder="Size of the space, light, vessels you already have, how often you would like a new arrangement…" required></textarea><div class="err" id="msgErr">Please write a short message.</div></div>
-    <div class="ft"><span class="mono">or write to <a class="u" href="mailto:${MAIL}">${MAIL}</a></span><button class="label btn" type="submit">Send message</button></div>
+    <div class="fld"><label class="large" for="em">Your email</label><input id="em" type="email" placeholder="you@shop.de" autocomplete="email" required><div class="err" id="emErr">Please enter a valid email address.</div></div>
+    <div class="msg"><label class="large" for="msg">Message</label><textarea id="msg" required></textarea><div class="err" id="msgErr">Please write a short message.</div></div>
+    <div class="act"><span class="mail">or write to <a class="u" href="mailto:${MAIL}">${MAIL}</a></span><div class="btns"><button class="btn" type="button" data-close>Close</button><button class="btn fill" type="submit">Send message</button></div></div>
   </form>`;
   scrim.classList.add('open');scrim.setAttribute('aria-hidden','false');document.getElementById('em').focus();
   document.getElementById('cform').onsubmit=e=>{e.preventDefault();
@@ -367,34 +432,39 @@ function openCard(){
     const okE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim()),okM=msg.value.trim().length>0;
     document.getElementById('emErr').style.display=okE?'none':'block';document.getElementById('msgErr').style.display=okM?'none':'block';
     if(!okE||!okM)return;
-    card.innerHTML=`<div class="label muted" id="cardTitle">Message sent</div><div class="thanks">Thank you.</div>
-    <p class="body">I'll reply as soon as I can. A copy of your message is on its way to your inbox.</p>
-    <div class="ft" style="justify-content:flex-start"><button class="label btn" data-close>Close</button></div>
-    <p class="mono" style="margin-top:20px">Prototype: nothing was sent.</p>`;
+    card.innerHTML=`<h2 class="section" id="cardTitle">Thank you.</h2>
+    <p class="body reply-body">I'll reply as soon as I can. A copy of your message is on its way to your inbox.</p>
+    <button class="btn" data-close>Close</button>
+    <p class="cap note">Prototype: nothing was sent. Please write to ${MAIL}.</p>`;
   };
 }
 function closeCard(){scrim.classList.remove('open');scrim.setAttribute('aria-hidden','true')}
 scrim.addEventListener('click',e=>{if(e.target===scrim||e.target.closest('[data-close]'))closeCard()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCard();closeMenu()}});
-document.addEventListener('click',e=>{if(e.target.closest('.contact-open'))openCard();if(e.target.closest('[data-todo]')){e.preventDefault();alert('Link still to add in Figma: '+e.target.closest('[data-todo]').dataset.todo)}});
+/* photo viewer */
+const lb=document.getElementById('lb'),lbImg=lb.querySelector('img');
+function closeLb(){lb.classList.remove('open');lbImg.removeAttribute('src');document.body.style.overflow=''}
+document.addEventListener('click',e=>{const im=e.target.closest('main figure img,.home .m-cover');if(!im)return;lbImg.src=im.currentSrc||im.src;lbImg.alt=im.alt;lb.classList.add('open');document.body.style.overflow='hidden'});
+lb.addEventListener('click',closeLb);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCard();closeMenu();closeLb()}});
+document.addEventListener('click',e=>{if(e.target.closest('.contact-open'))openCard()});
 
 /* mobile menu */
 const menuEl=document.getElementById('menu'),menuBtn=document.getElementById('menuBtn');
-menuEl.innerHTML=menu();
 function closeMenu(){menuEl.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');document.body.style.overflow=''}
 menuBtn.onclick=()=>{menuEl.classList.add('open');menuBtn.setAttribute('aria-expanded','true');document.body.style.overflow='hidden'};
 menuEl.addEventListener('click',e=>{if(e.target.closest('a')||e.target.id==='menuClose')closeMenu()});
 
 /* router */
-const app=document.getElementById('app'),side=document.getElementById('side'),topNav=document.getElementById("topnav");
+const app=document.getElementById('app'),side=document.getElementById('side'),topNav=document.getElementById('topnav');
 function route(){
   const r=(location.hash.replace(/^#\/?/,'')||'').toLowerCase();
   const s=S.find(x=>x.id===r);
-  const isHome=!r;
-  app.innerHTML=isHome?home():s?seriesPage(s):r==='about'?about():r==='services'?services():r==='impressum'?impressum():r==='datenschutz'?datenschutz():home();
+  const isHome=!r||!(s||['about','services','impressum','datenschutz'].includes(r));
+  app.innerHTML=isHome?home():s?seriesPage(s):r==='about'?about():r==='services'?services():r==='impressum'?impressum():datenschutz();
   side.innerHTML=sideNav(r);side.style.display=isHome?'none':'';topNav.style.display=isHome?'':'none';
-  document.title=(s?s.t:r?r[0].toUpperCase()+r.slice(1):'Sogetsu Ikebana, Berlin')+' — Universal Good';
-  window.scrollTo(0,0);closeCard();
+  menuEl.innerHTML=menu(r);
+  document.title=isHome?'Universal Good — Floral Design, Sogetsu Ikebana':(s?s.t:r[0].toUpperCase()+r.slice(1))+' — Universal Good';
+  window.scrollTo(0,0);closeCard();closeLb();
 }
 addEventListener('hashchange',route);route();
 </script>
