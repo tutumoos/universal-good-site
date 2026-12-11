@@ -24,7 +24,7 @@
 <style>
 :root{
   --bg:#000;--line:#2a2a2a;
-  --text:#edede8;--text-2:#b5b5b0;--muted:#8a8a85;--link:#2f7bff;
+  --text:#edede8;--text-2:#b5b5b0;--muted:#8a8a85;--link:var(--text);
   --display:'Tamil MN','Cormorant Garamond',Georgia,serif;
   --serif:'Cormorant Garamond',Georgia,serif;
   --sans:'Switzer',system-ui,sans-serif;
@@ -62,7 +62,12 @@ figure{overflow:hidden;background:#111}
 .side .sw{width:8px;height:8px;background:var(--text-2);flex:none}
 .side .on .sw{background:var(--text)}
 .side .pages{margin-top:24px}
-.topnav{position:fixed;top:24px;right:23px;z-index:20;display:flex;gap:22px;color:#fff}
+.topnav{position:fixed;top:14px;right:29px;z-index:20;display:flex;align-items:center;gap:32px;color:#fff}
+.bk{display:flex;align-items:center;justify-content:center;border:1px solid var(--text-2);color:var(--text)}
+.bk:hover,.bk.on{border-color:var(--text)}
+.topnav .bk,.side .bk{width:117px;height:44px}
+.topnav .bk{margin-left:-24px}
+.side .bk{margin-top:3px;color:var(--text)}
 .foot{position:absolute;left:28px;bottom:40px;color:var(--text-2)}
 .foot a{display:block;line-height:13px}
 .foot .soc a+a{margin-top:7px}
@@ -113,15 +118,65 @@ main{position:relative;min-height:100vh}
 .svc .how{margin-top:47px}
 .svc .row3{display:grid;grid-template-columns:repeat(3,minmax(0,343px));column-gap:37px;margin-top:14px}
 .svc .row3 figure{aspect-ratio:343/440;margin-bottom:50px}
-.svc .row3 .body{margin-top:6px;max-width:323px}
+.svc .row3 p.body{margin-top:6px;max-width:323px}
 .svc .pricing{margin-top:126px}
-.svc .price{font:500 72px/1 var(--serif);margin:2px 0 22px}
+.svc .price{margin:50px 0 6px}
+.svc .eur{font-family:var(--sans)}
 .opts{margin-top:63px;max-width:343px}
 .opts div{display:flex;justify-content:space-between;height:47px;color:var(--text-2)}
 .opts div span+span{color:var(--text)}
-.svc .opts-wrap .body{margin-top:6px}
+.svc .opts-wrap p.body{margin-top:6px}
 .svc .example{margin-top:56px;color:var(--text-2);text-transform:none}
-.cta{display:none}
+
+/* book */
+.book{display:grid;grid-template-columns:minmax(0,calc(658px + var(--d)*.3)) minmax(0,calc(343px + var(--d)*.2));justify-content:start;column-gap:calc(clamp(60px,7vw,101px) + var(--d)*.06)}
+.book>.hd{grid-column:1 / -1}
+.book .section{margin-top:31px}
+.book .ses,.book .cal{grid-column:1}
+.book .ses{margin-top:61px}
+.book .cal,.book .frm{margin-top:56px;min-width:0}
+.book .frm{grid-column:2}
+.book .rows{margin-top:23px;border-top:1px solid var(--line)}
+.book .rows label{display:grid;grid-template-columns:32px 1fr 1fr 70px;align-items:center;height:47px;border-bottom:1px solid var(--line);cursor:pointer;color:var(--text-2)}
+.book .rows .n{color:var(--text)}.book .rows .p{text-align:right}
+.book input[type=radio]{appearance:none;-webkit-appearance:none;margin:0;width:16px;height:16px;flex:none;border:1px solid var(--text-2);border-radius:0;cursor:pointer}
+.book input[type=radio]:checked{border-color:var(--text);background:var(--text) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3.5 8.2L6.6 11.2L12.5 4.8' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center/16px}
+.book label:hover input[type=radio]{border-color:var(--text)}
+.book input:focus-visible,.book .go:focus-visible{outline:1px solid var(--text);outline-offset:3px}
+.book .top{display:flex;justify-content:space-between;align-items:center;height:18px}
+.book .mon{display:flex;align-items:center}
+.book .mon .large{min-width:150px;text-align:center}
+.book .mon button{width:44px;height:44px;text-align:center}
+.book .mon #next{text-align:right}
+.book .mon button:disabled{color:var(--muted);cursor:default}
+.book .mon button:focus-visible{outline:1px solid var(--text)}
+.book .wk,.book .days{display:grid;grid-template-columns:repeat(7,1fr)}
+.book .wk{margin-top:23px;height:24px;color:var(--muted)}
+.book .days{border-bottom:1px solid var(--line)}
+.book .day{height:88px;padding-top:11px;border-top:1px solid var(--line);color:var(--muted);font:400 15px/23px var(--sans);white-space:nowrap}
+.book label.day{color:var(--text);cursor:pointer}
+.book .day input{display:block;margin-top:7px}
+.book .times{margin-top:47px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);align-content:start;min-height:189px}
+.book .times label{display:flex;align-items:center;gap:12px;height:47px;border-bottom:1px solid var(--line);color:var(--text);cursor:pointer}
+.book .times i{border-bottom:1px solid var(--line)}
+.book .times p{grid-column:1 / -1;padding-top:12px}
+.book .fld{padding:28px 0 8px;border-bottom:1px solid var(--line)}
+.book .fld:focus-within{border-color:var(--text-2)}
+.book .fld label{display:block}
+.book .fld input{display:block;width:100%;margin-top:8px;background:transparent;border:0;border-radius:0;color:var(--text);font:400 15px/23px var(--sans);outline:none}
+.book .fld input::placeholder{color:var(--muted);opacity:1}
+.book .err{color:#e6a0a0;font-size:13px;margin-top:6px}
+.book .err:empty{display:none}
+.book .go{display:block;width:100%;margin-top:28px;height:48px;padding:0 12px;border:1px solid var(--line);color:var(--text-2);text-align:center;text-transform:uppercase;cursor:default}
+.book .go.ready{background:var(--text);border-color:var(--text);color:#000;cursor:pointer}
+.book .go.ready:hover{background:#fff}
+.book .note{margin-top:12px;color:var(--text-2)}
+.booked .section{margin-top:31px}
+.booked .when{margin-top:23px}
+.booked .sec{margin-top:24px}.booked .sec+.sec{margin-top:13px}
+.booked .u{text-decoration:underline}
+.booked .home-lnk{display:inline-block;margin-top:40px}
+@media (max-width:1180px){.book{display:block}.book .times{margin-top:14px}}
 
 /* legal */
 .legal>*{max-width:560px}
@@ -170,7 +225,7 @@ main figure img,.home .m-cover{cursor:zoom-in}
   .about{max-width:calc(1342px + var(--d));grid-template-columns:minmax(0,calc(593px + var(--d)*.15)) minmax(180px,calc(343px + var(--d)*.3))}
   .svc .row3{grid-template-columns:repeat(3,minmax(0,calc(343px + var(--d)*.25)))}
   .svc .hl{max-width:calc(960px + var(--d)*.4)}
-  .svc .row3 .body{max-width:calc(323px + var(--d)*.2)}
+  .svc .row3 p.body{max-width:calc(323px + var(--d)*.2)}
   .opts{max-width:calc(343px + var(--d)*.25)}
   .legal>*{max-width:calc(560px + var(--d)*.15)}
 }
@@ -184,7 +239,15 @@ main figure img,.home .m-cover{cursor:zoom-in}
   .side{top:calc(123px + var(--d)*.032);width:auto}
   .side li{height:calc(26px + var(--d)*.005)}
   .home .tag{width:calc(264px + var(--d)*.1)}
-  .svc .price{font-size:calc(72px + var(--d)*.02)}
+}
+
+/* short desktop windows: the footer would slide under the side nav, so it sits below the content instead */
+@media (min-width:861px){.side{max-height:calc(100vh - 123px);overflow-y:auto;scrollbar-width:none}}
+@media (min-width:861px) and (max-height:700px),(min-width:1441px) and (max-height:820px){
+  .foot{left:calc(clamp(240px,21.4vw,308px) + var(--d)*.125);right:29px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px}
+  .foot .soc,.foot .leg{display:flex;gap:30px;margin:0}
+  .foot .soc a+a{margin-top:0}
+  .series~.foot{left:calc(clamp(250px,25.1vw,362px) + var(--d)*.134)}
 }
 
 /* mobile chrome */
@@ -196,6 +259,8 @@ main figure img,.home .m-cover{cursor:zoom-in}
   .section{font-size:24px;line-height:30px}
   .mhead{display:flex;justify-content:space-between;align-items:flex-start;position:fixed;top:0;left:0;right:0;height:72px;z-index:30;background:var(--bg);padding:12px 20px 0}
   .mhead .lg{width:55px}.mhead .lg img{height:auto}
+  .mhead .bk{width:64px;height:32px;margin:6px 36px 0 auto}
+  .at-book .mhead .bk{visibility:hidden}
   .mhead button{padding-top:15px;color:var(--text-2)}
   main{padding-top:72px}
   .menu{position:fixed;inset:0;z-index:40;background:var(--bg);padding:12px 20px 34px;overflow:auto;flex-direction:column}
@@ -206,6 +271,7 @@ main figure img,.home .m-cover{cursor:zoom-in}
   .menu ul{list-style:none}
   .menu li{height:26px;display:flex;align-items:center}
   .menu a,.menu button.lk{color:var(--text-2);display:inline-flex;align-items:center;gap:18px}
+  .menu li a:not(.large){font-size:13px}
   .menu .on{color:var(--text)}
   .menu .sw{width:8px;height:8px;background:var(--text-2);flex:none}
   .menu .on .sw{background:var(--text)}
@@ -231,14 +297,14 @@ main figure img,.home .m-cover{cursor:zoom-in}
 
   .home{height:auto;min-height:calc(100vh - 72px);display:flex;flex-direction:column;align-items:center;padding:0 0 40px}
   .home .hero,.home .cap,.home .tag{display:none}
-  .home .m-cover{display:block;width:260px;aspect-ratio:260/463;margin-top:-12px}
-  .home .m-tag{display:block;width:191px;height:auto;margin-top:31px}
+  .home .m-cover{display:block;flex:none;width:520px;max-width:none;height:926px;margin:-243px 0 -232px}
+  .home .m-tag{display:block;position:relative;width:191px;height:auto;margin-top:31px}
 
   .about{display:flex;flex-direction:column;padding-top:43px}
   .about .portrait{order:1}.about .ab-b{order:2}
   .about .portrait{margin:40px 0 48px}
   .about .tutu{margin-top:0}
-  .about .certs{font-size:11px;line-height:1.3;margin-top:96px}
+  .about .certs{font-size:11px;line-height:1.3;margin-top:17px}
   .m-br{display:inline}
   .tw.lead{margin-left:0}
 
@@ -251,13 +317,23 @@ main figure img,.home .m-cover{cursor:zoom-in}
   .svc .how .row3 .section{grid-column:1}
   .svc .how .row3 .body{grid-column:1;margin-top:20px}
   .svc .pricing{margin-top:32px}
-  .svc .pricing .row3>div{margin-bottom:44px}
-  .svc .price-row{display:flex;align-items:flex-end;gap:12px}
-  .svc .price{font-size:56px;margin:12px 0 0}
-  .svc .price-row .large{margin-bottom:6px}
+  .svc .pricing .row3>div{margin-bottom:48px}
+  .svc .price-row{display:flex;align-items:baseline;gap:10px}
+  .svc .price{margin:12px 0 0}
+  .svc .per{font:400 11px/14px var(--sans);letter-spacing:0}
   .opts{max-width:none;margin-top:32px}
   .svc .example{margin-top:8px}
-  .cta{display:inline-block;margin-top:70px}
+  .book .section{margin-top:14px}
+  .book .ses{margin-top:36px}
+  .book .rows{margin-top:14px}
+  .book .cal{margin-top:32px}
+  .book .frm{margin-top:44px}
+  .book .wk{margin-top:18px}
+  .book .day{height:72px;padding-top:9px}
+  .book .day input{margin-top:6px}
+  .book .times{min-height:0}
+  .book .fld input{font-size:16px}
+  .booked .section{margin-top:14px}
 
   .scrim{align-items:flex-end;padding:0}
   .card{width:100%;border-width:1px 0 0;padding:28px 20px 40px}
@@ -272,12 +348,13 @@ main figure img,.home .m-cover{cursor:zoom-in}
 <a class="logo" href="#/" aria-label="Universal Good, home"><img src="img/logo.svg" alt="uni VERSAL good."></a>
 <nav class="side" id="side" aria-label="Main"></nav>
 <nav class="topnav large" id="topnav" aria-label="Main">
-  <a href="#/comparison">Work</a><a href="#/services">Services</a><a href="#/about">About</a><button class="contact-open">Contact</button>
+  <a href="#/comparison">Work</a><a href="#/services">Services</a><a href="#/about">About</a><button class="contact-open">Contact</button><a class="bk" href="#/book">Book</a>
 </nav>
 
 <!-- mobile chrome -->
 <header class="mhead">
   <a class="lg" href="#/" aria-label="Universal Good, home"><img src="img/logo.svg" alt="uni VERSAL good."></a>
+  <a class="cap bk" href="#/book">Book</a>
   <button class="cap" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
 <div class="menu cap" id="menu" role="dialog" aria-label="Menu"></div>
@@ -290,7 +367,7 @@ main figure img,.home .m-cover{cursor:zoom-in}
   <div class="card" role="dialog" aria-modal="true" aria-labelledby="cardTitle" id="card"></div>
 </div>
 
-<script src="titles.js?v=1"></script>
+<script src="titles.js?v=3"></script>
 <script>
 const IG='https://www.instagram.com/universalgood.ikebana',TT='https://www.tiktok.com/@universalgoodikebana',YT='https://www.youtube.com/@universalgood.ikebana',MAIL='hallo@universalgood.de';
 /* photos: [file, desktop column, desktop row, flags]  flags: w = wide on desktop, mw = wide on mobile, m = mobile only */
@@ -303,14 +380,14 @@ const S=[
   imgs:[['unconventional-01',2,1],['unconventional-02',3,1],['unconventional-03',2,2],['unconventional-04',3,2]]},
  {id:'red',t:'Red',meta:'Ikebana · Sogetsu · 2026',body:'Five arrangements made in front of one red painting, on a red coffee table. The colour stays the same; the branches, vessels and empty space around them change.',
   imgs:[['red-01',2,1],['red-02',3,1],['red-05',1,2],['red-03',2,2],['red-04',3,2],['red-06',0,0,'m']]},
- {id:'home-foraged',t:'Home Foraged',meta:'Ikebana · Sogetsu · 2026',body:"I foraged branches in the park and paired them with flowers discounted in supermarket. It's a practice of not choosing. Each ikebana in front of my radiator has a different vibe.",
+ {id:'home-foraged',t:'Home Foraged',meta:'Ikebana · Sogetsu · 2026',body:"I foraged branches in the park and paired them with flowers discounted at the supermarket. It's a practice of not choosing. Each ikebana in front of my radiator has a different vibe.",
   imgs:[['home-foraged-01',2,1],['home-foraged-02',3,1],['home-foraged-05',1,2],['home-foraged-03',2,2],['home-foraged-04',3,2],['home-foraged-07',1,3],['home-foraged-08',2,3],['home-foraged-06',3,3]]},
  {id:'special-theme',t:'Special Theme',meta:'Ikebana · Sogetsu · 2026',body:'Made for a festival celebrating longevity.',
   imgs:[['special-theme-01',2,1,'w mw'],['special-theme-02',2,2],['special-theme-03',3,2]]},
  {id:'line-study',t:'Line Study',meta:'Ikebana · Sogetsu · 2026',body:'A study of line. I tried to tell a story.',
   imgs:[['line-study-01',2,1],['line-study-02',3,1],['line-study-03',2,2],['line-study-04',3,2]]},
  {id:'ikenobo',t:'Ikenobo',meta:'Ikebana · Ikenobo · 2026',body:'Practising Ikenobo freestyle.',
-  imgs:[['ikebono-01',2,1,'w mw'],['ikebono-02',2,2,'w mw'],['ikebono-03',1,2,'d']]},
+  imgs:[['ikebono-01',2,1,'w mw'],['ikebono-02',2,2,'w mw'],['ikebono-03',1,2]]},
  {id:'nagel-stoff',t:'Nagel Stoff',meta:'Photography · 2026',body:'Thrifted this 1970 Nagel Stoff on Vinted.',
   imgs:[['nagel-stoff-01',2,1],['nagel-stoff-04',3,1],['nagel-stoff-05',1,2,'d'],['nagel-stoff-03',3,2],['nagel-stoff-06',2,2]]},
  {id:'async',t:'async',async:true}
@@ -320,13 +397,13 @@ const S=[
 const sideNav=r=>{
   const series=S.find(s=>s.id===r);
   return `<ul><li><a class="large${series?' on':''}" href="#/comparison">Work</a></li>${S.map(s=>`<li><a class="large${r===s.id?' on':''}" href="#/${s.id}"><span class="sw"></span>${s.t}</a></li>`).join('')}</ul>
-  <ul class="pages"><li><a class="large${r==='services'?' on':''}" href="#/services">Services</a></li><li><a class="large${r==='about'?' on':''}" href="#/about">About</a></li><li><button class="large contact-open">Contact</button></li></ul>`;
+  <ul class="pages"><li><a class="large${r==='services'?' on':''}" href="#/services">Services</a></li><li><a class="large${r==='about'?' on':''}" href="#/about">About</a></li><li><button class="large contact-open">Contact</button></li></ul><a class="large bk${r==='book'?' on':''}" href="#/book">Book</a>`;
 };
 const menu=r=>{
   const series=S.find(s=>s.id===r);
   return `<div class="top"><a class="lg" href="#/"><img src="img/logo.svg" alt="uni VERSAL good."></a><button id="menuClose">Close ✕</button></div>
-  <ul><li><a class="${series?'on':''}" href="#/comparison">Work</a></li>${S.map(s=>`<li><a class="${r===s.id?'on':''}" href="#/${s.id}"><span class="sw"></span>${s.t}</a></li>`).join('')}</ul>
-  <ul class="pages"><li><a class="${r==='services'?'on':''}" href="#/services">Services</a></li><li><a class="${r==='about'?'on':''}" href="#/about">About</a></li><li><button class="lk contact-open">Contact</button></li></ul>
+  <ul><li><a class="large${series?' on':''}" href="#/comparison">Work</a></li>${S.map(s=>`<li><a class="${r===s.id?'on':''}" href="#/${s.id}"><span class="sw"></span>${s.t}</a></li>`).join('')}</ul>
+  <ul class="pages"><li><a class="large${r==='services'?' on':''}" href="#/services">Services</a></li><li><a class="large${r==='book'?' on':''}" href="#/book">Book</a></li><li><a class="large${r==='about'?' on':''}" href="#/about">About</a></li><li><button class="large lk contact-open">Contact</button></li></ul>
   <div class="bottom">
     <div class="row"><a href="${IG}" target="_blank" rel="noopener">Instagram</a><a href="${TT}" target="_blank" rel="noopener">TikTok</a><a href="${YT}" target="_blank" rel="noopener">YouTube</a></div>
     <div class="row"><a href="#/impressum">Impressum</a><a href="#/datenschutz">Datenschutz</a></div>
@@ -349,7 +426,7 @@ function seriesPage(s){
 }
 const asyncPage=()=>`<section class="async">
   <div class="txt">
-    <img class="ttl" src="img/async-title.svg" alt="Ryuichi Sakamoto — async">
+    <img class="ttl" src="img/async-title.svg?v=2" alt="Ryuichi Sakamoto — async">
     <h2 class="section">Conceptual art<br class="m-br"> with digital Ikebana</h2>
     <p class="body primary yt"><a class="lnk" href="https://youtu.be/FkyTn18mV0A?si=2tTamo9caC7_T18a" target="_blank" rel="noopener">YouTube playlist</a></p>
     <div class="body primary">
@@ -357,17 +434,17 @@ const asyncPage=()=>`<section class="async">
       <p>Since Sakamoto's passing, I have listened to his music hundreds of times, especially the album "async". At the end of October 2026, I visited Hamburger Bahnhof in Berlin with a friend to see the exhibition "Seeing Sound, Feeling Time", a retrospective of Sakamoto's work alongside European artists and composers. That dialogue between visual art and music moved me deeply, and it made me want to create my own offering to him.</p>
       <p style="margin-top:23px">Around the same time, I ran into the limits of practising Ikebana in Germany. As winter came and the days grew darker, many flowers became impossible to find or too expensive. At my partner's suggestion, I started building an app to practise Ikebana digitally, and began archiving botanical materials into a Figma library. These became the tools for this series.</p>
       <h3>Creation process</h3>
-      <p>This is my first art project, and my first project made with AI. I chose music first, arranged Ikebana digitally in a Figma library. Then I worked with Claude on how to pair my imagined story arc through Ikebana with music score.</p>
-      <h3>Exploration of Style</h3>
+      <p>This is my first art project, and my first project made with AI. I chose music first, arranged Ikebana digitally in a Figma library. Then I worked with Claude on how to pair my imagined story arc through Ikebana with the music.</p>
+      <h3>Exploration of style</h3>
       <p>I spent weeks searching for the right visual language until I found the Stable Fluids brush built with Three.js. Claude adapted the brush to my arrangements and animated it to the music. I tested different parameter settings and chose the motion that fit each moment of the score.</p>
-      <h3>Developing the Series</h3>
+      <h3>Developing the series</h3>
       <p>I got stuck many times trying to translate abstract music into Ikebana. Whenever that happened, I paused, let my mind settle, did more research, and rewatched Sakamoto's interviews and documentaries to go deeper into his world. For some tracks I could not find the right botanical materials, so I searched for new specimens and archived them in my library. Even when I thought a piece was finished, a new feeling would come days later, and I would go back and revise it.</p>
       <h3>Resources &amp; Credits</h3>
       <ul>
         <li>Music: "andata" by Ryuichi Sakamoto, from the album "async" (2017)</li>
-        <li class="lnk">Exhibition: Ryuichi Sakamoto, Seeing Sound, Feeling Time (Hamburger Bahnhof, Berlin)</li>
-        <li class="lnk">My Digital Ikebana Materials Library on Figma Community (238 assets, still growing)</li>
-        <li class="lnk">Three.js Stable Fluids ("Pour Ink" reference)</li>
+        <li>Exhibition: Ryuichi Sakamoto, Seeing Sound, Feeling Time (Hamburger Bahnhof, Berlin)</li>
+        <li>My Digital Ikebana Materials Library on Figma Community (238 assets, still growing)</li>
+        <li>Three.js Stable Fluids ("Pour Ink" reference)</li>
       </ul>
     </div>
   </div>
@@ -405,24 +482,23 @@ const about=()=>`<section class="page about">
 const opts=rows=>`<div class="opts body">${rows.map(([a,b])=>`<div><span>${a}</span><span>${b||''}</span></div>`).join('')}</div>`;
 const services=()=>`<section class="page svc">
   <div class="large label">Floral arrangement service</div>
-  <h1 class="section hl">Flowers arranged for your space,<br>Flowers arranged with story.<br>We see the flowers , we see the cosmos, we see ourselves.</h1>
+  <h1 class="section hl">Flowers arranged<br class="m-br"> for your space,<br>Flowers arranged<br class="m-br"> with a story.<br>We see the flowers,<br class="m-br"> we see the cosmos,<br class="m-br"> we see ourselves.</h1>
   <div class="how">
     <div class="large label">How it works</div>
     <div class="row3">
       <div><figure><img src="img/service-01.jpg" alt=""></figure><h3 class="section">First visit · free</h3><p class="body">We meet in your space, look at light, vessels and what you sell, and agree on a frequency. No obligation.</p></div>
-      <div><figure><img src="img/service-02.jpg" alt=""></figure><h3 class="section">Arrange</h3><p class="body">I come back with the appointed time and make the arrangement on site.</p></div>
+      <div><figure><img src="img/service-02.jpg" alt=""></figure><h3 class="section">Arrange</h3><p class="body">I come back at the agreed time and make the arrangement on site.</p></div>
       <div><figure><img src="img/service-03.jpg" alt=""></figure><h3 class="section">Refresh</h3><p class="body">On the next visit, I replace it with a new one.</p></div>
     </div>
   </div>
   <div class="pricing">
     <div class="large label">Pricing</div>
     <div class="row3">
-      <div><h3 class="section">Arrangement</h3><div class="price-row"><div class="price">€35</div><div class="large">Per session, 45mins.</div></div></div>
+      <div><h3 class="section">Arrangement</h3><div class="price-row"><div class="section price"><span class="eur">€</span>35</div><div class="large per">Per session, 45 min</div></div></div>
       <div class="opts-wrap"><h3 class="section">Add flowers</h3><p class="body">Optional.</p>${opts([['Small','from €25'],['Medium','from €40'],['Large','from €60']])}</div>
       <div class="opts-wrap"><h3 class="section">How often</h3><p class="body">Each visit is invoiced on its own.</p>${opts([['One-off'],['Weekly'],['Fortnightly']])}</div>
     </div>
     <p class="cap example">Example: a weekly visit with a medium piece is €75 per visit (€35 + €40).<br>Material prices follow the season and the market.</p>
-    <button class="large cta contact-open">Book a free first visit →</button>
   </div>
 </section>${foot()}`;
 const legal=(t,sub,blocks)=>`<section class="page legal"><h1 class="section">${t}</h1><div class="meta muted sub">${sub}</div>
@@ -438,15 +514,115 @@ const impressum=()=>legal('Impressum','Legal notice',[
  ['Universal Good','On-site floral arrangement in Berlin, by appointment.\n'+mail]]);
 const datenschutz=()=>legal('Datenschutz','Privacy policy',[
  ['Verantwortlich','Zhiheng Wang, Anschrift siehe <a class="u" href="#/impressum">Impressum</a>\nE-Mail: '+mail],
- ['Hosting','Diese Website wird bei [Hosting-Anbieter, Sitz] gehostet. Beim Aufruf speichert der Server technische Daten (IP-Adresse, Datum und Uhrzeit, Browser). Das ist für den sicheren Betrieb erforderlich (Art. 6 Abs. 1 lit. f DSGVO). Die Daten werden nach [7] Tagen gelöscht.'],
- ['Kontaktformular und E-Mail','Wenn Sie mir schreiben, verwende ich Ihre E-Mail-Adresse und Nachricht nur, um Ihre Anfrage zu beantworten (Art. 6 Abs. 1 lit. b DSGVO). Das Formular wird über [Formular-Dienst, Sitz] versendet. Nach Abschluss der Anfrage werden die Daten gelöscht, soweit keine Aufbewahrungspflichten bestehen.'],
+ ['Hosting','Diese Website wird bei GitHub Pages gehostet, einem Dienst der GitHub, Inc. (88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Beim Aufruf speichert GitHub technische Daten, insbesondere Ihre IP-Adresse. Das ist für den sicheren Betrieb erforderlich (Art. 6 Abs. 1 lit. f DSGVO). Dabei können Daten in den USA verarbeitet werden.'],
+ ['Kontaktformular und E-Mail','Wenn Sie mir schreiben, verwende ich Ihre E-Mail-Adresse und Nachricht nur, um Ihre Anfrage zu beantworten (Art. 6 Abs. 1 lit. b DSGVO). Das Formular wird über den Dienst Web3Forms (Web3Creative, Indien) versendet, der Ihre Angaben und Ihre IP-Adresse verarbeitet, auch zum Schutz vor Spam. Dabei können Daten außerhalb der EU verarbeitet werden; Web3Forms speichert Nachrichten höchstens drei Jahre. Weitere Informationen: <a class="u" href="https://web3forms.com/privacy" target="_blank" rel="noopener">web3forms.com/privacy</a>. Nach Abschluss der Anfrage werden die Daten bei mir gelöscht, soweit keine Aufbewahrungspflichten bestehen.'],
+ ['Terminbuchung','Für die Terminbuchung nutze ich Cal.com (Cal.com, Inc., 2261 Market Street #4382, San Francisco, CA 94114, USA). Beim Öffnen der Buchungsseite fragt Ihr Browser dort freie Termine ab und übermittelt dabei Ihre IP-Adresse. Wenn Sie buchen, werden Name, E-Mail-Adresse, Adresse und Termin an Cal.com übermittelt und in meinem Google Kalender (Google Ireland Limited, Dublin) eingetragen, um den Termin zu vereinbaren (Art. 6 Abs. 1 lit. b DSGVO). Dabei können Daten in den USA verarbeitet werden. Weitere Informationen: <a class="u" href="https://cal.com/privacy" target="_blank" rel="noopener">cal.com/privacy</a>.'],
  ['Soziale Netzwerke','Instagram, TikTok und YouTube sind nur verlinkt. Es werden keine Plugins geladen. Erst wenn Sie einen Link anklicken, gelten die Datenschutzbestimmungen des jeweiligen Anbieters.'],
  ['Schriftarten','Die Schrift „Switzer“ wird von Fontshare geladen, einem Dienst der Indian Type Foundry (Ahmedabad, Indien). Dabei übermittelt Ihr Browser Ihre IP-Adresse an die Server von Fontshare; dies kann eine Übermittlung in ein Land außerhalb der EU sein. Rechtsgrundlage ist unser berechtigtes Interesse an einer einheitlichen Darstellung der Website (Art. 6 Abs. 1 lit. f DSGVO). Weitere Informationen: <a class="u" href="https://www.fontshare.com/terms" target="_blank" rel="noopener">fontshare.com/terms</a>. Alle anderen Schriftarten werden lokal geladen.'],
  ['Cookies und Tracking','Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Dienste.'],
  ['Ihre Rechte','Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO). Außerdem können Sie sich bei einer Aufsichtsbehörde beschweren, zum Beispiel bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit.'],
  ['Universal Good','Questions about your data: '+mail]]);
 
-/* contact card */
+/* book: free times come from Cal.com, which also takes the booking, sends the emails and reads Tutu's Google Calendar */
+const CAL='https://api.cal.com/v2',CAL_USER='tutu-ua71vf',TZ='Europe/Berlin';
+const SESSIONS=[
+ {slug:'15min',n:'First visit',d:'15 min',p:'Free',note:'Free, no obligation. I confirm by email.'},
+ {slug:'45min',n:'Arrangement',d:'45 min',p:'€35',note:'€35, flowers extra. I confirm by email.'}];
+const WK=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const addDays=(d,n)=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+const wday=d=>(new Date(d+'T12:00:00Z').getUTCDay()+6)%7;
+const addMonths=(m,n)=>{const x=new Date(m+'-01T12:00:00Z');x.setUTCMonth(x.getUTCMonth()+n);return x.toISOString().slice(0,7)};
+const monthName=m=>new Date(m+'-01T12:00:00Z').toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'});
+const now=()=>new Date().toLocaleDateString('en-CA',{timeZone:TZ});
+const dm=d=>+d.slice(8)+' '+MON[+d.slice(5,7)-1];
+const book=()=>`<form class="page book" id="book" novalidate>
+  <div class="hd"><div class="large">Book a visit</div>
+  <h1 class="section">Tick a day.<br class="m-br"> I’ll come to you.</h1></div>
+  <div class="ses"><div class="large" id="lS">Session</div><div class="rows body" role="radiogroup" aria-labelledby="lS">${SESSIONS.map((s,i)=>`<label><input type="radio" name="session" value="${i}"${i?'':' checked'}><span class="n">${s.n}</span><span>${s.d}</span><span class="p">${s.p}</span></label>`).join('')}</div></div>
+  <div class="cal"><div class="top"><div class="large" id="lD">Day</div><div class="mon"><button type="button" id="prev" aria-label="Previous month">←</button><span class="large" id="month" aria-live="polite"></span><button type="button" id="next" aria-label="Next month">→</button></div></div>
+    <div class="wk cap" aria-hidden="true">${WK.map(w=>`<span>${w}</span>`).join('')}</div><div class="days" id="days" role="radiogroup" aria-labelledby="lD"></div><p class="err" id="calErr" role="alert"></p></div>
+  <div class="frm"><div class="large" id="lT">Time</div><div class="times body" id="times" role="radiogroup" aria-labelledby="lT"></div>
+    <div class="fld"><label class="large" for="bName">Your name</label><input id="bName" autocomplete="name" placeholder="First and last name"></div><p class="err" id="bNameErr"></p>
+    <div class="fld"><label class="large" for="bMail">Your email</label><input id="bMail" type="email" autocomplete="email" placeholder="you@shop.de"></div><p class="err" id="bMailErr"></p>
+    <div class="fld"><label class="large" for="bAddr">Where</label><input id="bAddr" autocomplete="street-address" placeholder="Street and number, Berlin"></div><p class="err" id="bAddrErr"></p>
+    <button class="cap go" id="go" type="submit"></button><p class="err" id="goErr" role="alert"></p>
+    <p class="cap note"><span id="note"></span><br><a class="u" href="#/datenschutz">Datenschutz</a></p></div>
+</form>${foot()}`;
+const booked=(s,when)=>`<section class="page booked"><div class="large">Booked</div><h1 class="section" tabindex="-1">See you then.</h1>
+  <p class="body primary when">${when}<br>${s.n}, ${s.d}, ${s.p==='Free'?'free':s.p}</p>
+  <p class="body sec">I’ll come to your space. A confirmation is on its way to your email.</p>
+  <p class="body sec">Something changed? Write to ${mail}.</p>
+  <a class="large u home-lnk" href="#/">Back to home</a></section>${foot()}`;
+function startBook(){
+  const $=id=>document.getElementById(id),f=$('book'),here=()=>f.isConnected;
+  let ses=0,day='',time='',slots={},busy=false,asked=0,view=now().slice(0,7),places={},fresh=true;
+  const ready=()=>day&&time,label=()=>`${WK[wday(day)]} ${dm(day)}${day.slice(0,4)===now().slice(0,4)?'':' '+day.slice(0,4)}, ${time.slice(11,16)}`;
+  const api=(path,v,opt={})=>fetch(CAL+path,{credentials:'omit',...opt,headers:{'cal-api-version':v,'Content-Type':'application/json'}});
+  function drawGo(){const b=$('go');b.textContent=busy?'Booking…':ready()?'Book '+label():day?'Now tick a time':'Tick a day and a time';b.classList.toggle('ready',!!ready()&&!busy);b.setAttribute('aria-disabled',!ready()||busy);$('note').textContent=SESSIONS[ses].note}
+  /* at most one start per hour, so the list stays short */
+  function starts(){let last=-1e9;return (slots[day]||[]).filter(t=>{const m=+t.slice(11,13)*60+ +t.slice(14,16);if(m-last<60)return false;last=m;return true})}
+  function drawTimes(){$('times').innerHTML=day?starts().map(t=>`<label><input type="radio" name="time" value="${t}"${t===time?' checked':''}>${t.slice(11,16)}</label>`).join('')+'<i></i>'.repeat((3-starts().length%3)%3):`<p class="sec">Tick a day to see its times.</p>`}
+  function drawDays(){
+    const from=view+'-01',to=addMonths(view,1)+'-01';let h='<div class="day" aria-hidden="true"></div>'.repeat(wday(from)),n=wday(from);
+    for(let d=from;d<to;d=addDays(d,1),n++){const t=+d.slice(8);
+      h+=slots[d]?`<label class="day"><span aria-hidden="true">${t}</span><input type="radio" name="day" value="${d}" aria-label="${WK[wday(d)]} ${dm(d)}"${d===day?' checked':''}></label>`:`<div class="day" aria-hidden="true">${t}</div>`}
+    $('days').innerHTML=h+'<div class="day" aria-hidden="true"></div>'.repeat((7-n%7)%7);
+    $('month').textContent=monthName(view);$('prev').disabled=view<=now().slice(0,7);
+  }
+  /* free times are fetched one month at a time, as far ahead as people look */
+  async function load(){
+    const me=++asked,m=view,today=now(),from=m+'-01'<today?today:m+'-01';
+    $('calErr').textContent='';drawDays();drawTimes();drawGo();
+    const clear=()=>Object.keys(slots).forEach(d=>{if(d.startsWith(m))delete slots[d]});
+    try{
+      const r=await api(`/slots?eventTypeSlug=${SESSIONS[ses].slug}&username=${CAL_USER}&start=${from}&end=${addMonths(m,1)}-01&timeZone=${TZ}`,'2024-09-04');
+      if(!r.ok)throw 0;const j=await r.json();if(me!==asked||!here())return;
+      clear();let any=false;Object.entries(j.data).forEach(([d,a])=>{if(a.length&&d.startsWith(m)){slots[d]=a.map(x=>x.start);any=true}});
+      if(!any&&fresh){fresh=false;view=addMonths(m,1);return load()}
+      $('calErr').innerHTML=any?'':`No free days in ${monthName(m)}. Please try the next month.`;
+    }catch(e){if(me!==asked||!here())return;clear();$('calErr').innerHTML=`I can’t load my free days right now. Please write to ${mail}.`}
+    fresh=false;
+    if(day&&!slots[day])day='';if(!starts().includes(time))time='';
+    drawDays();drawTimes();drawGo();
+  }
+  const go=n=>{if(busy)return;view=addMonths(view,n);fresh=false;load()};
+  $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+  f.addEventListener('change',e=>{const {name,value}=e.target;
+    if(busy)return;
+    if(name==='session'){ses=+value;slots={};if(day.slice(0,7)!==view)day=time='';load()}
+    if(name==='day'){const hm=time.slice(11,16);day=value;time=starts().find(t=>t.slice(11,16)===hm)||'';drawTimes();drawGo()}
+    if(name==='time'){time=value;drawGo()}
+    $('goErr').textContent='';
+  });
+  f.addEventListener('submit',async e=>{e.preventDefault();
+    if(busy)return;
+    if(!ready()){$('goErr').textContent=day?'Please tick a time.':'Please tick a day.';return}
+    const name=$('bName').value.trim(),email=$('bMail').value.trim(),addr=$('bAddr').value.trim();
+    const bad=[['bName',name,'Please enter your name.'],['bMail',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email),'Please enter a valid email address.'],['bAddr',addr,'Please enter your address.']].filter(([id,ok,m])=>{$(id+'Err').textContent=ok?'':m;$(id).setAttribute('aria-invalid',!ok);return !ok});
+    if(bad.length){$(bad[0][0]).focus();return}
+    const s=SESSIONS[ses],when=label(),start=time;busy=true;$('goErr').textContent='';drawGo();f.inert=true;
+    let msg='';
+    try{
+      const body={eventTypeSlug:s.slug,username:CAL_USER,start:new Date(start).toISOString(),attendee:{name,email,timeZone:TZ,language:'en'},bookingFieldsResponses:{notes:'Address: '+addr}};
+      if(places[s.slug])body.location={type:'attendeeAddress',address:addr};
+      const r=await api('/bookings','2026-02-25',{method:'POST',body:JSON.stringify(body)});
+      const j=await r.json().catch(()=>({}));
+      if(r.ok&&j.status==='success'){if(here()){app.innerHTML=booked(s,when);window.scrollTo(0,0);app.querySelector('h1').focus({preventScroll:true})}return}
+      const t=JSON.stringify(j.error||'');
+      msg=/available|already|conflict/i.test(t)?'taken':'fail';
+    }catch(e){msg='net'}
+    if(!here())return;
+    f.inert=false;busy=false;
+    if(msg==='taken'){time='';view=day.slice(0,7);await load();$('goErr').textContent='Sorry, that time was just taken. Please tick another.'}
+    else{drawGo();$('goErr').innerHTML=msg==='fail'?`That didn’t work, nothing is booked. Please try again or write to ${mail}.`:`The connection dropped. If no confirmation email arrives, please write to ${mail}.`}
+  });
+  /* pass the address as the place once the Cal.com session is set to "Attendee address"; until then it goes in the notes */
+  api('/event-types?username='+CAL_USER,'2024-06-14').then(r=>r.json()).then(j=>j.data.forEach(t=>{places[t.slug]=t.locations.some(l=>l.type==='attendeeAddress')})).catch(()=>{});
+  load();
+}
+
+/* contact card: messages go through Web3Forms to the hallo@ inbox (the key is meant to be public) */
+const FORM_KEY='cd9f4167-04b8-40bc-9116-8faf61831a75';
 const card=document.getElementById('card'),scrim=document.getElementById('scrim');
 function openCard(){
   closeMenu();
@@ -454,18 +630,30 @@ function openCard(){
   <form novalidate id="cform">
     <div class="fld"><label class="large" for="em">Your email</label><input id="em" type="email" placeholder="you@shop.de" autocomplete="email" required><div class="err" id="emErr">Please enter a valid email address.</div></div>
     <div class="msg"><label class="large" for="msg">Message</label><textarea id="msg" required></textarea><div class="err" id="msgErr">Please write a short message.</div></div>
+    <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
+    <div class="err" id="sendErr" role="alert">That didn’t send. Please try again, or write to <a class="u" href="mailto:${MAIL}">${MAIL}</a>.</div>
     <div class="act"><span class="mail">or write to <a class="u" href="mailto:${MAIL}">${MAIL}</a></span><div class="btns"><button class="btn" type="button" data-close>Close</button><button class="btn fill" type="submit">Send message</button></div></div>
   </form>`;
   scrim.classList.add('open');scrim.setAttribute('aria-hidden','false');document.getElementById('em').focus();
-  document.getElementById('cform').onsubmit=e=>{e.preventDefault();
+  document.getElementById('cform').onsubmit=async e=>{e.preventDefault();
     const em=document.getElementById('em'),msg=document.getElementById('msg');
     const okE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim()),okM=msg.value.trim().length>0;
     document.getElementById('emErr').style.display=okE?'none':'block';document.getElementById('msgErr').style.display=okM?'none':'block';
     if(!okE||!okM)return;
-    card.innerHTML=`<h2 class="section" id="cardTitle">Thank you.</h2>
-    <p class="body reply-body">I'll reply as soon as I can. A copy of your message is on its way to your inbox.</p>
-    <button class="btn" data-close>Close</button>
-    <p class="cap note">Prototype: nothing was sent. Please write to ${MAIL}.</p>`;
+    const f=e.target,btn=f.querySelector('[type=submit]'),err=document.getElementById('sendErr');
+    if(btn.disabled)return;
+    btn.disabled=true;btn.textContent='Sending…';err.style.display='none';
+    try{
+      const r=await fetch('https://api.web3forms.com/submit',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({access_key:FORM_KEY,subject:'New message from universalgood.de',from_name:'Universal Good website',email:em.value.trim(),message:msg.value.trim(),botcheck:f.botcheck.checked})});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok||!j.success)throw 0;
+    }catch(x){if(f.isConnected){btn.disabled=false;btn.textContent='Send message';err.style.display='block'}return}
+    if(!f.isConnected)return;
+    card.innerHTML=`<h2 class="section" id="cardTitle" tabindex="-1">Thank you.</h2>
+    <p class="body reply-body">Your message is sent. I’ll reply as soon as I can.</p>
+    <button class="btn" data-close>Close</button>`;
+    card.querySelector('[data-close]').focus();
   };
 }
 function closeCard(){scrim.classList.remove('open');scrim.setAttribute('aria-hidden','true')}
@@ -509,9 +697,11 @@ const app=document.getElementById('app'),side=document.getElementById('side'),to
 function route(){
   const r=(location.hash.replace(/^#\/?/,'')||'').toLowerCase();
   const s=S.find(x=>x.id===r);
-  const isHome=!r||!(s||['about','services','impressum','datenschutz'].includes(r));
-  app.innerHTML=isHome?home():s?seriesPage(s):r==='about'?about():r==='services'?services():r==='impressum'?impressum():datenschutz();
+  const isHome=!r||!(s||['about','services','book','impressum','datenschutz'].includes(r));
+  app.innerHTML=isHome?home():s?seriesPage(s):r==='about'?about():r==='services'?services():r==='book'?book():r==='impressum'?impressum():datenschutz();
+  if(r==='book')startBook();
   side.innerHTML=sideNav(r);side.style.display=isHome?'none':'';topNav.style.display=isHome?'':'none';
+  document.body.classList.toggle('at-book',r==='book');
   menuEl.innerHTML=menu(r);
   document.title=isHome?'Universal Good — Floral Design, Sogetsu Ikebana':(s?s.t:r[0].toUpperCase()+r.slice(1))+' — Universal Good';
   window.scrollTo(0,0);closeCard();closeLb();
