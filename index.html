@@ -208,14 +208,6 @@ main{position:relative;min-height:100vh}
 .card .reply-body{margin:12px 0 32px}
 .card .note{margin-top:20px;color:var(--muted)}
 
-/* visit counting: asked once, nothing from Google loads before a yes */
-.ask{position:fixed;right:29px;bottom:29px;z-index:25;width:343px;max-width:calc(100% - 40px);background:#000;border:1px solid var(--line);padding:20px}
-.ask[hidden]{display:none}
-.ask .btns{display:flex;gap:12px;margin-top:16px}
-.ask .btn{flex:1;text-align:center;color:var(--text)}
-.ask .btn:focus-visible{outline:1px solid var(--text);outline-offset:3px}
-.legal .blk button{text-align:left}
-
 /* photo viewer: tap a photo to see it whole, tap again to go back */
 main figure img,.home .m-cover{cursor:zoom-in}
 .lb{position:fixed;inset:0;z-index:60;background:#000;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
@@ -343,7 +335,6 @@ main figure img,.home .m-cover{cursor:zoom-in}
   .book .fld input{font-size:16px}
   .booked .section{margin-top:14px}
 
-  .ask{left:0;right:0;bottom:0;width:auto;max-width:none;border-width:1px 0 0;padding:20px 20px 28px}
   .scrim{align-items:flex-end;padding:0}
   .card{width:100%;border-width:1px 0 0;padding:28px 20px 40px}
   .card .act{flex-direction:column;align-items:flex-start;gap:16px}
@@ -371,11 +362,6 @@ main figure img,.home .m-cover{cursor:zoom-in}
 <main id="app"></main>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo"><img alt=""></div>
-
-<section class="ask" id="ask" aria-label="Cookies" hidden>
-  <p class="body primary">May I count visits with Google Analytics? It sets cookies. <a class="u" href="#/datenschutz">Datenschutz</a></p>
-  <div class="btns"><button class="btn" data-ok="no">No</button><button class="btn" data-ok="yes">Yes</button></div>
-</section>
 
 <div class="scrim" id="scrim" aria-hidden="true">
   <div class="card" role="dialog" aria-modal="true" aria-labelledby="cardTitle" id="card"></div>
@@ -533,7 +519,7 @@ const datenschutz=()=>legal('Datenschutz','Privacy policy',[
  ['Terminbuchung','Für die Terminbuchung nutze ich Cal.com (Cal.com, Inc., 2261 Market Street #4382, San Francisco, CA 94114, USA). Beim Öffnen der Buchungsseite fragt Ihr Browser dort freie Termine ab und übermittelt dabei Ihre IP-Adresse. Wenn Sie buchen, werden Name, E-Mail-Adresse, Adresse und Termin an Cal.com übermittelt und in meinem Google Kalender (Google Ireland Limited, Dublin) eingetragen, um den Termin zu vereinbaren (Art. 6 Abs. 1 lit. b DSGVO). Dabei können Daten in den USA verarbeitet werden. Weitere Informationen: <a class="u" href="https://cal.com/privacy" target="_blank" rel="noopener">cal.com/privacy</a>.'],
  ['Soziale Netzwerke','Instagram, TikTok und YouTube sind nur verlinkt. Es werden keine Plugins geladen. Erst wenn Sie einen Link anklicken, gelten die Datenschutzbestimmungen des jeweiligen Anbieters.'],
  ['Schriftarten','Die Schrift „Switzer“ wird von Fontshare geladen, einem Dienst der Indian Type Foundry (Ahmedabad, Indien). Dabei übermittelt Ihr Browser Ihre IP-Adresse an die Server von Fontshare; dies kann eine Übermittlung in ein Land außerhalb der EU sein. Rechtsgrundlage ist unser berechtigtes Interesse an einer einheitlichen Darstellung der Website (Art. 6 Abs. 1 lit. f DSGVO). Weitere Informationen: <a class="u" href="https://www.fontshare.com/terms" target="_blank" rel="noopener">fontshare.com/terms</a>. Alle anderen Schriftarten werden lokal geladen.'],
- ['Cookies und Google Analytics','Nur wenn Sie zustimmen, verwende ich Google Analytics und den Google Tag Manager (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland), um zu verstehen, wie diese Website genutzt wird. Dabei setzt Google Cookies und verarbeitet unter anderem aufgerufene Seiten, Geräte- und Browserdaten, den ungefähren Standort und die IP-Adresse. Daten können an die Google LLC in den USA übermittelt werden, die unter dem EU-U.S. Data Privacy Framework zertifiziert ist. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Google löscht die Daten spätestens nach 14 Monaten. Ohne Ihre Zustimmung wird nichts von Google Analytics geladen. Ihre Auswahl wird in Ihrem Browser gespeichert. Sie können sie jederzeit mit Wirkung für die Zukunft ändern: <button class="u" id="askAgain">Auswahl ändern</button>\nWeitere Informationen: <a class="u" href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.'],
+ ['Cookies und Tracking','Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Dienste.'],
  ['Ihre Rechte','Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO). Außerdem können Sie sich bei einer Aufsichtsbehörde beschweren, zum Beispiel bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit.'],
  ['Universal Good','Questions about your data: '+mail]]);
 
@@ -706,30 +692,6 @@ function drawTitles(){
 }
 new MutationObserver(drawTitles).observe(document.body,{childList:true,subtree:true});
 
-/* visit counting (Google Tag Manager → Google Analytics), only after a yes */
-const GTM='GTM-59QFQL9F',GA='G-61GGJVGT4K',ask=document.getElementById('ask');
-let counting=false;
-function gtag(){window.dataLayer.push(arguments)}
-const choice=v=>{try{if(v)localStorage.setItem('count-visits',v);return localStorage.getItem('count-visits')}catch(e){return v||null}};
-/* pages live behind a #, which Analytics ignores: report them as plain addresses */
-const pageInfo=()=>({page_location:location.origin+'/'+location.hash.replace(/^#\/?/,'')+location.search,page_title:document.title});
-function startCounting(){
-  if(counting)return;counting=true;
-  window.dataLayer=window.dataLayer||[];
-  gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-  gtag('set',pageInfo());
-  dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
-  const t=document.createElement('script');t.async=true;t.src='https://www.googletagmanager.com/gtm.js?id='+GTM;document.head.append(t);
-}
-function countPage(){if(counting){gtag('set',pageInfo());gtag('event','page_view',{...pageInfo(),send_to:GA})}}
-function stopCounting(){
-  const host=location.hostname.replace(/^www\./,'');
-  document.cookie.split('; ').map(c=>c.split('=')[0]).filter(n=>/^_ga/.test(n)).forEach(n=>['','; domain='+host,'; domain=.'+host].forEach(d=>document.cookie=n+'=; max-age=0; path=/'+d));
-  if(counting)location.reload();
-}
-ask.addEventListener('click',e=>{const b=e.target.closest('[data-ok]');if(!b)return;choice(b.dataset.ok);ask.hidden=true;b.dataset.ok==='yes'?startCounting():stopCounting()});
-document.addEventListener('click',e=>{if(e.target.id==='askAgain'){ask.hidden=false;ask.querySelector('button').focus()}});
-
 /* router */
 const app=document.getElementById('app'),side=document.getElementById('side'),topNav=document.getElementById('topnav');
 function route(){
@@ -744,8 +706,7 @@ function route(){
   document.title=isHome?'Universal Good — Floral Design, Sogetsu Ikebana':(s?s.t:r[0].toUpperCase()+r.slice(1))+' — Universal Good';
   window.scrollTo(0,0);closeCard();closeLb();
 }
-addEventListener('hashchange',()=>{route();countPage()});route();
-if(choice()==='yes')startCounting();else if(choice()!=='no')ask.hidden=false;
+addEventListener('hashchange',route);route();
 </script>
 </body>
 </html>
