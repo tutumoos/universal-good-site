@@ -103,7 +103,7 @@ main{position:relative;min-height:100vh}
 .home .hero{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .home .tag{position:absolute;left:min(73.6%,calc(100% - 292px));top:66.8%;width:264px;height:auto;object-fit:contain;z-index:2}
 .home .cap{position:absolute;left:36px;bottom:21px;color:var(--text-2)}
-.home .m-cover,.home .m-tag{display:none}
+.home .m-tag{display:none}
 
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,593px) 343px;grid-template-areas:"a p" "b p";grid-template-rows:auto 1fr;column-gap:40px;justify-content:space-between;align-items:start;padding-top:133px;max-width:1342px}
@@ -209,7 +209,7 @@ main{position:relative;min-height:100vh}
 .card .note{margin-top:20px;color:var(--muted)}
 
 /* photo viewer: tap a photo to see it whole, tap again to go back */
-main figure img,.home .m-cover{cursor:zoom-in}
+main figure img{cursor:zoom-in}
 .lb{position:fixed;inset:0;z-index:60;background:#000;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
 .lb.open{display:flex}
 .lb img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
@@ -296,9 +296,9 @@ main figure img,.home .m-cover{cursor:zoom-in}
   .async h3{margin:36px 0 12px}
 
   .home{height:auto;min-height:calc(100vh - 72px);display:flex;flex-direction:column;align-items:center;padding:0 0 40px}
-  .home .hero,.home .cap,.home .tag{display:none}
-  .home .m-cover{display:block;flex:none;width:520px;max-width:none;height:926px;margin:-243px 0 -232px}
-  .home .m-tag{display:block;position:relative;width:191px;height:auto;margin-top:31px}
+  .home .cap,.home .tag{display:none}
+  .home .hero{position:static;flex:none;height:85vw;margin-top:60px;object-fit:cover;object-position:23% 50%} /* the flower sits left of the film's centre */
+  .home .m-tag{display:block;position:relative;width:191px;height:auto;margin-top:88px}
 
   .about{display:flex;flex-direction:column;padding-top:43px}
   .about .portrait{order:1}.about .ab-b{order:2}
@@ -453,7 +453,6 @@ const asyncPage=()=>`<section class="async">
 const home=()=>`<section class="home">
   <video class="hero" src="media/hero.mp4" autoplay muted loop playsinline poster="img/async-01.jpg"></video>
   <img class="tag" src="img/home-tag.svg" alt="Sogetsu Ikebana, Floral Design">
-  <img class="m-cover" src="img/andata-cover.jpg" alt="andata, generative ikebana">
   <img class="m-tag" src="img/home-tag.svg" alt="Sogetsu Ikebana, Floral Design">
   <div class="cap">Generative Ikebana based on Ryuichi Sakamoto ‘andata’</div>
 </section>`;
@@ -658,11 +657,13 @@ function openCard(){
 }
 function closeCard(){scrim.classList.remove('open');scrim.setAttribute('aria-hidden','true')}
 scrim.addEventListener('click',e=>{if(e.target===scrim||e.target.closest('[data-close]'))closeCard()});
+/* phones that hold back autoplay (low power mode): start the film at the first touch */
+document.addEventListener('touchend',()=>{const v=document.querySelector('.hero');if(v&&v.paused)v.play().catch(()=>{})});
 /* photo viewer */
 const lb=document.getElementById('lb'),lbImg=lb.querySelector('img');
 const LB_FULL=/^img\/(comparison|fengtu|home-foraged|ikebono|line-study|nagel-stoff|red|special-theme|unconventional)-/; /* series photos have an uncropped copy in img/full */
 function closeLb(){lb.classList.remove('open');lbImg.onerror=null;lbImg.removeAttribute('src');document.body.style.overflow=''}
-document.addEventListener('click',e=>{const im=e.target.closest('main figure img,.home .m-cover');if(!im)return;const src=im.getAttribute('src');lbImg.onerror=()=>{lbImg.onerror=null;lbImg.src=src};lbImg.src=LB_FULL.test(src)?src.replace('img/','img/full/'):src;lbImg.alt=im.alt;lb.classList.add('open');document.body.style.overflow='hidden'});
+document.addEventListener('click',e=>{const im=e.target.closest('main figure img');if(!im)return;const src=im.getAttribute('src');lbImg.onerror=()=>{lbImg.onerror=null;lbImg.src=src};lbImg.src=LB_FULL.test(src)?src.replace('img/','img/full/'):src;lbImg.alt=im.alt;lb.classList.add('open');document.body.style.overflow='hidden'});
 lb.addEventListener('click',closeLb);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCard();closeMenu();closeLb()}});
 document.addEventListener('click',e=>{if(e.target.closest('.contact-open'))openCard()});
