@@ -144,6 +144,33 @@ document.querySelector('#contact form').addEventListener('submit', async e => {
 
 /* Text has no motion. Photos stay on the grid (no drift). */
 
+/* ---------- arriving from the Work grid: start at the photo that was clicked ----------
+   work.html links each photo to its detail page with the photo's file name as the hash
+   (vessel.html#comparison-02). Open the page with that photo in view, centred below the header,
+   or top-aligned if it is taller than the screen. Only on a fresh visit: reload and Back keep the
+   browser's own scroll position, and anything the visitor does first wins. */
+{
+  const name = decodeURIComponent(location.hash.slice(1));
+  const img = /^[\w-]+$/.test(name) && document.querySelector(`main img[src^="img/${name}."]`);
+  const nav = performance.getEntriesByType('navigation')[0];
+  if (img && (!nav || nav.type === 'navigate')) {
+    img.loading = 'eager';
+    const target = img.closest('figure') || img;
+    let moved = false;
+    const stop = () => { moved = true; };
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, stop, { once: true, passive: true }));
+    const place = () => {
+      if (moved) return;
+      const hdr = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr')) || 0;
+      const r = target.getBoundingClientRect(), room = innerHeight - hdr;
+      scrollTo(0, Math.max(0, scrollY + r.top - hdr - Math.max(16, (room - r.height) / 2)));
+    };
+    place();
+    document.fonts?.ready.then(place);           // text above may change height once the fonts arrive
+    addEventListener('load', place, { once: true });
+  }
+}
+
 /* ---------- soft fade for single photos ---------- */
 const fades = document.querySelectorAll('.fade');
 if (reduce) fades.forEach(f => f.classList.add('in'));
