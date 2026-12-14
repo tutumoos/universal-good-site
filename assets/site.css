@@ -52,7 +52,7 @@
   --fs-small:13px;
   --fs-body:15px; --lh-body:23px;
   --fs-step:20px;           /* step titles on the Service vine */
-  --fs-statement:44px; --lh-statement:42px;   /* 32/32 on phone, 34/36 on wide-margin pages */
+  --fs-statement:26px; --lh-statement:32px;   /* 24/30 on phone */
 
   /* shape */
   --radius:14px;            /* menu button, calendar day, time slot */
@@ -194,7 +194,7 @@ footer.site .mail{position:absolute;right:var(--m);bottom:0}
 
 /* ---------- shared parts on phone ---------- */
 @media (max-width:899px){
-  :root{--hdr:50px;--fs-statement:32px;--lh-statement:32px}
+  :root{--hdr:50px;--fs-statement:24px;--lh-statement:30px}
   :root,main{--col:calc(100vw - 2*var(--m));--ind:110px}
   .hdr{align-items:center}
   .hdr .title{margin-top:0;max-width:calc(100% - 60px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -436,15 +436,15 @@ body[data-page="home"] main{padding-top:0}
 }
 
 /* ---------- wide-margin pages on desktop: vessel, stories, digital, one-flower, about, services ----------
-   At 1440px: 240px margin each side, 24px gaps → photos 304 × 425, statements 34px. */
+   At 1440px: 240px margin each side, 24px gaps → photos 304 × 425, statements 26px. */
 @media (min-width:900px){
   body:is([data-page="vessel"],[data-page="stories"],[data-page="digital"],[data-page="one-flower"],[data-page="about"],[data-page="services"]) main{
     --m:calc(240/1440*100vw); --gap:24px;
     --ind:calc(var(--col) + var(--gap));
-    --fs-statement:34px; --lh-statement:36px;
+    --fs-statement:26px; --lh-statement:32px;
   }
   footer.site{--m:13px}
-  /* smaller first-line indent for the 34px statements: about half a column (~164px at 1440) */
+  /* smaller first-line indent for the statements: about half a column (~164px at 1440) */
   body:is([data-page="vessel"],[data-page="stories"],[data-page="digital"],[data-page="one-flower"],[data-page="about"],[data-page="services"]) .statement.ind,
   body:is([data-page="vessel"],[data-page="stories"],[data-page="digital"],[data-page="one-flower"],[data-page="about"],[data-page="services"]) .statement .ind,
   body[data-page="about"] .about .s2 .statement{--i:calc((var(--col) + var(--gap))/2)}
