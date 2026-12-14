@@ -1,28 +1,96 @@
-/* Universal Good — HTML prototype (built from Figma page "New site")
-   Fonts are self-hosted. No Google, no tracking. */
+/* Universal Good — site styles (first built from the Figma page "New site")
+   Fonts are self-hosted. No Google, no tracking.
+
+   Tokens come in two layers:
+   1. Base palette (--black, --grey-*, --rose): raw colours. Only the role tokens use them.
+   2. Role tokens: what the parts of the page use (--bg, --fg, --fs-*, --radius, --dur-*, --z-*).
+   Values that belong to one place (Figma offsets, photo ratios, the vine drawing) stay where they are used.
+
+   Breakpoint: phone is max-width 899px, desktop min-width 900px. Media queries can't read a
+   custom property, so 900 is written out in each query, and site.js repeats it in its innerWidth checks. */
 
 @font-face{font-family:"Switzer";src:url(../fonts/Switzer-Regular.otf) format("opentype");font-weight:400;font-display:swap}
 @font-face{font-family:"Switzer";src:url(../fonts/Switzer-Medium.otf) format("opentype");font-weight:500;font-display:swap}
 /* Hanken Grotesk (SIL Open Font License, see fonts/HankenGrotesk-OFL.txt) */
 @font-face{font-family:"Hanken";src:url(../fonts/HankenGrotesk.ttf) format("truetype");font-weight:100 900;font-display:swap}
 
+/* =====================================================================
+   TOKENS
+   ===================================================================== */
 :root{
-  --bg:#000; --fg:#EDEDE8; --fg2:#B5B5B0; --fg3:#8a8a85; --line:#2a2a2a; --rule:rgba(181,181,176,.45);
-  --chip:#1c1c1c; --neu:#1a1a1a;
+  /* base palette */
+  --black:#000; --grey-50:#0d0d0d; --grey-100:#111; --grey-150:#1a1a1a; --grey-200:#1c1c1c; --grey-300:#2a2a2a;
+  --grey-500:#4a4a47; --grey-600:#8a8a85; --grey-800:#B5B5B0; --grey-950:#EDEDE8; --rose:#e0a39a;
+
+  /* colour roles */
+  --bg:var(--black);
+  --fg:var(--grey-950);           /* text and icons */
+  --fg2:var(--grey-800);          /* secondary text, rules */
+  --fg3:var(--grey-600);          /* captions, placeholder text */
+  --line:var(--grey-300);         /* card borders */
+  --chip:var(--grey-200);         /* tag background */
+  --neu:var(--grey-150);          /* raised and pressed surfaces */
+  --slot:var(--grey-200);         /* time slot surface */
+  --hover:var(--grey-100);        /* calendar day under the cursor */
+  --placeholder:var(--grey-50);   /* behind photos while they load */
+  --disabled:var(--grey-500);
+  --error:var(--rose);
+  --scrim:rgba(0,0,0,.55);        /* behind the menu */
+  --scrim-card:rgba(0,0,0,.6);    /* behind the contact card */
+
+  /* shadows */
   --neu-out:8px 8px 18px rgba(0,0,0,.8),-6px -6px 16px rgba(255,255,255,.08),inset 1px 1px 0 rgba(255,255,255,.06);
   --neu-out-s:6px 6px 14px rgba(0,0,0,.8),-4px -4px 12px rgba(255,255,255,.08),inset 1px 1px 0 rgba(255,255,255,.06);
   --neu-in:inset 4px 4px 10px rgba(0,0,0,.85),inset -3px -3px 8px rgba(255,255,255,.07);
   --layered:0 1px 1px rgba(0,0,0,.5),0 2px 2px rgba(0,0,0,.45),0 4px 4px rgba(0,0,0,.4),0 8px 8px rgba(0,0,0,.35),0 16px 16px rgba(0,0,0,.3),0 32px 32px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.08);
-  --m:13px; --gap:12px; --hdr:64px;
-  --col:calc((100vw - var(--sb,0px) - 2*var(--m) - 2*var(--gap))/3);
-  --ind:calc(var(--col) + var(--gap) + 34px);      /* first line starts on the 522 grid line */
-  --c2:calc(var(--col) + var(--gap));               /* left edge of column 2, inside the margin */
-  --serif:"Hanken","Switzer",system-ui,sans-serif;
+  --shadow-lift:0 24px 48px rgba(0,0,0,.75),0 6px 14px rgba(0,0,0,.5);   /* work photo under the cursor */
+
+  /* type */
+  --font-body:"Switzer",system-ui,sans-serif;
+  --font-display:"Hanken","Switzer",system-ui,sans-serif;   /* Hanken Grotesk, a sans */
+  --fs-label:11px;          /* uppercase labels, footer, notes */
+  --fs-small:13px;
+  --fs-body:15px; --lh-body:23px;
+  --fs-step:20px;           /* step titles on the Service vine */
+  --fs-statement:44px; --lh-statement:42px;   /* 32/32 on phone, 34/36 on wide-margin pages */
+
+  /* shape */
+  --radius:14px;            /* menu button, calendar day, time slot */
+  --radius-btn:18px;
+
+  /* layout */
+  --m:13px;                 /* page side margin */
+  --gap:12px;               /* column gutter */
+  --hdr:64px;               /* header height */
+  --top-m:23px;             /* phone: first block under the header */
+  --section-m:48px;         /* phone: between sections */
+  --stack-m:24px;           /* phone: between the parts of a section */
+
+  /* motion */
   --ease:cubic-bezier(.2,.8,.2,1);
+  --dur-fast:.2s;           /* hover feedback */
+  --dur-fade:.3s;           /* overlays, phone menu */
+  --dur-ui:.35s;            /* menu icon, card, phone submenu */
+  --dur-base:.4s;           /* scrim, header title, FAQ */
+  --dur-slide:.45s;         /* drawer, vine dots, zoom (site.js waits 460ms for the zoom to close) */
+  --dur-lift:.6s;           /* work photo hover */
+
+  /* layers, back to front. The open menu works because the header (55) rises above the drawer (50). */
+  --z-header:30; --z-scrim:40; --z-drawer:50; --z-header-open:55; --z-menu-btn:60; --z-overlay:70; --z-zoom:80;
 }
+/* Column maths. These are worked out on the element where they are declared, so they are declared
+   on main too: a page that changes --m or --gap on main gets columns that follow. */
+:root,main{
+  --col:calc((100vw - 2*var(--m) - 2*var(--gap))/3);   /* one of three columns */
+  --ind:calc(var(--col) + var(--gap) + 34px);          /* statement first-line indent: column 2 plus 34px */
+}
+
+/* =====================================================================
+   BASE AND SHARED PARTS
+   ===================================================================== */
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.5 "Switzer",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 var(--fs-body)/1.5 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 img{display:block;max-width:100%}
@@ -32,40 +100,41 @@ img{display:block;max-width:100%}
 a.u:hover,footer a:hover,.drawer a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 
 /* ---------- header ---------- */
-.hdr{position:fixed;inset:0 0 auto 0;height:var(--hdr);padding:0 var(--m);background:var(--bg);z-index:30;display:flex;justify-content:space-between;align-items:flex-start}
-.hdr .title{margin-top:21px;font-size:11px;line-height:1.3;text-transform:uppercase;letter-spacing:.01em;transition:opacity .4s ease}
+.hdr{position:fixed;inset:0 0 auto 0;height:var(--hdr);padding:0 var(--m);background:var(--bg);z-index:var(--z-header);display:flex;justify-content:space-between;align-items:flex-start}
+.hdr .title{margin-top:21px;font-size:var(--fs-label);line-height:1.3;text-transform:uppercase;letter-spacing:.01em;transition:opacity var(--dur-base) ease}
 .neu{background:var(--neu);box-shadow:var(--neu-out);transition:box-shadow .18s ease,transform .18s ease}
 .neu:active{box-shadow:var(--neu-in);transform:scale(.98)}
-.menu-btn{margin-top:10px;width:44px;height:44px;border-radius:14px;position:relative;z-index:60;box-shadow:var(--neu-out-s)}
-.menu-btn i{position:absolute;left:13px;width:18px;height:1.5px;border-radius:1px;background:var(--fg);transition:transform .35s var(--ease),opacity .2s}
+.menu-btn{margin-top:10px;width:44px;height:44px;border-radius:var(--radius);position:relative;z-index:var(--z-menu-btn);box-shadow:var(--neu-out-s)}
+.menu-btn i{position:absolute;left:13px;width:18px;height:1.5px;border-radius:1px;background:var(--fg);transition:transform var(--dur-ui) var(--ease),opacity var(--dur-fast)}
 .menu-btn i:nth-child(1){top:15.25px}.menu-btn i:nth-child(2){top:21.25px}.menu-btn i:nth-child(3){top:27.25px}
 .menu-open .menu-btn i:nth-child(1){transform:translateY(6px) rotate(45deg)}
 .menu-open .menu-btn i:nth-child(2){opacity:0}
 .menu-open .menu-btn i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-.menu-open .hdr{z-index:55;background:transparent}
+.menu-open .hdr{z-index:var(--z-header-open);background:transparent}
 .menu-open .hdr .title{opacity:0}
 
 main{padding-top:var(--hdr)}
 
 /* ---------- drawer menu ---------- */
-.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .4s ease;z-index:40}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:476px;background:var(--bg);border-left:1px solid var(--fg2);transform:translateX(100%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s linear .45s;z-index:50;padding:120px 24px 31px;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto}
+.scrim{position:fixed;inset:0;background:var(--scrim);opacity:0;pointer-events:none;transition:opacity var(--dur-base) ease;z-index:var(--z-scrim)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:476px;background:var(--bg);border-left:1px solid var(--fg2);transform:translateX(100%);visibility:hidden;transition:transform var(--dur-slide) var(--ease),visibility 0s linear var(--dur-slide);z-index:var(--z-drawer);padding:120px 24px 31px;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto}
 .menu-open .scrim{opacity:1;pointer-events:auto}
-.menu-open .drawer{transform:none;visibility:visible;transition:transform .45s var(--ease)}
+.menu-open .drawer{transform:none;visibility:visible;transition:transform var(--dur-slide) var(--ease)}
 .drawer .brand{display:none}
 .drawer:focus{outline:none}
-.drawer .big{display:flex;justify-content:space-between;align-items:center;width:100%;font:400 32px/32px var(--serif);margin-bottom:8px;text-align:left}
+.drawer .big{display:flex;justify-content:space-between;align-items:center;width:100%;font:400 32px/32px var(--font-display);margin-bottom:8px;text-align:left}
 .drawer .big .tog{display:none}
 .drawer .sub{display:grid;grid-template-rows:1fr;margin:4px 0 20px}
 .drawer .sub>div{overflow:hidden}
-.drawer .sub a{display:block;color:var(--fg2);font-size:13px;line-height:18px;margin-bottom:6px}
-.drawer .foot{display:grid;grid-template-columns:216px 1fr;font-size:11px;line-height:16px;color:var(--fg2)}
+.drawer .sub a{display:block;color:var(--fg2);font-size:var(--fs-small);line-height:18px;margin-bottom:6px}
+.drawer .foot{display:grid;grid-template-columns:216px 1fr;font-size:var(--fs-label);line-height:16px;color:var(--fg2)}
 .drawer .foot a{display:block}
 .drawer [aria-current="page"]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 
 /* ---------- small type parts ---------- */
-.tag{display:inline-block;background:var(--chip);padding:0 5px;line-height:23px;font-size:15px;color:var(--fg)}
-.statement{font:400 44px/42px var(--serif);margin:0;letter-spacing:-.005em}
+.tag{display:inline-block;background:var(--chip);padding:0 5px;line-height:var(--lh-body);font-size:var(--fs-body);color:var(--fg)}
+/* font-size is !important to beat the inline font-size on one-flower.html; remove both together */
+.statement{font:400 var(--fs-statement)/var(--lh-statement) var(--font-display);font-size:var(--fs-statement)!important;margin:0;letter-spacing:-.005em}
 .ind{text-indent:var(--i,var(--ind))}
 .tagline{text-align:center;text-transform:uppercase;line-height:18px;margin:129px 0 173px}
 
@@ -78,70 +147,80 @@ main{padding-top:var(--hdr)}
 .statement .br{display:block}
 
 /* ---------- buttons ---------- */
-.btn{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 32px;border-radius:18px;font-size:15px;color:var(--fg);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 32px;border-radius:var(--radius-btn);font-size:var(--fs-body);color:var(--fg);white-space:nowrap}
 .btn svg{width:12px;height:12px;flex:none}
 .btn svg path{stroke:var(--fg);stroke-width:1.25;stroke-linecap:round;fill:none}
 .btn[disabled]{opacity:.4;cursor:default;box-shadow:none}
 
 /* ---------- footer ---------- */
-footer.site{margin-top:160px;padding:0 var(--m) 0;height:48px;position:relative;font-size:11px;line-height:16px;color:var(--fg2)}
+footer.site{margin-top:160px;padding:0 var(--m);height:48px;position:relative;font-size:var(--fs-label);line-height:16px;color:var(--fg2)}
 footer.site .copy{position:absolute;left:var(--m);bottom:0}
 footer.site .social{position:absolute;left:420px;top:0}
 footer.site .social a{display:block;line-height:16px}
 footer.site .legal{position:absolute;left:827px;bottom:0}
 footer.site .legal a{display:block}
 footer.site .mail{position:absolute;right:var(--m);bottom:0}
-footer.site{margin-bottom:0}
-body>footer.site{padding-bottom:0}
 
 /* ---------- overlay cards ---------- */
-.overlay{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .3s ease}
+/* the column can't grow past the screen, so the card's max-width:100% means the screen and not its own 560px */
+.overlay{position:fixed;inset:0;z-index:var(--z-overlay);display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:20px;background:var(--scrim-card);opacity:0;pointer-events:none;transition:opacity var(--dur-fade) ease}
 .overlay.open{opacity:1;pointer-events:auto}
-.card{position:relative;width:560px;max-width:100%;background:#000;border:1px solid var(--line);padding:29px 40px 41px;transform:translateY(10px) scale(.985);transition:transform .35s var(--ease)}
+.card{position:relative;width:560px;max-width:100%;background:var(--bg);border:1px solid var(--line);padding:29px 40px 41px;transform:translateY(10px) scale(.985);transition:transform var(--dur-ui) var(--ease)}
 .overlay.open .card{transform:none}
-.card h2{font:400 34px/40px var(--serif);margin:0 0 20px}
+.card h2{font:400 34px/40px var(--font-display);margin:0 0 20px}
 .card .x{position:absolute;top:16px;right:14px;width:32px;height:32px;display:grid;place-items:center}
 .card .x svg{width:16px;height:16px}
 .card .x path{stroke:var(--fg);stroke-width:1.5;stroke-linecap:round}
-.card label{display:block;font-size:11px;line-height:1.3;text-transform:uppercase}
-.card .field{border-bottom:1px solid var(--line);padding:24px 0 10px;margin-bottom:20px}
-.card .field input{display:block;width:100%;margin-top:8px;background:none;border:0;color:var(--fg);font:inherit;padding:0;outline:none}
-.card ::placeholder{color:var(--fg3)}
+/* form fields: the contact card and the booking page share these */
+.card label,.field label{display:block;font-size:var(--fs-label);line-height:1.3;text-transform:uppercase}
+.field{border-bottom:1px solid var(--line);padding:24px 0 10px;margin-bottom:20px}
+.field input{display:block;width:100%;margin-top:8px;background:none;border:0;color:var(--fg);font:inherit;padding:0;outline:none}
+.card ::placeholder,.field ::placeholder{color:var(--fg3)}
 .card textarea{display:block;width:100%;height:141px;margin-top:11px;background:none;border:.5px solid var(--fg);color:var(--fg);font:inherit;padding:10px 12px;resize:vertical;outline:none}
-.card .field:focus-within{border-color:var(--fg2)}
+.field:focus-within{border-color:var(--fg2)}
 .card .actions{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:20px}
-.card .actions small{font:400 11px/1.3 var(--serif)}
-.card .err{color:#e0a39a;font-size:11px;margin:8px 0 0;min-height:0}
+.card .actions small{font:400 var(--fs-label)/1.3 var(--font-display)}
+.card .err{color:var(--error);font-size:var(--fs-label);margin:8px 0 0}
 .card .reply-text{margin:0}
 .card.reply h2{margin-bottom:12px}
 
-/* ---------- phone ---------- */
+/* ---------- tap a photo to zoom in, tap again to zoom back ---------- */
+.zoomable{cursor:zoom-in}
+.zoom{position:fixed;inset:0;z-index:var(--z-zoom);background:rgba(0,0,0,0);transition:background var(--dur-slide) var(--ease);cursor:zoom-out}
+.zoom.on{background:var(--bg)}
+.zoom img{position:fixed;margin:0;max-width:none;object-fit:cover;transition:left var(--dur-slide) var(--ease),top var(--dur-slide) var(--ease),width var(--dur-slide) var(--ease),height var(--dur-slide) var(--ease)}
+.zoom .zx{position:fixed;top:13px;right:13px;width:40px;height:40px;display:grid;place-items:center;opacity:0;transition:opacity var(--dur-fade)}
+.zoom.on .zx{opacity:1}
+
+/* ---------- shared parts on phone ---------- */
 @media (max-width:899px){
-  :root{--hdr:50px;--col:calc(100vw - 2*var(--m));--ind:110px}
+  :root{--hdr:50px;--fs-statement:32px;--lh-statement:32px}
+  :root,main{--col:calc(100vw - 2*var(--m));--ind:110px}
   .hdr{align-items:center}
   .hdr .title{margin-top:0;max-width:calc(100% - 60px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .menu-btn{margin-top:0;width:40px;height:40px;border-radius:12px}
   .menu-btn i{left:11px}.menu-btn i:nth-child(1){top:13.25px}.menu-btn i:nth-child(2){top:19.25px}.menu-btn i:nth-child(3){top:25.25px}
-  .drawer{width:100%;border-left:0;padding:94px var(--m) 31px;transform:none;opacity:0;transition:opacity .3s ease,visibility 0s linear .3s}
-  .menu-open .drawer{opacity:1;transition:opacity .3s ease}
+  .drawer{width:100%;border-left:0;padding:94px var(--m) 31px;transform:none;opacity:0;transition:opacity var(--dur-fade) ease,visibility 0s linear var(--dur-fade)}
+  .menu-open .drawer{opacity:1;transition:opacity var(--dur-fade) ease}
   .menu-open .hdr .title{opacity:1}
   .menu-open .hdr .title::before{content:"Universal Good";}
   .menu-open .hdr .title span{display:none}
   .drawer .big{font-size:26px;line-height:30px;margin-bottom:6px}
   .drawer .big .tog{display:block;font:inherit;width:18px;text-align:center}
-  .drawer .sub{grid-template-rows:0fr;margin:0;transition:grid-template-rows .35s var(--ease),margin .35s var(--ease)}
+  .drawer .sub{grid-template-rows:0fr;margin:0;transition:grid-template-rows var(--dur-ui) var(--ease),margin var(--dur-ui) var(--ease)}
   .drawer .work-open .sub{grid-template-rows:1fr;margin:4px 0 16px}
   .drawer .tog::before{content:"+"}
   .drawer .work-open .tog::before{content:"\2212"}
   .drawer .foot{grid-template-columns:227px 1fr}
-  .statement{font-size:32px;line-height:32px}
   .tagline{margin:17px auto 31px}
-  .card{padding:29px 20px 40px;border-width:1px 0 0}
+  .overlay{padding:20px 0}
+  .card{padding:29px 20px 40px;border-width:1px 0 0}   /* full screen width, with only a top border */
   .card h2{font-size:30px;line-height:36px}
   .card .actions{flex-direction:column-reverse;align-items:stretch}
   .card .actions .btn{justify-content:center}
-  footer.site{margin-top:48px;height:64px}
-  footer.site .copy{left:var(--m)}
+  a.btn[href="book.html"]{height:44px;padding:0 20px;border-radius:var(--radius);font-size:var(--fs-small);gap:10px}
+  a.btn[href="book.html"] svg{width:10px;height:10px}
+  footer.site{margin-top:var(--section-m);height:64px}
   footer.site .social{left:202px}
   footer.site .legal{left:var(--m);top:0;bottom:auto}
   footer.site .mail{left:var(--m);right:auto;top:32px;bottom:auto}
@@ -157,31 +236,39 @@ body>footer.site{padding-bottom:0}
 
 /* ---------- onboarding ---------- */
 body[data-page="home"] main{padding-top:0}
-.intro-page{height:100svh;overflow:hidden;position:relative;background:#000}
-.intro-page video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.intro-page .brand,.intro-page .enter{position:absolute;top:50%;transform:translateY(-50%);color:var(--fg);z-index:2}
-.intro-page .brand{left:var(--m);font-size:11px;line-height:1.3;text-transform:uppercase}
-.intro-page .enter{right:var(--m);font-size:11px;line-height:1.3;text-transform:uppercase;padding:14px 0}
-.intro-page .sound{position:absolute;right:calc(var(--m) - 10px);bottom:8px;z-index:2;width:44px;height:44px;display:grid;place-items:center;opacity:.85;transition:opacity .2s}
-.intro-page .sound:hover{opacity:1}
-.intro-page .sound svg{width:24px;height:24px}
-.intro-page .sound path{fill:none;stroke:var(--fg);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.intro-page .sound .on{display:none}
-.intro-page .sound[aria-pressed="true"] .on{display:inline}
-.intro-page .sound[aria-pressed="true"] .off{display:none}
+.intro-page{height:100svh;overflow:hidden;position:relative;background:var(--bg)}
+.intro-page canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}   /* the stem, drawn by assets/vine.js */
+/* one layout at every size, on the centre line: title 12px from the top, Enter 12px from the bottom */
+.intro-page .brand,.intro-page .enter{position:absolute;left:50%;transform:translateX(-50%);z-index:1;color:var(--fg);font-size:var(--fs-label);line-height:1.3;text-transform:uppercase;white-space:nowrap}
+.intro-page .brand{top:12px;margin:0;font-weight:inherit;text-align:center}
+.intro-page .sub{position:absolute;left:var(--m);top:50%;transform:translateY(-50%);z-index:1;margin:0;color:var(--fg);font-size:var(--fs-label);line-height:1.3;text-transform:uppercase;text-align:center;white-space:nowrap}   /* left edge, half-way down; vine.js keeps the stem clear of it */
+.intro-page .enter{bottom:calc(2px + env(safe-area-inset-bottom));padding:10px 0;transition:opacity 1.2s var(--ease)}
+.intro-page .enter.waiting{opacity:.3}   /* until the stem reaches it */
 .intro-page .enter:hover{text-decoration:underline;text-underline-offset:3px}
-.intro-page .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.25),transparent 20%,transparent 80%,rgba(0,0,0,.25));z-index:1}
 
 /* ---------- work grid ---------- */
-.wgrid{display:grid;grid-template-columns:repeat(7,1fr);column-gap:13px;row-gap:43px;padding:0 var(--m);align-items:start}
+.wgrid{display:grid;grid-template-columns:repeat(7,1fr);column-gap:13px;row-gap:43px;padding:0 var(--m);align-items:start;container-type:inline-size}
 .wgrid a{display:block;will-change:transform;transform-origin:50% 100%}
-.wgrid .ph{display:block;overflow:hidden;background:#0d0d0d}
+.wgrid .ph{display:block;overflow:hidden;background:var(--placeholder)}
 .wgrid img{width:100%;height:100%;object-fit:cover}
+/* every photo the same height: one column = (grid width − 6 gaps) / 7, as tall as a 191:267 photo.
+   !important beats the inline aspect-ratio on each photo in work.html */
+.wgrid a .ph{aspect-ratio:auto!important;height:calc((100cqw - 78px) / 7 * 267 / 191)}
+/* entrance: photos float up softly, one after another */
+@keyframes float-in{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
+.wgrid a.rise-in{animation:float-in 2.6s cubic-bezier(.16,.6,.2,1) backwards}
+/* the photo under the cursor floats out */
+@media (hover:hover){
+  .wgrid .ph{transition:transform var(--dur-lift) var(--ease),box-shadow var(--dur-lift) var(--ease)}
+  .wgrid a:hover{position:relative;z-index:3}
+  .wgrid a:hover .ph{transform:translateY(-10px) scale(1.05);box-shadow:var(--shadow-lift);animation:float 3.2s ease-in-out var(--dur-lift) infinite}
+  @keyframes float{0%,100%{transform:translateY(-10px) scale(1.05)}50%{transform:translateY(-16px) scale(1.05)}}
+}
 
 /* ---------- work detail ---------- */
 .dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap);row-gap:12px;padding:6px var(--m) 0;align-items:start}
 .dgrid figure{margin:0;will-change:transform}
-.dgrid figure img{width:100%;aspect-ratio:463/648;object-fit:cover;background:#0d0d0d}
+.dgrid figure img{width:100%;aspect-ratio:463/648;object-fit:cover;background:var(--placeholder)}
 .dgrid figcaption{margin-top:8px;font-size:10px;line-height:14px;min-height:14px;color:var(--fg3)}
 .dgrid .full{grid-column:1/-1}.dgrid .full img{aspect-ratio:1414/988}
 .dgrid .two img{aspect-ratio:939/648}
@@ -192,25 +279,24 @@ body[data-page="home"] main{padding-top:0}
 .dgrid a.vid{display:block;position:relative}
 .dgrid a.vid::after{content:"";position:absolute;right:12px;top:12px;width:0;height:0;border-left:11px solid var(--fg);border-top:7px solid transparent;border-bottom:7px solid transparent;opacity:.85}
 .dlinks{display:flex;justify-content:space-between;align-items:center;padding:0 var(--m);margin-top:164px}
-.story{display:grid;grid-template-columns:260px 614px;column-gap:31px;padding-left:calc(var(--m) + var(--ind));row-gap:36px}
-.story h3{font-size:15px;font-weight:400;margin:0;line-height:23px}
-.story p{margin:0;line-height:23px}
-.story p+p{margin-top:23px}
+/* text blocks on the Digital page: headings in photo column 1, text from column 2, at most 614px wide */
+.story{display:grid;grid-template-columns:var(--col) minmax(0,614px);column-gap:var(--gap);row-gap:36px;padding:0 var(--m)}
+.story h3{font-size:var(--fs-body);font-weight:400;margin:0;line-height:var(--lh-body)}
+.story p{margin:0;line-height:var(--lh-body)}
+.story p+p{margin-top:var(--lh-body)}
 .async-head{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:30px 0 0 18px}
 .async-head img{width:224px;height:110px}
-.async-head a{margin:0}
 
 /* ---------- about ---------- */
 .about section{position:relative;padding:0 var(--m)}
 .about .tagpos{position:absolute;left:var(--m);top:6px}
 .about .s1{margin-top:52px}
-.about .s2{margin-top:137px;display:grid;grid-template-columns:var(--col) 1fr;column-gap:46px}
+.about .s2{margin-top:137px;display:grid;grid-template-columns:var(--col) 1fr;column-gap:var(--gap)}
 .about .s2 .portrait{margin-top:0;align-self:start}
 .about .s2 .portrait img{width:100%;aspect-ratio:463/676;object-fit:cover}
 .about .s2 .right{position:relative;padding-top:24px;display:flex;flex-direction:column;justify-content:space-between}
 .about .s2 .right .tag{position:absolute;top:30px;left:0}
-.about .s2 .statement{--i:calc(var(--col) + var(--gap) - 34px)}
-.about .certs{margin:80px 0 36px 5px;line-height:23px}
+.about .certs{margin:80px 0 36px 5px;line-height:var(--lh-body)}
 .about .certs ul{list-style:none;margin:0;padding:0 0 0 16px;line-height:22.5px}
 .about .s3{margin-top:115px}
 .about .s4{margin-top:193px}
@@ -224,20 +310,20 @@ body[data-page="home"] main{padding-top:0}
 .svc .s1 .book{position:relative;z-index:3;display:flex;justify-content:flex-end;margin-top:24px;width:calc(2*var(--col) + var(--gap) - 52px)}
 .svc .photo{position:absolute;right:var(--m);top:120px;width:var(--col);margin:0;z-index:1}
 .svc .photo img{width:100%;aspect-ratio:463/648;object-fit:cover}
-.svc .how{position:relative;margin-top:-44px;height:calc(1150/1440*100vw)}
-.svc .how>.tag{position:absolute;left:26px;top:119px;z-index:2}
+/* the vine is drawn inside the side margins: about 78% of its first size at 1440px */
+.svc .how{position:relative;margin-top:-44px;height:calc(1150/1440*(100vw - 2*var(--m)))}
+.svc .how>.tag{position:absolute;left:var(--m);top:119px;z-index:2}
+.svc .mbook{display:none}
 .vine{position:relative}
-.vine-d{position:absolute;inset:0 0 auto 0;width:100%;aspect-ratio:1440/1384;pointer-events:none}
+.vine-d{position:absolute;top:0;left:var(--m);width:calc(100% - 2*var(--m));aspect-ratio:1440/1384;pointer-events:none}
 .vine-d svg{width:100%;height:100%;overflow:visible}
 .vine path.seg{fill:none;stroke:var(--fg);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-.vine .dot{fill:var(--fg);transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.vine .dot{fill:var(--fg);transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform var(--dur-slide) cubic-bezier(.3,1.6,.5,1)}
 .vine .dot.on{transform:scale(1)}
 .vine .traveller{fill:var(--fg);opacity:0;transition:opacity .8s}
 .vine .traveller.on{opacity:.9}
-.vine .lbl{opacity:1}
-.vine .lbl.on{opacity:1;transform:none}
-.vine text{font-family:"Switzer",sans-serif;font-size:15px;fill:var(--fg)}
-.vine text.t{font-family:var(--serif);font-size:20px}
+.vine text{font-family:var(--font-body);font-size:var(--fs-body);fill:var(--fg)}
+.vine text.t{font-family:var(--font-display);font-size:var(--fs-step)}
 .vine text.d{fill:var(--fg2)}
 .vine .again-ic{transform-box:fill-box;transform-origin:center}
 .vine .again-ic.spin{animation:spin .9s cubic-bezier(.4,0,.2,1)}
@@ -247,19 +333,19 @@ body[data-page="home"] main{padding-top:0}
 .svc .s3{position:relative;padding:0 var(--m)}
 .svc .s3 .tag{position:absolute;left:var(--m);top:6px}
 .svc .faq{position:relative;margin-top:143px;padding:0 var(--m)}
-.svc .faq>.tag{position:absolute;left:26px;top:17px}
-.faq ul{list-style:none;margin:0 0 0 calc(var(--ind));padding:0}
+.svc .faq>.tag{position:absolute;left:var(--m);top:17px}
+.faq ul{list-style:none;margin:0 0 0 var(--ind);padding:0}
 .faq li{border-bottom:1px solid var(--fg2)}
-.faq .q{display:grid;grid-template-columns:48px 1fr;width:100%;text-align:left;padding:18px 0;font:400 18px/1.3 var(--serif);transition:padding .4s var(--ease)}
+.faq .q{display:grid;grid-template-columns:48px 1fr;width:100%;text-align:left;padding:18px 0;font:400 18px/1.3 var(--font-display);transition:padding var(--dur-base) var(--ease)}
 .faq .open .q{padding-bottom:8px}
-.faq .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.faq .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur-base) var(--ease)}
 .faq .open .a{grid-template-rows:1fr}
 .faq .a>div{overflow:hidden}
-.faq .a p{margin:0;padding:0 40px 18px 48px;color:var(--fg2);font-family:var(--serif);font-size:13px;line-height:20px}
+.faq .a p{margin:0;padding:0 40px 18px 48px;color:var(--fg2);font-family:var(--font-display);font-size:var(--fs-small);line-height:20px}
 
 /* ---------- book ---------- */
 .bk .head{padding:0 var(--m);margin-top:84px}
-.bk .wrap{display:flex;gap:75px;padding-left:calc(295/1440*100vw);margin-top:83px;align-items:flex-start}
+.bk .wrap{display:flex;flex-wrap:wrap;gap:64px 75px;padding:0 var(--m) 0 calc(295/1440*100vw);margin-top:83px;align-items:flex-start}   /* on narrow desktops the times drop below the calendar */
 .cal{width:406px}
 .cal .top{display:flex;justify-content:space-between;align-items:center;height:20px;line-height:20px}
 .cal .nav{display:flex;gap:24px;margin-right:8px}
@@ -267,154 +353,122 @@ body[data-page="home"] main{padding-top:0}
 .cal .nav button[disabled]{opacity:.25;cursor:default}
 .cal .nav svg{width:7px;height:12px}.cal .nav path{fill:none;stroke:var(--fg);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
 .cal .days{display:grid;grid-template-columns:repeat(7,58px);margin-top:20px;row-gap:10px}
-.cal .dow{text-align:center;height:20px;line-height:20px;margin-bottom:24px;font-size:15px}
-.cal .day{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;justify-self:start;transition:box-shadow .2s ease,background .2s}
-.cal .day:not([disabled]):hover{background:#111}
-.cal .day[disabled]{color:#4a4a47;cursor:default}
+.cal .dow{text-align:center;height:20px;line-height:20px;margin-bottom:24px;font-size:var(--fs-body)}
+.cal .day{width:48px;height:48px;border-radius:var(--radius);display:grid;place-items:center;justify-self:start;transition:box-shadow var(--dur-fast) ease,background var(--dur-fast)}
+.cal .day:not([disabled]):hover{background:var(--hover)}
+.cal .day[disabled]{color:var(--disabled);cursor:default}
 .cal .day[aria-pressed="true"]{background:var(--neu);box-shadow:var(--neu-in)}
-.times{width:463px}
+.times{flex:1 1 0;min-width:340px;max-width:463px}   /* shrinks a little beside the calendar, then wraps under it */
 .times .date{line-height:20px;height:20px}
-.times .slots{display:grid;grid-template-columns:repeat(3,143px);gap:17px;margin-top:24px}
-.slot{height:48px;border-radius:14px;background:#1c1c1c;box-shadow:var(--layered);transition:box-shadow .2s ease,background .2s ease}
+.times .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-top:24px}
+.slot{height:48px;border-radius:var(--radius);background:var(--slot);box-shadow:var(--layered);transition:box-shadow var(--dur-fast) ease,background var(--dur-fast) ease}
 .slot[aria-pressed="true"]{background:var(--neu);box-shadow:var(--neu-in)}
-.times .go{margin-top:61px}
-.times .note{color:var(--fg2);margin:14px 0 0;font-size:11px;line-height:1.4;min-height:18px}
+.times .details{margin-top:40px}
+.times .details .field:last-child{margin-bottom:0}
+.times .go{margin-top:40px}
+.times .note{color:var(--fg2);margin:14px 0 0;font-size:var(--fs-label);line-height:1.4;min-height:18px}
 
 /* ---------- legal ---------- */
-.legal-text{display:grid;grid-template-columns:260px 614px;column-gap:31px;row-gap:36px;margin:158px 0 0 calc(357/1440*100vw)}
-.legal-text h2{font-size:15px;font-weight:400;margin:0;line-height:23px}
-.legal-text p{margin:0;line-height:23px}
-.legal-text p+p{margin-top:0}
+.legal-text{display:grid;grid-template-columns:minmax(0,260px) minmax(0,614px);column-gap:31px;row-gap:36px;margin:158px var(--m) 0 calc(357/1440*100vw)}   /* columns shrink on narrow desktops instead of running off the edge */
+.legal-text h2{font-size:var(--fs-body);font-weight:400;margin:0;line-height:var(--lh-body)}
+.legal-text p{margin:0;line-height:var(--lh-body)}
 .legal-text .stand{grid-column:2}
 
 /* ---------- pages on phone ---------- */
 @media (max-width:899px){
-  .intro-page .brand{top:24px;transform:none}
-  .intro-page .enter{top:auto;bottom:16px;transform:none}
-  .intro-page .sound{bottom:auto;top:13px}
   .wgrid{grid-template-columns:repeat(2,1fr);row-gap:13px;column-gap:13px}
   .wgrid a{grid-column:auto/span 1!important;grid-row:auto!important}
   .wgrid a.wide{grid-column:auto/span 2!important}
+  .wgrid a .ph{height:calc((100cqw - 13px) / 2 * 267 / 191)}
+  /* a photo left alone in its row (marked .solo by site.js) fills both columns, keeping its portrait shape */
+  .wgrid a.solo{grid-column:auto/span 2!important}
+  .wgrid a.solo .ph{height:calc(100cqw * 267 / 191)}
   .dgrid{grid-template-columns:1fr;row-gap:25px}
   .dgrid>*{grid-column:1!important;grid-row:auto!important}
-  .dgrid .intro{font-size:32px!important;line-height:32px;width:auto!important}
+  .dgrid .intro{width:auto!important;margin:var(--top-m) 0!important}
   .dgrid .two img,.dgrid .tall img{aspect-ratio:463/648}
-  .dgrid .intro{margin:23px 0!important}
-  .dgrid .brk{margin:23px 0}
-  .dlinks{margin-top:48px}
-  .story{grid-template-columns:1fr;padding-left:0;row-gap:8px;padding:0 var(--m)}
-  .story p+h3,.story p+p+h3{margin-top:24px}
-  .async-head{flex-direction:column;align-items:flex-start;gap:12px;padding:12px var(--m) 0}
-  main>[style*="margin-top"]{margin-top:48px!important}
+  .dgrid .brk{margin:var(--top-m) 0}
+  .dlinks{margin-top:var(--section-m)}
+  .story{grid-template-columns:1fr;padding:0 var(--m);row-gap:8px}
+  .story p+h3{margin-top:var(--stack-m)}
+  .async-head{gap:12px;padding:12px var(--m) 0}
   .async-head a{margin:0 0 12px}
-  .about .s1{margin-top:23px}
+  /* sections that carry an inline margin-top (digital, stories, vessel) */
+  main>[style*="margin-top"]{margin-top:var(--section-m)!important}
+  .about .s1{margin-top:var(--top-m)}
   .about .s1 .tagpos,.svc .s1 .tag,.svc .s3 .tag,.about .s3 .tagpos,.about .s4 .tagpos{top:4px}
-  .about .s2{grid-template-columns:1fr;margin-top:48px;row-gap:24px}
+  .about .s2{grid-template-columns:1fr;margin-top:var(--section-m);row-gap:var(--stack-m)}
   .about .s2 .right{padding-top:0;order:-1}
   .about .s2 .right .tag{top:4px}
-  .about .s2 .statement{--i:110px}
-  .about .certs{margin:24px 0 0}
-  .about .s3,.about .s4{margin-top:48px}
-  .about .practice-photo{width:72%;margin:24px auto 0}
-  .svc .s1{margin-top:23px}
+  .about .certs{margin:var(--stack-m) 0 0}
+  .about .s3,.about .s4{margin-top:var(--section-m)}
+  .about .practice-photo{width:72%;margin:var(--stack-m) auto 0}
+  .svc .s1{margin-top:var(--top-m)}
   .svc .s1 .txt{width:auto}
-  .svc .s1 .book{display:flex;justify-content:flex-start;width:auto;margin-top:24px}
-  .svc .photo{position:static;width:auto;margin:24px 0 0}
-  .svc .how{margin-top:48px;height:auto;padding:0 var(--m)}
+  .svc .s1 .book{justify-content:flex-start;width:auto}
+  .svc .photo{position:static;width:auto;margin:var(--stack-m) 0 0}
+  .svc .how{margin-top:var(--section-m);height:auto;padding:0 var(--m)}
   .svc .how>.tag{position:static}
   .vine-d{display:none}
-  .vine-m{display:block;position:relative;height:573px;margin:24px 0 0 calc(-1*var(--m))}
+  .vine-m{display:block;position:relative;height:573px;margin:var(--stack-m) 0 0 calc(-1*var(--m))}
   .vine-m>svg{position:absolute;left:0;top:0;width:80px;height:573px;overflow:visible}
   .vine-m .lbl{position:absolute;left:96px;right:0}
-  .vine-m .lbl b{display:block;font:400 20px/30px var(--serif)}
+  .vine-m .lbl b{display:block;font:400 var(--fs-step)/30px var(--font-display)}
   .vine-m .lbl span{display:block;color:var(--fg2)}
   .vine-m .again-ic{width:18px;height:18px;display:block;margin-bottom:2px}
   .svc .mbook{display:block;margin-top:25px}
-  .svc .s3{margin-top:48px}
-  .svc .faq{margin-top:48px}
+  .svc .s3,.svc .faq{margin-top:var(--section-m)}
   .svc .faq>.tag{position:static;margin-bottom:12px}
   .faq ul{margin:0}
   .faq .q{font-size:17px;grid-template-columns:36px 1fr}
   .faq .a p{padding:0 0 18px 36px}
-  .bk .head{margin-top:23px}
+  .bk .head{margin-top:var(--top-m)}
   .bk .wrap{flex-direction:column;padding:0 var(--m);margin-top:40px;gap:40px}
   .cal{width:100%}
   .cal .days{grid-template-columns:repeat(7,1fr)}
   .cal .day{justify-self:center;width:44px;height:44px;border-radius:13px}
-  .times{width:100%}
+  .times{flex:none;width:100%;min-width:0;max-width:none}
   .times .slots{grid-template-columns:repeat(3,1fr);gap:12px}
   .times .go{margin-top:32px}
-  .legal-text{grid-template-columns:1fr;row-gap:6px;margin:23px var(--m) 0}
-  .legal-text p{margin-bottom:24px}
+  .legal-text{grid-template-columns:1fr;row-gap:6px;margin:var(--top-m) var(--m) 0}
+  .legal-text p{margin-bottom:var(--stack-m)}
   .legal-text .stand{grid-column:1}
 }
-@media (min-width:900px){ .svc .mbook{display:none} }
 
-/* ---------- work detail pages: calmer, with wide side margins ----------
-   At 1440 px: 240 px margin each side, 24 px gaps → photos 304 × 425. Hanken statements 34 px. */
+/* ---------- wide-margin pages on desktop: vessel, stories, digital, one-flower, about, services ----------
+   At 1440px: 240px margin each side, 24px gaps → photos 304 × 425, statements 34px. */
 @media (min-width:900px){
   body:is([data-page="vessel"],[data-page="stories"],[data-page="digital"],[data-page="one-flower"],[data-page="about"],[data-page="services"]) main{
     --m:calc(240/1440*100vw); --gap:24px;
-    --col:calc((100vw - var(--sb,0px) - 2*var(--m) - 2*var(--gap))/3);
     --ind:calc(var(--col) + var(--gap));
+    --fs-statement:34px; --lh-statement:36px;
   }
-  body:is([data-page="vessel"],[data-page="stories"],[data-page="digital"],[data-page="one-flower"]) .dgrid{row-gap:24px}
-  body:is([data-page="vessel"],[data-page="stories"],[data-page="digital"],[data-page="one-flower"]) .story{grid-template-columns:260px minmax(0,614px);padding-right:var(--m)}
-  body:is([data-page="vessel"],[data-page="stories"],[data-page="digital"],[data-page="one-flower"]) .async-head{padding-left:var(--m)}
   footer.site{--m:13px}
-  /* About and Service follow the same margins */
-  .about .s2{column-gap:var(--gap)}
-  .about .s2 .statement{--i:calc(var(--col) + var(--gap))}
-  .about .s2 .right .tag{top:30px}
-  .svc .how>.tag{left:var(--m)}
-  .svc .faq>.tag{left:var(--m)}
-  .svc .faq>.tag{top:17px}
-  /* vine drawn inside the margins: about 78% of its first size at 1440 px */
-  .svc .how{height:calc(1150/1440*(100vw - 2*var(--m)))}
-  .svc .vine-d{left:var(--m);right:auto;width:calc(100% - 2*var(--m))}
-}
-
-/* ---------- Work grid: the photo under the cursor floats out ---------- */
-@media (hover:hover){
-  .wgrid .ph{transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
-  .wgrid a:hover{position:relative;z-index:3}
-  .wgrid a:hover .ph{transform:translateY(-10px) scale(1.05);box-shadow:0 24px 48px rgba(0,0,0,.75),0 6px 14px rgba(0,0,0,.5);animation:float 3.2s ease-in-out .6s infinite}
-  @keyframes float{0%,100%{transform:translateY(-10px) scale(1.05)}50%{transform:translateY(-16px) scale(1.05)}}
-}
-
-/* ---------- tap a photo to zoom in, tap again to zoom back ---------- */
-.zoomable{cursor:zoom-in}
-.zoom{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,0);transition:background .45s var(--ease);cursor:zoom-out}
-.zoom.on{background:#000}
-.zoom img{position:fixed;margin:0;max-width:none;object-fit:cover;transition:left .45s var(--ease),top .45s var(--ease),width .45s var(--ease),height .45s var(--ease)}
-.zoom .zx{position:fixed;top:13px;right:13px;width:40px;height:40px;display:grid;place-items:center;opacity:0;transition:opacity .3s}
-.zoom.on .zx{opacity:1}
-
-@media (min-width:900px){
-  body:is([data-page="vessel"],[data-page="stories"],[data-page="digital"],[data-page="one-flower"],[data-page="about"],[data-page="services"]) .statement{font-size:34px!important;line-height:36px}
-  body:is([data-page="vessel"],[data-page="stories"],[data-page="digital"],[data-page="one-flower"]) .story{grid-template-columns:180px minmax(0,1fr);column-gap:24px}
-}
-/* smaller first-line indent for the 34 px statements: about half a column (~164 px at 1440) */
-@media (min-width:900px){
+  /* smaller first-line indent for the 34px statements: about half a column (~164px at 1440) */
   body:is([data-page="vessel"],[data-page="stories"],[data-page="digital"],[data-page="one-flower"],[data-page="about"],[data-page="services"]) .statement.ind,
   body:is([data-page="vessel"],[data-page="stories"],[data-page="digital"],[data-page="one-flower"],[data-page="about"],[data-page="services"]) .statement .ind,
   body[data-page="about"] .about .s2 .statement{--i:calc((var(--col) + var(--gap))/2)}
+  /* the four work detail pages */
+  body:is([data-page="vessel"],[data-page="stories"],[data-page="digital"],[data-page="one-flower"]) .dgrid{row-gap:24px}
+  body:is([data-page="vessel"],[data-page="stories"],[data-page="digital"],[data-page="one-flower"]) .async-head{padding-left:var(--m)}
+  /* One Flower, first row: the big photo sits at the bottom of the row, so it ends on the same line as
+     the small photo under the quote, even when the quote makes the left column the taller one */
+  body[data-page="one-flower"] .dgrid .c23.tall{align-self:end}
+  /* both captions in that row get room for two lines: the small photo's caption wraps on narrower
+     screens, and the photos (not the captions) should end on the same line */
+  body[data-page="one-flower"] .dgrid > div.c1 figcaption,
+  body[data-page="one-flower"] .dgrid .c23.tall figcaption{min-height:28px}
+  /* at least 48px between the quote and the small photo */
+  body[data-page="one-flower"] .dgrid > div.c1{gap:48px}
+  /* Stories and Vessel, first row: the quote ends on the line where the two photos end. Both captions get room for
+     two lines, and the quote sits that far (8px gap + 28px caption) above the bottom of the row.
+     !important beats the inline margin-top in stories.html and vessel.html */
+  body:is([data-page="stories"],[data-page="vessel"]) .dgrid > .statement.intro{align-self:end;margin:0 0 36px!important}
+  body:is([data-page="stories"],[data-page="vessel"]) .dgrid > .statement.intro + figure figcaption,
+  body:is([data-page="stories"],[data-page="vessel"]) .dgrid > .statement.intro + figure + figure figcaption{min-height:28px}
 }
-
-/* phone: smaller Book a visit buttons */
-@media (max-width:899px){
-  a.btn[href="book.html"]{height:44px;padding:0 20px;border-radius:14px;font-size:13px;gap:10px}
-  a.btn[href="book.html"] svg{width:10px;height:10px}
+/* One Flower on narrower desktop screens: the quote wraps to more lines, so it starts at the top of the
+   row instead of 178px down. !important beats the inline margin-top in one-flower.html */
+@media (min-width:900px) and (max-width:1279px){
+  body[data-page="one-flower"] .dgrid > div.c1 .statement{margin-top:0!important}
 }
-
-/* ---------- Work grid: every photo the same height ----------
-   One column = (grid width − 6 gaps) / 7. Every photo is as tall as a single 191:267 photo in that column. */
-.wgrid{container-type:inline-size}
-.wgrid a .ph{aspect-ratio:auto!important;height:calc((100cqw - 78px) / 7 * 267 / 191)}
-@media (max-width:899px){
-  .wgrid a .ph{height:calc((100cqw - 13px) / 2 * 267 / 191)}
-}
-
-/* ---------- Work grid: entrance — photos float up softly, one after another ---------- */
-@keyframes float-in{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
-.wgrid a.rise-in{animation:float-in 2.6s cubic-bezier(.16,.6,.2,1) backwards}

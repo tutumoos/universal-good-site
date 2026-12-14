@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/site.css?v=45">
+<link rel="stylesheet" href="assets/site.css?v=46">
 </head>
 <body data-page="book" data-title="Book a visit">
 <main id="main" class="bk">
@@ -21,12 +21,17 @@
 <div class="times">
   <div class="date" aria-live="polite"></div>
   <div class="slots" aria-label="Choose a time"></div>
+  <div class="details">
+    <div class="field"><label for="b-mail">Your email</label><input id="b-mail" type="email" placeholder="you@shop.de" autocomplete="email" required></div>
+    <input class="vh" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="field"><label for="b-addr">Address of the visit</label><input id="b-addr" type="text" placeholder="Street and number, postcode" autocomplete="street-address" required></div>
+  </div>
   <div class="go"><button class="btn neu" type="button" disabled>Book now <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0V12M0 6H12"/></svg></button></div>
-  <p class="note">Choose a day and a time.</p>
+  <p class="note"></p>
 </div>
 </div>
 </main>
-<script src="assets/site.js?v=45"></script>
-<script src="assets/book.js?v=45"></script>
+<script src="assets/site.js?v=47"></script>
+<script src="assets/book.js?v=48"></script>
 </body>
 </html>

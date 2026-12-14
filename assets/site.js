@@ -6,8 +6,11 @@ const page = body.dataset.page || '';
 const X = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1L15 15M15 1L1 15"/></svg>';
 const PLUS = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0V12M0 6H12"/></svg>';
 const MAIL = 'hallo@universalgood.de';
+/* Web3Forms access key: both forms email to MAIL through it. The key is public by design: it can only
+   send to the inbox it was made for. Until it is filled in, both forms say they could not send. */
+const FORM_KEY = 'cd9f4167-04b8-40bc-9116-8faf61831a75';
 const SOCIAL = [['Instagram','https://www.instagram.com/universalgood.ikebana'],['TikTok','https://www.tiktok.com/@universalgoodikebana'],['YouTube','https://www.youtube.com/@universalgood.ikebana']];
-const WORK = [['work.html','All work','work'],['vessel.html','Never the same vessel','vessel'],['stories.html','Stories told with flowers','stories'],['digital.html','Digital Ikebana','digital'],['one-flower.html','One flower, one world','one-flower']];
+const WORK = [['work.html','All work','work'],['vessel.html','Never the same vessel','vessel'],['stories.html','Stories told with flowers','stories'],['digitalikebana.html','Digital Ikebana','digital'],['one-flower.html','One flower, one world','one-flower']];
 const cur = p => p === page ? ' aria-current="page"' : '';
 const ext = ([n,u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`;
 
@@ -52,6 +55,7 @@ document.body.insertAdjacentHTML('beforeend', `
     <h2 id="contact-h">Contact</h2>
     <div class="field"><label for="c-mail">Your email</label><input id="c-mail" type="email" placeholder="you@shop.de" autocomplete="email" required></div>
     <label for="c-msg">Message</label><textarea id="c-msg" required></textarea>
+    <input class="vh" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="err" aria-live="polite"></p>
     <div class="actions"><small>or write to <a class="u" href="mailto:${MAIL}">${MAIL}</a></small><button class="btn neu" type="submit">Send message</button></div>
   </form>
@@ -63,7 +67,21 @@ document.body.insertAdjacentHTML('beforeend', `
     <p class="reply-text"></p>
   </div>
 </div>`);
-window.UG = { PLUS };
+window.UG = { PLUS, MAIL };
+
+/* ---------- sending forms (Web3Forms emails each one to MAIL) ----------
+   Resolves when the message is delivered; throws if it is not, so a form never says "sent" falsely. */
+async function send(subject, fields){
+  if (!FORM_KEY) throw new Error('No Web3Forms access key yet');
+  const r = await fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+    body: JSON.stringify({access_key: FORM_KEY, subject, from_name: 'universalgood.de', ...fields})
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.success) throw new Error(j.message || `Send failed (${r.status})`);
+}
+window.UG.send = send;
 
 /* ---------- menu ---------- */
 const btn = document.querySelector('.menu-btn'), drawer = document.getElementById('drawer');
@@ -104,15 +122,24 @@ document.addEventListener('click', e => {
   if (e.target.classList?.contains('overlay')) closeOverlays();      // click outside the card
 });
 addEventListener('keydown', e => { if (e.key === 'Escape') { closeOverlays(); setMenu(false); } });
-document.querySelector('#contact form').addEventListener('submit', e => {
+document.querySelector('#contact form').addEventListener('submit', async e => {
   e.preventDefault();
   const f = e.target, mail = f.querySelector('#c-mail'), msg = f.querySelector('#c-msg'), err = f.querySelector('.err');
+  const sendBtn = f.querySelector('[type=submit]'), trap = f.querySelector('[name=botcheck]');
   if (!mail.checkValidity()) { err.textContent = 'Please add an email address I can reply to.'; mail.focus(); return; }
   if (!msg.value.trim()) { err.textContent = 'Please write a short message.'; msg.focus(); return; }
   err.textContent = '';
-  // Prototype: nothing is sent. The live site posts this to Web3Forms.
-  f.reset();
-  openOverlay('reply', 'Your message is sent. I’ll reply as soon as I can.');
+  sendBtn.disabled = true; sendBtn.textContent = 'Sending…';
+  try {
+    // a bot that ticks the hidden box gets the thank-you but nothing is sent
+    if (!trap.checked) await send('Message from universalgood.de', {email: mail.value.trim(), message: msg.value.trim()});
+    f.reset();
+    openOverlay('reply', 'Your message is sent. I’ll reply as soon as I can.');
+  } catch {
+    err.textContent = `Sorry, that didn’t go through. Please write to ${MAIL}.`;
+  } finally {
+    sendBtn.disabled = false; sendBtn.textContent = 'Send message';
+  }
 });
 
 /* Text has no motion. Photos stay on the grid (no drift). */
@@ -121,6 +148,20 @@ document.querySelector('#contact form').addEventListener('submit', e => {
 const fades = document.querySelectorAll('.fade');
 if (reduce) fades.forEach(f => f.classList.add('in'));
 else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15}); fades.forEach(f => io.observe(f)); }
+
+/* ---------- Work grid on phone: a photo left alone in its row spans both columns ----------
+   The phone grid has 2 columns and fills them in order. A wide photo needs a whole row, so a single
+   photo just before it, or an odd one at the end, would sit alone. Mark those .solo; site.css makes
+   them full width on phone. On desktop (7 columns) the class does nothing. */
+{
+  let col = 0, prev = null;
+  for (const el of document.querySelectorAll('.wgrid > a')) {
+    if (el.classList.contains('wide')) { if (col === 1) prev.classList.add('solo'); col = 0; }
+    else col = 1 - col;
+    prev = el;
+  }
+  if (col === 1) prev.classList.add('solo');
+}
 
 /* ---------- Work grid: entrance ----------
    Photos on screen at load float up softly, row by row, left to right. Photos further down simply wait. */

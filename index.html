@@ -14,7 +14,7 @@
     fengtu:'vessel.html', unconventional:'vessel.html',
     red:'one-flower.html', 'line-study':'one-flower.html', 'home-foraged':'one-flower.html',
     'special-theme':'stories.html', ikenobo:'stories.html',
-    'nagel-stoff':'about.html', async:'digital.html'
+    'nagel-stoff':'about.html', async:'digitalikebana.html'
   };
   if (Object.prototype.hasOwnProperty.call(map, r)) location.replace(map[r]);
 })();
@@ -26,30 +26,17 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/site.css?v=45">
+<link rel="stylesheet" href="assets/site.css?v=46">
 </head>
 <body data-page="home">
 <main id="main">
 <div class="intro-page">
-<video src="media/hero.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
-<div class="shade"></div>
-<span class="brand">Universal Good</span>
+<h1 class="brand">Universal Good</h1>
+<p class="sub">Floral design<br>Berlin</p>
 <a class="enter" href="work.html">[Enter]</a>
-<button class="sound" type="button" aria-pressed="false" aria-label="Turn sound on">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5H7.5L12 5.5V18.5L7.5 14.5H4Z"/><path class="off" d="M16 9.5L21 14.5M21 9.5L16 14.5"/><path class="on" d="M15.5 9C16.5 10.2 16.5 13.8 15.5 15M18.5 6.5C20.8 9 20.8 15 18.5 17.5"/></svg>
-</button>
 </div>
 </main>
-<script src="assets/site.js?v=45"></script>
-<script>
-/* Sound button: the video starts muted (browsers only allow sound after a click) */
-const v = document.querySelector('.intro-page video'), s = document.querySelector('.sound');
-s.addEventListener('click', () => {
-  v.muted = !v.muted;
-  if (!v.muted) v.play();
-  s.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
-  s.setAttribute('aria-pressed', !v.muted);
-});
-</script>
+<script src="assets/site.js?v=47"></script>
+<script src="assets/vine.js?v=1"></script>
 </body>
 </html>
