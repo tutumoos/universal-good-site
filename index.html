@@ -2,6 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+/* Old site links (universalgood.de/#/services …) go to the matching new page. */
+(function(){
+  var r = location.hash.replace(/^#\/?/, '').toLowerCase();
+  if (!r) return;
+  var map = {
+    services:'services.html', about:'about.html', book:'book.html',
+    impressum:'impressum.html', datenschutz:'datenschutz.html',
+    comparison:'work.html',                                   // the old "Work" link
+    fengtu:'vessel.html', unconventional:'vessel.html',
+    red:'one-flower.html', 'line-study':'one-flower.html', 'home-foraged':'one-flower.html',
+    'special-theme':'stories.html', ikenobo:'stories.html',
+    'nagel-stoff':'about.html', async:'digital.html'
+  };
+  if (Object.prototype.hasOwnProperty.call(map, r)) location.replace(map[r]);
+})();
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Universal Good — Floral design and Sogetsu Ikebana in Berlin</title>
 <meta name="description" content="Universal Good: floral design and Sogetsu Ikebana in Berlin, by Tutu.">
