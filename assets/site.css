@@ -326,7 +326,7 @@ body[data-page="home"] main{padding-top:0}
 .vine text.t{font-family:var(--font-display);font-size:var(--fs-step)}
 .vine text.d{fill:var(--fg2)}
 .vine .again-ic{transform-box:fill-box;transform-origin:center}
-.vine .again-ic.spin{animation:spin .9s cubic-bezier(.4,0,.2,1)}
+.vine .again-ic.spin{animation:spin 1.4s cubic-bezier(.4,0,.2,1)}
 .vine .again-ic path{fill:none;stroke:var(--fg);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
 @keyframes spin{to{transform:rotate(360deg)}}
 .vine-m{display:none}

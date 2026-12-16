@@ -31,19 +31,19 @@ function Vine(root){
     at.forEach((a, i) => { if (drawn >= a - 2) { dots[i].classList.add('on'); lbls[i]?.classList.add('on'); } });
   }
   function travel(){
-    const L = loop.getTotalLength(), period = 28000, t0 = performance.now();
+    const L = loop.getTotalLength(), period = 48000, t0 = performance.now();
     trav.classList.add('on');
     const step = now => { const p = loop.getPointAtLength(((now - t0) % period) / period * L); trav.setAttribute('cx', p.x); trav.setAttribute('cy', p.y); travRaf = requestAnimationFrame(step); };
     travRaf = requestAnimationFrame(step);
   }
   function play(){
     if (reduce) { set(total); again.classList.add('on'); return; }
-    const dur = 3200, t0 = performance.now();
+    const dur = 7200, t0 = performance.now();
     const ease = t => t < .5 ? 2*t*t : 1 - (-2*t + 2)**2 / 2;
     const step = now => {
       const t = Math.min(1, (now - t0) / dur); set(total * ease(t));
       if (t < 1) raf = requestAnimationFrame(step);
-      else { again.classList.add('on'); setTimeout(() => icon.classList.add('spin'), 250); setTimeout(travel, 1100); }
+      else { again.classList.add('on'); setTimeout(() => icon.classList.add('spin'), 400); setTimeout(travel, 2000); }
     };
     raf = requestAnimationFrame(step);
   }
