@@ -5,7 +5,7 @@
 (() => {
   const page = document.querySelector('.intro-page');
   if (!page) return;
-  const brand = page.querySelector('.brand'), enter = page.querySelector('.enter'), sub = page.querySelector('.sub');
+  const brand = page.querySelector('.brand'), enter = page.querySelector('.enter'), subs = page.querySelectorAll('.sub');
   const cv = document.createElement('canvas'), ctx = cv.getContext('2d');
   cv.setAttribute('aria-hidden', 'true');
   page.prepend(cv);
@@ -35,11 +35,14 @@
     amp = phone ? W * .34 : Math.min(W * .22, 320);   // how far the bends reach from the centre line
     sway = phone ? 7 : 12;
     // keep the stem clear of the tagline: where the stem crosses its height, it must pass to the right of it
-    const sr = sub && sub.getBoundingClientRect();
-    if (sr && sr.width){
-      const top = sr.top - p.top - 10, bot = sr.bottom - p.top + 10, edge = sr.right - p.left + 24;
-      const clear = () => { for (let i = 0; i <= 60; i++){ const t = i / 60, y = lerp(y0, y1, t);
-        if (y >= top && y <= bot && x(t, 0) - sway < edge) return false; } return true; };
+    // and of the right-hand label too: there it must pass to the left of it
+    const boxes = [...subs].map(el => el.getBoundingClientRect()).filter(r => r.width).map(r => ({
+      top: r.top - p.top - 10, bot: r.bottom - p.top + 10,
+      left: r.left - p.left - 24, right: r.right - p.left + 24, onLeft: r.left - p.left < W / 2 }));
+    if (boxes.length){
+      const clear = () => { for (let i = 0; i <= 60; i++){ const t = i / 60, y = lerp(y0, y1, t), sx = x(t, 0);
+        for (const b of boxes) if (y >= b.top && y <= b.bot && (b.onLeft ? sx - sway < b.right : sx + sway > b.left)) return false; }
+        return true; };
       for (let k = 0; k < 200 && !clear(); k++) shape = pick();
     }
     cv.width = W * dpr; cv.height = H * dpr;
