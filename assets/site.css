@@ -23,7 +23,7 @@
   --grey-500:#4a4a47; --grey-600:#8a8a85; --grey-800:#B5B5B0; --grey-950:#EDEDE8; --rose:#e0a39a;
 
   /* colour roles */
-  --bg:var(--black);
+  --bg:var(--grey-50);   /* #0d0d0d: a softer black */
   --fg:var(--grey-950);           /* text and icons */
   --fg2:var(--grey-800);          /* secondary text, rules */
   --fg3:var(--grey-600);          /* captions, placeholder text */
@@ -32,7 +32,7 @@
   --neu:var(--grey-150);          /* raised and pressed surfaces */
   --slot:var(--grey-200);         /* time slot surface */
   --hover:var(--grey-100);        /* calendar day under the cursor */
-  --placeholder:var(--grey-50);   /* behind photos while they load */
+  --placeholder:var(--grey-100);   /* behind photos while they load, one step lighter than the page */
   --disabled:var(--grey-500);
   --error:var(--rose);
   --scrim:rgba(0,0,0,.55);        /* behind the menu */
