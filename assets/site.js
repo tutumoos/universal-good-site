@@ -3,6 +3,34 @@
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const body = document.body;
 const page = body.dataset.page || '';
+/* ---------- language ----------
+   English pages sit at the root, German ones in de/ with the same file names. Impressum and Datenschutz
+   exist once, at the root: German pages link to them with ?lang=de, which keeps the menu German there. */
+const LEGAL = page === 'impressum' || page === 'datenschutz';
+const DE = document.documentElement.lang === 'de' || (LEGAL && new URLSearchParams(location.search).get('lang') === 'de');
+const NAV = DE && LEGAL ? 'de/' : '';                        // from this page to the pages in its language
+const legal = f => (DE && !LEGAL ? '../' : '') + f + (DE ? '?lang=de' : '');
+const FILE = location.pathname.split('/').pop() || 'index.html';
+const OTHER = LEGAL ? FILE + (DE ? '' : '?lang=de') : DE ? (FILE === 'index.html' ? '../' : '../' + FILE) : (FILE === 'index.html' ? 'de/' : 'de/' + FILE);
+const LANG = `<span class="lang">${DE ? `<span aria-current="true">DE</span> / <a href="${OTHER}" lang="en" hreflang="en" aria-label="English version">EN</a>` : `<a href="${OTHER}" lang="de" hreflang="de" aria-label="Deutsche Version">DE</a> / <span aria-current="true">EN</span>`}</span>`;
+const T = DE ? {
+  allWork:'Alle Arbeiten', vessel:'Nie dasselbe Gefäß', stories:'Geschichten in Blumen', digital:'Digitales Ikebana', one:'Eine Blume, eine Welt',
+  skip:'Zum Inhalt springen', open:'Menü öffnen', shut:'Menü schließen', menu:'Menü',
+  work:'Arbeiten', service:'Service', about:'Über mich', book:'Besuch buchen', contact:'Kontakt',
+  close:'Schließen', mail:'Deine E-Mail', mailEx:'du@laden.de', msg:'Nachricht', or:'oder schreib an', send:'Nachricht senden', sending:'Wird gesendet …',
+  thanks:'Danke dir.', needMail:'Bitte gib eine E-Mail-Adresse an, unter der ich dir antworten kann.', needMsg:'Bitte schreib eine kurze Nachricht.',
+  sent:'Deine Nachricht ist angekommen. Ich melde mich so bald wie möglich.', fail:`Das hat leider nicht geklappt. Bitte schreib an hallo@universalgood.de.`,
+  zoomIn:'Vergrößern: ', zoomOut:'Verkleinern', photo:'Foto'
+} : {
+  allWork:'All work', vessel:'Never the same vessel', stories:'Stories told with flowers', digital:'Digital Ikebana', one:'One flower, one world',
+  skip:'Skip to content', open:'Open menu', shut:'Close menu', menu:'Menu',
+  work:'Work', service:'Service', about:'About', book:'Book a visit', contact:'Contact',
+  close:'Close', mail:'Your email', mailEx:'you@shop.de', msg:'Message', or:'or write to', send:'Send message', sending:'Sending…',
+  thanks:'Thank you.', needMail:'Please add an email address I can reply to.', needMsg:'Please write a short message.',
+  sent:'Your message is sent. I’ll reply as soon as I can.', fail:`Sorry, that didn’t go through. Please write to hallo@universalgood.de.`,
+  zoomIn:'Zoom in: ', zoomOut:'Zoom out', photo:'Photo'
+};
+const WORK = [['work.html',T.allWork,'work'],['vessel.html',T.vessel,'vessel'],['stories.html',T.stories,'stories'],['digitalikebana.html',T.digital,'digital'],['one-flower.html',T.one,'one-flower']];
 const X = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1L15 15M15 1L1 15"/></svg>';
 const PLUS = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0V12M0 6H12"/></svg>';
 const MAIL = 'hallo@universalgood.de';
@@ -10,31 +38,30 @@ const MAIL = 'hallo@universalgood.de';
    send to the inbox it was made for. Until it is filled in, both forms say they could not send. */
 const FORM_KEY = 'cd9f4167-04b8-40bc-9116-8faf61831a75';
 const SOCIAL = [['Instagram','https://www.instagram.com/universalgood.ikebana'],['TikTok','https://www.tiktok.com/@universalgoodikebana'],['YouTube','https://www.youtube.com/@universalgood.ikebana']];
-const WORK = [['work.html','All work','work'],['vessel.html','Never the same vessel','vessel'],['stories.html','Stories told with flowers','stories'],['digitalikebana.html','Digital Ikebana','digital'],['one-flower.html','One flower, one world','one-flower']];
 const cur = p => p === page ? ' aria-current="page"' : '';
 const ext = ([n,u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`;
 
 /* ---------- header, menu, footer, cards ---------- */
 if (body.dataset.title !== undefined) {
   document.body.insertAdjacentHTML('afterbegin', `
-  <a class="vh" href="#main">Skip to content</a>
-  <header class="hdr"><span class="title"><span>${body.dataset.title}</span></span>
-    <button class="menu-btn neu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
+  <a class="vh" href="#main">${T.skip}</a>
+  <header class="hdr"><span class="title"><span>${body.dataset.title}</span></span>${LANG}
+    <button class="menu-btn neu" type="button" aria-label="${T.open}" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
   </header>
   <div class="scrim" data-menu-close></div>
-  <aside class="drawer" id="drawer" aria-label="Menu" tabindex="-1" inert>
+  <aside class="drawer" id="drawer" aria-label="${T.menu}" tabindex="-1" inert>
     <nav>
       <div class="work-group${['vessel','stories','digital','one-flower'].includes(page)?' work-open':''}">
-        <button class="big work-toggle" type="button" aria-expanded="false">Work <span class="tog" aria-hidden="true"></span></button>
-        <div class="sub"><div>${WORK.map(([h,n,p])=>`<a href="${h}"${cur(p)}>${n}</a>`).join('')}</div></div>
+        <button class="big work-toggle" type="button" aria-expanded="false">${T.work} <span class="tog" aria-hidden="true"></span></button>
+        <div class="sub"><div>${WORK.map(([h,n,p])=>`<a href="${NAV}${h}"${cur(p)}>${n}</a>`).join('')}</div></div>
       </div>
-      <a class="big" href="services.html"${cur('services')}>Service</a>
-      <a class="big" href="about.html"${cur('about')}>About</a>
-      <a class="big" href="book.html"${cur('book')}>Book a visit</a>
-      <button class="big" type="button" data-contact>Contact</button>
+      <a class="big" href="${NAV}services.html"${cur('services')}>${T.service}</a>
+      <a class="big" href="${NAV}about.html"${cur('about')}>${T.about}</a>
+      <a class="big" href="${NAV}book.html"${cur('book')}>${T.book}</a>
+      <button class="big" type="button" data-contact>${T.contact}</button>
     </nav>
     <div class="foot">
-      <div><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="mailto:${MAIL}" data-contact aria-haspopup="dialog">${MAIL}</a></div>
+      <div><a href="${legal('impressum.html')}">Impressum</a><a href="${legal('datenschutz.html')}">Datenschutz</a><a href="mailto:${MAIL}" data-contact aria-haspopup="dialog">${MAIL}</a></div>
       <div>${SOCIAL.map(ext).join('')}</div>
     </div>
   </aside>`);
@@ -44,30 +71,31 @@ if (body.dataset.footer !== 'none' && body.dataset.title !== undefined) {
   <footer class="site">
     <span class="copy">©2026 Universal Good</span>
     <span class="social">${SOCIAL.map(ext).join('')}</span>
-    <span class="legal"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span>
+    <span class="legal"><a href="${legal('impressum.html')}">Impressum</a><a href="${legal('datenschutz.html')}">Datenschutz</a></span>
     <a class="mail" href="mailto:${MAIL}" data-contact aria-haspopup="dialog">${MAIL}</a>
   </footer>`);
 }
 document.body.insertAdjacentHTML('beforeend', `
 <div class="overlay" id="contact" role="dialog" aria-modal="true" aria-labelledby="contact-h">
   <form class="card" novalidate>
-    <button class="x" type="button" data-overlay-close aria-label="Close">${X}</button>
-    <h2 id="contact-h">Contact</h2>
-    <div class="field"><label for="c-mail">Your email</label><input id="c-mail" type="email" placeholder="you@shop.de" autocomplete="email" required></div>
-    <label for="c-msg">Message</label><textarea id="c-msg" required></textarea>
+    <button class="x" type="button" data-overlay-close aria-label="${T.close}">${X}</button>
+    <h2 id="contact-h">${T.contact}</h2>
+    <div class="field"><label for="c-mail">${T.mail}</label><input id="c-mail" type="email" placeholder="${T.mailEx}" autocomplete="email" required></div>
+    <label for="c-msg">${T.msg}</label><textarea id="c-msg" required></textarea>
     <input class="vh" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="err" aria-live="polite"></p>
-    <div class="actions"><small>or write to <a class="u" href="mailto:${MAIL}">${MAIL}</a></small><button class="btn neu" type="submit">Send message</button></div>
+    <div class="actions"><small>${T.or} <a class="u" href="mailto:${MAIL}">${MAIL}</a></small><button class="btn neu" type="submit">${T.send}</button></div>
   </form>
 </div>
 <div class="overlay" id="reply" role="dialog" aria-modal="true" aria-labelledby="reply-h">
   <div class="card reply">
-    <button class="x" type="button" data-overlay-close aria-label="Close">${X}</button>
-    <h2 id="reply-h">Thank you.</h2>
+    <button class="x" type="button" data-overlay-close aria-label="${T.close}">${X}</button>
+    <h2 id="reply-h">${T.thanks}</h2>
     <p class="reply-text"></p>
   </div>
 </div>`);
-window.UG = { PLUS, MAIL };
+if (page === 'home') document.querySelector('.intro-page').insertAdjacentHTML('beforeend', LANG);
+window.UG = { PLUS, MAIL, DE };
 
 /* ---------- sending forms (Web3Forms emails each one to MAIL) ----------
    Resolves when the message is delivered; throws if it is not, so a form never says "sent" falsely. */
@@ -88,7 +116,7 @@ const btn = document.querySelector('.menu-btn'), drawer = document.getElementByI
 function setMenu(open){
   if (!btn) return;
   body.classList.toggle('menu-open', open);
-  btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? T.shut : T.open);
   drawer.inert = !open;
   if (open) drawer.focus({preventScroll:true});
 }
@@ -96,7 +124,7 @@ btn?.addEventListener('click', () => setMenu(!body.classList.contains('menu-open
 document.querySelector('[data-menu-close]')?.addEventListener('click', () => setMenu(false));
 const wt = document.querySelector('.work-toggle');
 wt?.addEventListener('click', () => {
-  if (innerWidth >= 900) { location.href = 'work.html'; return; }
+  if (innerWidth >= 900) { location.href = NAV + 'work.html'; return; }
   const g = wt.parentElement, open = !g.classList.contains('work-open');
   g.classList.toggle('work-open', open); wt.setAttribute('aria-expanded', open);
 });
@@ -126,19 +154,19 @@ document.querySelector('#contact form').addEventListener('submit', async e => {
   e.preventDefault();
   const f = e.target, mail = f.querySelector('#c-mail'), msg = f.querySelector('#c-msg'), err = f.querySelector('.err');
   const sendBtn = f.querySelector('[type=submit]'), trap = f.querySelector('[name=botcheck]');
-  if (!mail.checkValidity()) { err.textContent = 'Please add an email address I can reply to.'; mail.focus(); return; }
-  if (!msg.value.trim()) { err.textContent = 'Please write a short message.'; msg.focus(); return; }
+  if (!mail.checkValidity()) { err.textContent = T.needMail; mail.focus(); return; }
+  if (!msg.value.trim()) { err.textContent = T.needMsg; msg.focus(); return; }
   err.textContent = '';
-  sendBtn.disabled = true; sendBtn.textContent = 'Sending…';
+  sendBtn.disabled = true; sendBtn.textContent = T.sending;
   try {
     // a bot that ticks the hidden box gets the thank-you but nothing is sent
-    if (!trap.checked) await send('Message from universalgood.de', {email: mail.value.trim(), message: msg.value.trim()});
+    if (!trap.checked) await send(`Message from universalgood.de${DE ? ' (German page)' : ''}`, {email: mail.value.trim(), message: msg.value.trim()});
     f.reset();
-    openOverlay('reply', 'Your message is sent. I’ll reply as soon as I can.');
+    openOverlay('reply', T.sent);
   } catch {
-    err.textContent = `Sorry, that didn’t go through. Please write to ${MAIL}.`;
+    err.textContent = T.fail;
   } finally {
-    sendBtn.disabled = false; sendBtn.textContent = 'Send message';
+    sendBtn.disabled = false; sendBtn.textContent = T.send;
   }
 });
 
@@ -151,7 +179,7 @@ document.querySelector('#contact form').addEventListener('submit', async e => {
    browser's own scroll position, and anything the visitor does first wins. */
 {
   const name = decodeURIComponent(location.hash.slice(1));
-  const img = /^[\w-]+$/.test(name) && document.querySelector(`main img[src^="img/${name}."]`);
+  const img = /^[\w-]+$/.test(name) && document.querySelector(`main img[src*="img/${name}."]`);
   const nav = performance.getEntriesByType('navigation')[0];
   if (img && (!nav || nav.type === 'navigate')) {
     img.loading = 'eager';
@@ -243,14 +271,14 @@ if (stems.length && !reduce) {
 const zoomables = [...document.querySelectorAll('main figure img')].filter(i => !i.closest('a'));
 zoomables.forEach(img => {
   img.classList.add('zoomable'); img.tabIndex = 0; img.setAttribute('role', 'button');
-  img.setAttribute('aria-label', 'Zoom in: ' + (img.alt || 'photo'));
+  img.setAttribute('aria-label', T.zoomIn + (img.alt || T.photo));
 });
 let zoomEl = null;
 const openZoom = img => {
   if (zoomEl) return;
   const r = img.getBoundingClientRect();
-  const z = document.createElement('div'); z.className = 'zoom'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-label', img.alt || 'Photo');
-  z.innerHTML = '<img alt=""><button class="zx" type="button" aria-label="Zoom out">×</button>';
+  const z = document.createElement('div'); z.className = 'zoom'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-label', img.alt || T.photo);
+  z.innerHTML = `<img alt=""><button class="zx" type="button" aria-label="${T.zoomOut}">×</button>`;
   const big = z.querySelector('img'); big.src = img.currentSrc || img.src; big.alt = img.alt;
   Object.assign(big.style, {left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px'});
   document.body.appendChild(z); zoomEl = z; z._from = img;

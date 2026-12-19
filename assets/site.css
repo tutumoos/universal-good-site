@@ -103,6 +103,11 @@ a.u:hover,footer a:hover,.drawer a:hover{text-decoration:underline;text-underlin
 /* ---------- header ---------- */
 .hdr{position:fixed;inset:0 0 auto 0;height:var(--hdr);padding:0 var(--m);background:var(--bg);z-index:var(--z-header);display:flex;justify-content:space-between;align-items:flex-start}
 .hdr .title{margin-top:21px;font-size:var(--fs-label);line-height:1.3;text-transform:uppercase;letter-spacing:.01em;transition:opacity var(--dur-base) ease}
+.lang{font-size:var(--fs-label);line-height:1.3;letter-spacing:.01em;color:var(--fg2);white-space:nowrap}   /* DE / EN, added by site.js */
+.lang [aria-current]{color:var(--fg)}
+.lang a{display:inline-block;padding:14px 8px;margin:-14px -8px}   /* bigger tap area, same look */
+.lang a:hover{text-decoration:underline;text-underline-offset:3px}
+.hdr .lang{margin:21px 20px 0 auto}
 .neu{background:var(--neu);box-shadow:var(--neu-out);transition:box-shadow .18s ease,transform .18s ease}
 .neu:active{box-shadow:var(--neu-in);transform:scale(.98)}
 .menu-btn{margin-top:10px;width:44px;height:44px;border-radius:var(--radius);position:relative;z-index:var(--z-menu-btn);box-shadow:var(--neu-out-s)}
@@ -198,7 +203,8 @@ footer.site .mail{position:absolute;right:var(--m);bottom:0}
   :root{--hdr:50px;--fs-statement:24px;--lh-statement:30px}
   :root,main{--col:calc(100vw - 2*var(--m));--ind:110px}
   .hdr{align-items:center}
-  .hdr .title{margin-top:0;max-width:calc(100% - 60px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hdr .title{margin-top:0;max-width:calc(100% - 116px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hdr .lang{margin:0 16px 0 auto}
   .menu-btn{margin-top:0;width:40px;height:40px;border-radius:12px}
   .menu-btn i{left:11px}.menu-btn i:nth-child(1){top:13.25px}.menu-btn i:nth-child(2){top:19.25px}.menu-btn i:nth-child(3){top:25.25px}
   .drawer{width:100%;border-left:0;padding:94px var(--m) 31px;transform:none;opacity:0;transition:opacity var(--dur-fade) ease,visibility 0s linear var(--dur-fade)}
@@ -244,6 +250,7 @@ body[data-page="home"] main{padding-top:0}
 .intro-page .brand{top:12px;margin:0;font-weight:inherit;text-align:center}
 .intro-page .sub{position:absolute;left:var(--m);top:50%;transform:translateY(-50%);z-index:1;margin:0;color:var(--fg);font-size:var(--fs-label);line-height:1.3;text-transform:uppercase;text-align:center;white-space:nowrap}   /* left edge, half-way down; vine.js keeps the stem clear of it */
 .intro-page .sub-r{left:auto;right:var(--m)}   /* mirror on the right edge */
+.intro-page .lang{position:absolute;right:var(--m);top:12px;z-index:1}
 .intro-page .enter{bottom:calc(2px + env(safe-area-inset-bottom));padding:10px 0;transition:opacity 1.2s var(--ease)}
 .intro-page .enter.waiting{opacity:.3}   /* until the stem reaches it */
 .intro-page .enter:hover{text-decoration:underline;text-underline-offset:3px}
