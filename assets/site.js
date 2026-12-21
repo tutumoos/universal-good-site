@@ -30,7 +30,7 @@ const T = DE ? {
   sent:'Your message is sent. I’ll reply as soon as I can.', fail:`Sorry, that didn’t go through. Please write to hallo@universalgood.de.`,
   zoomIn:'Zoom in: ', zoomOut:'Zoom out', photo:'Photo'
 };
-const WORK = [['work.html',T.allWork,'work'],['vessel.html',T.vessel,'vessel'],['stories.html',T.stories,'stories'],['digitalikebana.html',T.digital,'digital'],['one-flower.html',T.one,'one-flower']];
+const WORK = [['work.html',T.allWork,'work'],['vessel.html',T.vessel,'vessel'],['stories.html',T.stories,'stories'],['digitalikebana.html',T.digital,'digital'],['one-flower.html',T.one,'one-flower'],['second-blossom.html','Second Blossom','app']];
 const X = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1L15 15M15 1L1 15"/></svg>';
 const PLUS = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0V12M0 6H12"/></svg>';
 const MAIL = 'hallo@universalgood.de';
@@ -51,7 +51,7 @@ if (body.dataset.title !== undefined) {
   <div class="scrim" data-menu-close></div>
   <aside class="drawer" id="drawer" aria-label="${T.menu}" tabindex="-1" inert>
     <nav>
-      <div class="work-group${['vessel','stories','digital','one-flower'].includes(page)?' work-open':''}">
+      <div class="work-group${['vessel','stories','digital','one-flower','app'].includes(page)?' work-open':''}">
         <button class="big work-toggle" type="button" aria-expanded="false">${T.work} <span class="tog" aria-hidden="true"></span></button>
         <div class="sub"><div>${WORK.map(([h,n,p])=>`<a href="${NAV}${h}"${cur(p)}>${n}</a>`).join('')}</div></div>
       </div>
