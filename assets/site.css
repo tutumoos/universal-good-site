@@ -510,8 +510,9 @@ body .dgrid .statement.brk.ind{--i:0px;text-align:center;text-wrap:balance}   /*
 .sb-pair{display:flex;gap:15px;align-items:flex-start;width:865px;max-width:calc(100vw - var(--c2) - 2*var(--m));margin-top:48px}
 .sb-pair img{min-width:0;width:100%;height:auto}
 .sb-quote{margin:200px var(--m) 0 calc(var(--m) + var(--c2));max-width:900px}
-.sb-quote.sb-line{margin-left:var(--m);max-width:none;white-space:nowrap;font-size:calc((100vw - 2*var(--m))*.0332);line-height:1.1}
-:lang(de) .sb-quote.sb-line{font-size:calc((100vw - 2*var(--m))*.0242)}   /* the German line is longer */
+/* three lines; the longest one spans the page, at every width */
+.sb-quote.sb-line{margin-left:var(--m);margin-right:0;max-width:none;white-space:nowrap;font-size:calc((100vw - 2*var(--m))*.0796);line-height:1.05}
+:lang(de) .sb-quote.sb-line{font-size:calc((100vw - 2*var(--m))*.0499)}
 .sb-lib{margin-top:80px}
 .sb-privacy{margin-top:200px;row-gap:16px}
 .sb-muted{color:var(--fg2)}
@@ -533,6 +534,7 @@ body .dgrid .statement.brk.ind{--i:0px;text-align:center;text-wrap:balance}   /*
   .sb-body h3{margin-bottom:16px}
   .sb-pair{width:auto;max-width:none;margin-top:24px}
   .sb-quote{margin:120px var(--m) 0}
-  .sb-quote.sb-line{white-space:normal;font-size:28px;line-height:34px}
+  .sb-quote.sb-line{margin-left:var(--m);font-size:calc((100vw - 2*var(--m))*.0796);line-height:1.05}
+  :lang(de) .sb-quote.sb-line{font-size:calc((100vw - 2*var(--m))*.0499)}
   .sb-privacy{margin-top:120px}
 }
