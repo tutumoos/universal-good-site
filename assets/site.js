@@ -20,7 +20,8 @@ const T = DE ? {
   close:'Schließen', mail:'Deine E-Mail', mailEx:'du@laden.de', msg:'Nachricht', or:'oder schreib an', send:'Nachricht senden', sending:'Wird gesendet …',
   thanks:'Danke dir.', needMail:'Bitte gib eine E-Mail-Adresse an, unter der ich dir antworten kann.', needMsg:'Bitte schreib eine kurze Nachricht.',
   sent:'Deine Nachricht ist angekommen. Ich melde mich so bald wie möglich.', fail:`Das hat leider nicht geklappt. Bitte schreib an hallo@universalgood.de.`,
-  zoomIn:'Vergrößern: ', zoomOut:'Verkleinern', photo:'Foto'
+  zoomIn:'Vergrößern: ', zoomOut:'Verkleinern', photo:'Foto',
+  ikebana:'Ikebana', app:'App', gen:'Generative Kunst'
 } : {
   allWork:'All work', vessel:'Never the same vessel', stories:'Stories told with flowers', digital:'Digital Ikebana', one:'One flower, one world',
   skip:'Skip to content', open:'Open menu', shut:'Close menu', menu:'Menu',
@@ -28,9 +29,12 @@ const T = DE ? {
   close:'Close', mail:'Your email', mailEx:'you@shop.de', msg:'Message', or:'or write to', send:'Send message', sending:'Sending…',
   thanks:'Thank you.', needMail:'Please add an email address I can reply to.', needMsg:'Please write a short message.',
   sent:'Your message is sent. I’ll reply as soon as I can.', fail:`Sorry, that didn’t go through. Please write to hallo@universalgood.de.`,
-  zoomIn:'Zoom in: ', zoomOut:'Zoom out', photo:'Photo'
+  zoomIn:'Zoom in: ', zoomOut:'Zoom out', photo:'Photo',
+  ikebana:'Ikebana', app:'App', gen:'Generative art'
 };
-const WORK = [['work.html',T.allWork,'work'],['vessel.html',T.vessel,'vessel'],['stories.html',T.stories,'stories'],['digitalikebana.html',T.digital,'digital'],['one-flower.html',T.one,'one-flower'],['second-blossom.html','Second Blossom','app']];
+const WORK = [[T.ikebana,[['vessel.html',T.vessel,'vessel'],['stories.html',T.stories,'stories'],['one-flower.html',T.one,'one-flower']]],
+  [T.app,[['second-blossom.html','Second Blossom','app']]],
+  [T.gen,[['digitalikebana.html','Async','digital']]]];
 const X = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1L15 15M15 1L1 15"/></svg>';
 const PLUS = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0V12M0 6H12"/></svg>';
 const MAIL = 'hallo@universalgood.de';
@@ -51,10 +55,8 @@ if (body.dataset.title !== undefined) {
   <div class="scrim" data-menu-close></div>
   <aside class="drawer" id="drawer" aria-label="${T.menu}" tabindex="-1" inert>
     <nav>
-      <div class="work-group${['vessel','stories','digital','one-flower','app'].includes(page)?' work-open':''}">
-        <button class="big work-toggle" type="button" aria-expanded="false">${T.work} <span class="tog" aria-hidden="true"></span></button>
-        <div class="sub"><div>${WORK.map(([h,n,p])=>`<a href="${NAV}${h}"${cur(p)}>${n}</a>`).join('')}</div></div>
-      </div>
+      <a class="big" href="${NAV}work.html"${cur('work')}>${T.work}</a>
+      <div class="wsec">${WORK.map(([c,ps])=>`<div class="wrow"><span class="cat">${c}</span><div>${ps.map(([h,n,p])=>`<a href="${NAV}${h}"${cur(p)}>${n}</a>`).join('')}</div></div>`).join('')}</div>
       <a class="big" href="${NAV}services.html"${cur('services')}>${T.service}</a>
       <a class="big" href="${NAV}about.html"${cur('about')}>${T.about}</a>
       <a class="big" href="${NAV}book.html"${cur('book')}>${T.book}</a>
@@ -122,12 +124,10 @@ function setMenu(open){
 }
 btn?.addEventListener('click', () => setMenu(!body.classList.contains('menu-open')));
 document.querySelector('[data-menu-close]')?.addEventListener('click', () => setMenu(false));
-const wt = document.querySelector('.work-toggle');
-wt?.addEventListener('click', () => {
-  if (innerWidth >= 900) { location.href = NAV + 'work.html'; return; }
-  const g = wt.parentElement, open = !g.classList.contains('work-open');
-  g.classList.toggle('work-open', open); wt.setAttribute('aria-expanded', open);
-});
+
+/* ---------- Work: the big name at the top; the header shows it small once it has scrolled away ---------- */
+const big = document.querySelector('.wk-big');
+if (big) new IntersectionObserver(([e]) => body.classList.toggle('wk-scrolled', !e.isIntersecting), {rootMargin:'-64px 0px 0px 0px'}).observe(big);
 
 /* ---------- overlays (contact card, sent replies) ---------- */
 let lastFocus = null;
@@ -202,7 +202,7 @@ document.querySelector('#contact form').addEventListener('submit', async e => {
 /* ---------- soft fade for single photos ---------- */
 const fades = document.querySelectorAll('.fade');
 if (reduce) fades.forEach(f => f.classList.add('in'));
-if (reduce) document.querySelectorAll('.sb-video').forEach(v => { v.autoplay = false; v.pause(); v.controls = true; });   // app film: still until asked
+if (reduce) document.querySelectorAll('.sb-video, .wk video').forEach(v => { v.autoplay = false; v.pause(); v.controls = true; });   // app film: still until asked
 else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15}); fades.forEach(f => io.observe(f)); }
 
 /* ---------- Work grid on phone: a photo left alone in its row spans both columns ----------
