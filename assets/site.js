@@ -202,6 +202,7 @@ document.querySelector('#contact form').addEventListener('submit', async e => {
 /* ---------- soft fade for single photos ---------- */
 const fades = document.querySelectorAll('.fade');
 if (reduce) fades.forEach(f => f.classList.add('in'));
+if (reduce) document.querySelectorAll('.sb-video').forEach(v => { v.autoplay = false; v.pause(); v.controls = true; });   // app film: still until asked
 else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15}); fades.forEach(f => io.observe(f)); }
 
 /* ---------- Work grid on phone: a photo left alone in its row spans both columns ----------
