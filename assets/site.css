@@ -523,7 +523,7 @@ body[data-page="home"] main{padding-top:0}
 .sb-pair{display:flex;gap:var(--gap);align-items:flex-start}   /* two phone screens of the same size */
 .sb-body p + .sb-pair{margin-top:120px}
 .sb-pair > *{flex:0 1 var(--col);min-width:0;width:var(--col);height:auto;aspect-ratio:804/1748;object-fit:cover}
-/* four steps, from the photo to the painting; both edges line up with the library picture below */
+/* five steps, from the photo to the painting; both edges line up with the library picture below */
 .sb-steps{width:calc(100vw - 2*var(--m));margin-left:calc(-1*var(--c2))}
 .sb-steps > *{flex:1 1 0;width:0;aspect-ratio:390/756;object-position:top}   /* without the empty strip at the bottom of the screens */
 .sb-quote{margin:0 0 56px}   /* in the opening, above Overview */

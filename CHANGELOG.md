@@ -20,7 +20,7 @@ What changed on universalgood.de, newest first.
 ### Single pages
 - Second Blossom follows the layout of the Async page.
 - Second Blossom has "We admire flowers twice" in three rows in the middle of the screen, and the label at the top is now "IOS app".
-- Second Blossom opens with a film of an arrangement painting itself in ink. Four new app screens show the way from a photo to the ink painting. They replace the photo sheet and the old Materials picture. The long blossoming picture replaces the arranging film. Overview now sits beside the film, under "Flowers blossom twice, once by nature, once by hand".
+- Second Blossom opens with a film of an arrangement painting itself in ink. Five new app screens show the way from a photo to the ink painting. They replace the photo sheet and the old Materials picture. The long blossoming picture replaces the arranging film. Overview now sits beside the film, under "Flowers blossom twice, once by nature, once by hand".
 - Second Blossom has clearer text that speaks to "you", and the privacy section says what TestFlight can send.
 - Second Blossom is shorter. Five sentences are gone, about recognition problems, the drawings and the review in Figma.
 - About has its labels above the text, and the certificates list is lined up with it.
