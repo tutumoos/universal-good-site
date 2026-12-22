@@ -175,8 +175,8 @@ footer.site .mail{position:absolute;right:var(--m);bottom:0}
 
 /* ---------- overlay cards ---------- */
 /* the column can't grow past the screen, so the card's max-width:100% means the screen and not its own 560px */
-.overlay{position:fixed;inset:0;z-index:var(--z-overlay);display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:20px;background:var(--scrim-card);opacity:0;pointer-events:none;transition:opacity var(--dur-fade) ease}
-.overlay.open{opacity:1;pointer-events:auto}
+.overlay{position:fixed;inset:0;z-index:var(--z-overlay);display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:20px;background:var(--scrim-card);opacity:0;visibility:hidden;pointer-events:none;transition:opacity var(--dur-fade) ease,visibility 0s linear var(--dur-fade)}   /* hidden also for the keyboard while closed */
+.overlay.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity var(--dur-fade) ease}
 .card{position:relative;width:560px;max-width:100%;background:var(--bg);border:1px solid var(--line);padding:29px 40px 41px;transform:translateY(10px) scale(.985);transition:transform var(--dur-ui) var(--ease)}
 .overlay.open .card{transform:none}
 .card h2{font:400 34px/40px var(--font-display);margin:0 0 20px}
