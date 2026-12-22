@@ -20,15 +20,21 @@ const T = DE ? {
   close:'Schließen', mail:'Deine E-Mail', mailEx:'du@laden.de', msg:'Nachricht', or:'oder schreib an', send:'Nachricht senden', sending:'Wird gesendet …',
   thanks:'Danke dir.', needMail:'Bitte gib eine E-Mail-Adresse an, unter der ich dir antworten kann.', needMsg:'Bitte schreib eine kurze Nachricht.',
   sent:'Deine Nachricht ist angekommen. Ich melde mich so bald wie möglich.', fail:`Das hat leider nicht geklappt. Bitte schreib an hallo@universalgood.de.`,
+  beta:'Betatest', betaText:'Gib deine E-Mail-Adresse an, und ich schicke dir eine Einladung, sobald der Test beginnt. Du brauchst ein iPhone.', betaSend:'Anmelden',
+  betaNews:'Schick mir auch den Newsletter mit Neuigkeiten von Second Blossom und Universal Good. Abmelden geht jederzeit.',
+  betaSent:'Du stehst auf der Liste. Ich schreibe dir, sobald der Test beginnt.',
   zoomIn:'Vergrößern: ', zoomOut:'Verkleinern', photo:'Foto',
   ikebana:'Ikebana', app:'App', gen:'Generative Kunst'
 } : {
-  allWork:'All work', vessel:'Never the same vessel', stories:'Stories told with flowers', digital:'Digital Ikebana', one:'One flower, one world',
+  allWork:'All work', vessel:'A Study in Possibilities', stories:'Botanical storytelling', digital:'Digital Ikebana', one:'One flower, one world',
   skip:'Skip to content', open:'Open menu', shut:'Close menu', menu:'Menu',
   work:'Work', service:'Service', about:'About', book:'Book a visit', contact:'Contact',
   close:'Close', mail:'Your email', mailEx:'you@shop.de', msg:'Message', or:'or write to', send:'Send message', sending:'Sending…',
   thanks:'Thank you.', needMail:'Please add an email address I can reply to.', needMsg:'Please write a short message.',
   sent:'Your message is sent. I’ll reply as soon as I can.', fail:`Sorry, that didn’t go through. Please write to hallo@universalgood.de.`,
+  beta:'Beta test', betaText:'Leave your email and I will send you an invitation when the test starts. You need an iPhone.', betaSend:'Sign up',
+  betaNews:'Also send me the newsletter, with news from Second Blossom and Universal Good. You can stop it at any time.',
+  betaSent:'You are on the list. I will write to you when the test starts.',
   zoomIn:'Zoom in: ', zoomOut:'Zoom out', photo:'Photo',
   ikebana:'Ikebana', app:'App', gen:'Generative art'
 };
@@ -38,8 +44,8 @@ const WORK = [[T.ikebana,[['vessel.html',T.vessel,'vessel'],['stories.html',T.st
 const X = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1L15 15M15 1L1 15"/></svg>';
 const PLUS = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0V12M0 6H12"/></svg>';
 const MAIL = 'hallo@universalgood.de';
-/* Web3Forms access key: both forms email to MAIL through it. The key is public by design: it can only
-   send to the inbox it was made for. Until it is filled in, both forms say they could not send. */
+/* Web3Forms access key: all forms email to MAIL through it. The key is public by design: it can only
+   send to the inbox it was made for. Until it is filled in, all forms say they could not send. */
 const FORM_KEY = 'cd9f4167-04b8-40bc-9116-8faf61831a75';
 const SOCIAL = [['Instagram','https://www.instagram.com/universalgood.ikebana'],['TikTok','https://www.tiktok.com/@universalgoodikebana'],['YouTube','https://www.youtube.com/@universalgood.ikebana']];
 const cur = p => p === page ? ' aria-current="page"' : '';
@@ -96,6 +102,20 @@ document.body.insertAdjacentHTML('beforeend', `
     <p class="reply-text"></p>
   </div>
 </div>`);
+/* beta test sign-up, only on a page with a [data-beta] button (Second Blossom) */
+if (document.querySelector('[data-beta]')) document.body.insertAdjacentHTML('beforeend', `
+<div class="overlay" id="beta" role="dialog" aria-modal="true" aria-labelledby="beta-h">
+  <form class="card" novalidate>
+    <button class="x" type="button" data-overlay-close aria-label="${T.close}">${X}</button>
+    <h2 id="beta-h">${T.beta}</h2>
+    <p class="lead">${T.betaText}</p>
+    <div class="field"><label for="beta-mail">${T.mail}</label><input id="beta-mail" type="email" placeholder="${T.mailEx}" autocomplete="email" required></div>
+    <label class="tick"><input type="checkbox" name="news"><span>${T.betaNews}</span></label>
+    <input class="vh" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="err" aria-live="polite"></p>
+    <div class="actions"><small><a class="u" href="${legal('datenschutz.html')}">Datenschutz</a></small><button class="btn neu" type="submit">${T.betaSend}</button></div>
+  </form>
+</div>`);
 if (page === 'home') document.querySelector('.intro-page').insertAdjacentHTML('beforeend', LANG);
 window.UG = { PLUS, MAIL, DE };
 
@@ -146,29 +166,36 @@ function closeOverlays(){
 window.UG.openOverlay = openOverlay;
 document.addEventListener('click', e => {
   if (e.target.closest('[data-contact]')) { e.preventDefault(); setMenu(false); openOverlay('contact'); }
+  if (e.target.closest('[data-beta]')) { e.preventDefault(); openOverlay('beta'); }
   if (e.target.closest('[data-overlay-close]')) closeOverlays();
   if (e.target.classList?.contains('overlay')) closeOverlays();      // click outside the card
 });
 addEventListener('keydown', e => { if (e.key === 'Escape') { closeOverlays(); setMenu(false); } });
-document.querySelector('#contact form').addEventListener('submit', async e => {
-  e.preventDefault();
-  const f = e.target, mail = f.querySelector('#c-mail'), msg = f.querySelector('#c-msg'), err = f.querySelector('.err');
-  const sendBtn = f.querySelector('[type=submit]'), trap = f.querySelector('[name=botcheck]');
-  if (!mail.checkValidity()) { err.textContent = T.needMail; mail.focus(); return; }
-  if (!msg.value.trim()) { err.textContent = T.needMsg; msg.focus(); return; }
-  err.textContent = '';
-  sendBtn.disabled = true; sendBtn.textContent = T.sending;
-  try {
-    // a bot that ticks the hidden box gets the thank-you but nothing is sent
-    if (!trap.checked) await send(`Message from universalgood.de${DE ? ' (German page)' : ''}`, {email: mail.value.trim(), message: msg.value.trim()});
-    f.reset();
-    openOverlay('reply', T.sent);
-  } catch {
-    err.textContent = T.fail;
-  } finally {
-    sendBtn.disabled = false; sendBtn.textContent = T.send;
-  }
-});
+/* The contact card and the beta card send the same way; the beta card has no message field. */
+function wireForm(f, subject, sentText){
+  if (!f) return;
+  const mail = f.querySelector('[type=email]'), msg = f.querySelector('textarea'), err = f.querySelector('.err');
+  const sendBtn = f.querySelector('[type=submit]'), trap = f.querySelector('[name=botcheck]'), news = f.querySelector('[name=news]'), label = sendBtn.textContent;
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!mail.checkValidity()) { err.textContent = T.needMail; mail.focus(); return; }
+    if (msg && !msg.value.trim()) { err.textContent = T.needMsg; msg.focus(); return; }
+    err.textContent = '';
+    sendBtn.disabled = true; sendBtn.textContent = T.sending;
+    try {
+      // a bot that ticks the hidden box gets the thank-you but nothing is sent
+      if (!trap.checked) await send(subject + (DE ? ' (German page)' : ''), {email: mail.value.trim(), message: msg ? msg.value.trim() : 'Please invite me to the beta test.', ...(news && {newsletter: news.checked ? 'Yes' : 'No'})});
+      f.reset();
+      openOverlay('reply', sentText);
+    } catch {
+      err.textContent = T.fail;
+    } finally {
+      sendBtn.disabled = false; sendBtn.textContent = label;
+    }
+  });
+}
+wireForm(document.querySelector('#contact form'), 'Message from universalgood.de', T.sent);
+wireForm(document.querySelector('#beta form'), 'Second Blossom beta test', T.betaSent);
 
 /* Text has no motion. Photos stay on the grid (no drift). */
 
@@ -202,7 +229,7 @@ document.querySelector('#contact form').addEventListener('submit', async e => {
 /* ---------- soft fade for single photos ---------- */
 const fades = document.querySelectorAll('.fade');
 if (reduce) fades.forEach(f => f.classList.add('in'));
-if (reduce) document.querySelectorAll('.sb-video, .wk video').forEach(v => { v.autoplay = false; v.pause(); v.controls = true; });   // app film: still until asked
+if (reduce) document.querySelectorAll('.sb video, .wk video').forEach(v => { v.autoplay = false; v.pause(); v.controls = true; });   // app film: still until asked
 else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15}); fades.forEach(f => io.observe(f)); }
 
 /* ---------- Work grid on phone: a photo left alone in its row spans both columns ----------
