@@ -56,6 +56,22 @@ function Vine(root){
   // the hidden vine (phone vs desktop) starts when the layout switches
   addEventListener('resize', () => { if (!started && root.offsetParent !== null) { io.disconnect(); io.observe(root); } });
 }
+// The desktop drawing grows with the window, its words should not: step titles stay 18.5 to 22px, small text 14 to 17px.
+// Each label is resized around its own point (the dot beside it), so it stays where it belongs on the line.
+function wordSize(){
+  const svg = document.querySelector('.vine-d svg');
+  if (!svg) return;
+  const pivots = [[259.6, 319.5], [554.8, 525.7], [938.2, 622.8], [460, 846.9], [700, 712]];   // the last two: right end of "Refresh", middle of "And again"
+  // the first label has three more lines: on small windows it grows upwards, away from the line and "Arrange"
+  const fit = () => {
+    const title = 27 * svg.getBoundingClientRect().width / 1440;   // 27 = its size in the drawing
+    if (!title) return;   // hidden on phone
+    const s = Math.min(22, Math.max(18.5, title)) / title;
+    svg.querySelectorAll('.lbl').forEach((g, i) => { const [x, y] = s > 1 && !i ? [240, 464] : pivots[i]; g.setAttribute('transform', `translate(${x} ${y}) scale(${s}) translate(${-x} ${-y})`); });
+  };
+  fit(); addEventListener('resize', fit);
+}
+wordSize();
 // desktop vine box is absolutely positioned, watch its parent instead
 document.querySelectorAll('.vine').forEach(Vine);
 })();

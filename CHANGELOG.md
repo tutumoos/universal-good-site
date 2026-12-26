@@ -2,6 +2,18 @@
 
 What changed on universalgood.de, newest first.
 
+## 26 December 2026
+
+### Reading and spacing, English and German
+- On phone, titles on Digital Ikebana and in the privacy part of Second Blossom now stand close to their own text, with more space above.
+- Shorter lines on large monitors, on Service, About, Second Blossom, Digital Ikebana and Datenschutz.
+- The words in the Service drawing keep a readable size on every computer screen.
+- Email, address and message fields use 16px letters on phone, so iPhones should no longer zoom in.
+- Header and footer are 13px on large monitors.
+- Small capital labels have more space between the letters.
+- The grey boxes behind the labels on About and Service are gone. The labels on About are now soft grey.
+- Vessel breaks its sentences after the comma, and "Ikebana." no longer stands alone on Work on phone.
+
 ## 22 December 2026
 
 ### Home
