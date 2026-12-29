@@ -304,6 +304,28 @@ body[data-page="home"] main{padding-top:0}
 .async-head{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:30px 0 0 18px}
 .async-head img{width:224px;height:110px}
 
+/* ---------- journal: articles on Substack, three per row, text under the picture ---------- */
+.jr-open{padding:0 var(--m);margin-top:52px}
+.jr-note{margin:16px 0 0;color:var(--fg2);line-height:var(--lh-body)}
+.jr-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:88px var(--gap);padding:0 var(--m);margin-top:88px}
+.jr{display:block}
+.jr img{width:100%;height:auto;background:var(--placeholder)}
+.jr time{color:var(--fg2)}
+.jr h2{margin:12px 0 0;font:400 var(--fs-statement)/var(--lh-statement) var(--font-display);letter-spacing:-.005em;text-wrap:balance}
+.jr-txt{margin-top:20px;line-height:var(--lh-body)}
+.jr p{margin:12px 0 0}
+.jr-more{display:inline-block;margin-top:4px;color:var(--fg2)}
+.jr:hover .jr-more{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.jr-sub{padding:0 var(--m);margin-top:120px}
+.jr-sub .btn{background:#ff6719;color:#fff;border-radius:8px}   /* Substack's own orange button */
+@media (hover:hover){.jr-sub .btn:not([disabled]):hover{background:#e8550a}}
+@media (max-width:899px){
+  .jr-open{margin-top:var(--top-m)}
+  .jr-list{grid-template-columns:minmax(0,1fr);row-gap:var(--section-m);margin-top:var(--section-m)}
+  .jr-txt{margin-top:16px}
+  .jr-sub{margin-top:var(--section-m)}
+}
+
 /* ---------- about ---------- */
 .about section{position:relative;padding:0 var(--m)}
 .about .tagpos{margin-bottom:12px;color:var(--fg2)}   /* label above its statement */
@@ -448,10 +470,10 @@ body[data-page="home"] main{padding-top:0}
   .legal-text .stand{grid-column:1}
 }
 
-/* ---------- wide-margin pages on desktop: vessel, stories, digital, one-flower, second blossom (app), about, services ----------
+/* ---------- wide-margin pages on desktop: vessel, stories, digital, one-flower, second blossom (app), about, services, journal ----------
    At 1440px: 240px margin each side, 24px gaps → photos 304 × 425, statements 26px. */
 @media (min-width:900px){
-  body:is([data-page="vessel"],[data-page="stories"],[data-page="digital"],[data-page="one-flower"],[data-page="app"],[data-page="about"],[data-page="services"]) main{
+  body:is([data-page="vessel"],[data-page="stories"],[data-page="digital"],[data-page="one-flower"],[data-page="app"],[data-page="about"],[data-page="services"],[data-page="journal"]) main{
     --m:calc(240/1440*100vw); --gap:24px;
     --ind:calc(var(--col) + var(--gap));
     --fs-statement:26px; --lh-statement:32px;

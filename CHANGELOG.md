@@ -2,6 +2,14 @@
 
 What changed on universalgood.de, newest first.
 
+## 29 December 2026
+
+### Journal, English and German
+- New page Journal with the articles from Substack, three per row on desktop and one below the other on phone. Each has its picture, date, title and subtitle, and opens on Substack.
+- An orange button to subscribe on Substack.
+- Journal is in the menu, right under Work.
+- Datenschutz now names Substack among the linked sites.
+
 ## 26 December 2026
 
 ### Reading and spacing, English and German

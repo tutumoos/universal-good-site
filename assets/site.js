@@ -16,7 +16,7 @@ const LANG = `<span class="lang">${DE ? `<span aria-current="true">DE</span> / <
 const T = DE ? {
   allWork:'Alle Arbeiten', vessel:'Nie dasselbe Gefäß', stories:'Geschichten in Blumen', digital:'Digitales Ikebana', one:'Eine Blume, eine Welt',
   skip:'Zum Inhalt springen', open:'Menü öffnen', shut:'Menü schließen', menu:'Menü',
-  work:'Arbeiten', service:'Service', about:'Über mich', book:'Besuch buchen', contact:'Kontakt',
+  work:'Arbeiten', service:'Service', about:'Über mich', journal:'Journal', book:'Besuch buchen', contact:'Kontakt',
   close:'Schließen', mail:'Deine E-Mail', mailEx:'du@laden.de', msg:'Nachricht', or:'oder schreib an', send:'Nachricht senden', sending:'Wird gesendet …',
   thanks:'Danke dir.', needMail:'Bitte gib eine E-Mail-Adresse an, unter der ich dir antworten kann.', needMsg:'Bitte schreib eine kurze Nachricht.',
   sent:'Deine Nachricht ist angekommen. Ich melde mich so bald wie möglich.', fail:`Das hat leider nicht geklappt. Bitte schreib an hallo@universalgood.de.`,
@@ -28,7 +28,7 @@ const T = DE ? {
 } : {
   allWork:'All work', vessel:'A Study in Possibilities', stories:'Botanical storytelling', digital:'Digital Ikebana', one:'One flower, one world',
   skip:'Skip to content', open:'Open menu', shut:'Close menu', menu:'Menu',
-  work:'Work', service:'Service', about:'About', book:'Book a visit', contact:'Contact',
+  work:'Work', service:'Service', about:'About', journal:'Journal', book:'Book a visit', contact:'Contact',
   close:'Close', mail:'Your email', mailEx:'you@shop.de', msg:'Message', or:'or write to', send:'Send message', sending:'Sending…',
   thanks:'Thank you.', needMail:'Please add an email address I can reply to.', needMsg:'Please write a short message.',
   sent:'Your message is sent. I’ll reply as soon as I can.', fail:`Sorry, that didn’t go through. Please write to hallo@universalgood.de.`,
@@ -63,6 +63,7 @@ if (body.dataset.title !== undefined) {
     <nav>
       <a class="big" href="${NAV}work.html"${cur('work')}>${T.work}</a>
       <div class="wsec">${WORK.map(([c,ps])=>`<div class="wrow"><span class="cat">${c}</span><div>${ps.map(([h,n,p])=>`<a href="${NAV}${h}"${cur(p)}>${n}</a>`).join('')}</div></div>`).join('')}</div>
+      <a class="big" href="${NAV}journal.html"${cur('journal')}>${T.journal}</a>
       <a class="big" href="${NAV}services.html"${cur('services')}>${T.service}</a>
       <a class="big" href="${NAV}about.html"${cur('about')}>${T.about}</a>
       <a class="big" href="${NAV}book.html"${cur('book')}>${T.book}</a>
