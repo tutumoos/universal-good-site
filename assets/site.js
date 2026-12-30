@@ -49,6 +49,7 @@ const MAIL = 'hallo@universalgood.de';
 const FORM_KEY = 'cd9f4167-04b8-40bc-9116-8faf61831a75';
 const SOCIAL = [['Instagram','https://www.instagram.com/universalgood.ikebana'],['TikTok','https://www.tiktok.com/@universalgoodikebana'],['YouTube','https://www.youtube.com/@universalgood.ikebana']];
 const cur = p => p === page ? ' aria-current="page"' : '';
+const inWork = page === 'work' || WORK.some(([,ps]) => ps.some(([,,p]) => p === page));   // underlines Work in the menu
 const ext = ([n,u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`;
 
 /* ---------- header, menu, footer, cards ---------- */
@@ -61,12 +62,12 @@ if (body.dataset.title !== undefined) {
   <div class="scrim" data-menu-close></div>
   <aside class="drawer" id="drawer" aria-label="${T.menu}" tabindex="-1" inert>
     <nav>
-      <a class="big" href="${NAV}work.html"${cur('work')}>${T.work}</a>
-      <div class="wsec">${WORK.map(([c,ps])=>`<div class="wrow"><span class="cat">${c}</span><div>${ps.map(([h,n,p])=>`<a href="${NAV}${h}"${cur(p)}>${n}</a>`).join('')}</div></div>`).join('')}</div>
+      <button class="big wtog" type="button" aria-expanded="false" aria-controls="wsec"><span${inWork ? ' class="on"' : ''}>${T.work}</span><i aria-hidden="true"></i></button>
+      <div class="wsec" id="wsec"><div><div class="wrow"><a href="${NAV}work.html"${cur('work')}>${T.allWork}</a></div>${WORK.map(([c,ps])=>`<div class="wrow"><span class="cat">${c}</span><div>${ps.map(([h,n,p])=>`<a href="${NAV}${h}"${cur(p)}>${n}</a>`).join('')}</div></div>`).join('')}</div></div>
       <a class="big" href="${NAV}journal.html"${cur('journal')}>${T.journal}</a>
-      <a class="big" href="${NAV}services.html"${cur('services')}>${T.service}</a>
-      <a class="big" href="${NAV}about.html"${cur('about')}>${T.about}</a>
+      <a class="big part" href="${NAV}services.html"${cur('services')}>${T.service}</a>
       <a class="big" href="${NAV}book.html"${cur('book')}>${T.book}</a>
+      <a class="big" href="${NAV}about.html"${cur('about')}>${T.about}</a>
       <button class="big" type="button" data-contact>${T.contact}</button>
     </nav>
     <div class="foot">
@@ -78,7 +79,7 @@ if (body.dataset.title !== undefined) {
 if (body.dataset.footer !== 'none' && body.dataset.title !== undefined) {
   document.querySelector('main').insertAdjacentHTML('beforeend', `
   <footer class="site">
-    <span class="copy">©2026 Universal Good</span>
+    <span class="copy">©2027 Universal Good</span>
     <span class="social">${SOCIAL.map(ext).join('')}</span>
     <span class="legal"><a href="${legal('impressum.html')}">Impressum</a><a href="${legal('datenschutz.html')}">Datenschutz</a></span>
     <a class="mail" href="mailto:${MAIL}" data-contact aria-haspopup="dialog">${MAIL}</a>
@@ -144,6 +145,10 @@ function setMenu(open){
   if (open) drawer.focus({preventScroll:true});
 }
 btn?.addEventListener('click', () => setMenu(!body.classList.contains('menu-open')));
+document.querySelector('.wtog')?.addEventListener('click', e => {   // Work: opens and closes its list
+  const t = e.currentTarget;
+  t.setAttribute('aria-expanded', t.getAttribute('aria-expanded') !== 'true');
+});
 document.querySelector('[data-menu-close]')?.addEventListener('click', () => setMenu(false));
 
 /* ---------- Work: the big name at the top; the header shows it small once it has scrolled away ---------- */

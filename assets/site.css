@@ -133,15 +133,23 @@ main{padding-top:var(--hdr)}
 .drawer .brand{display:none}
 .drawer:focus{outline:none}
 .drawer .big{display:flex;justify-content:space-between;align-items:center;width:100%;font:400 32px/32px var(--font-display);margin-bottom:8px;text-align:left}
-/* Work: a small table, category on the left (216px, as the footer), its pages on the right */
-.drawer .wsec{margin:2px 0 10px;font:400 var(--fs-body)/var(--lh-body) var(--font-display)}
+.drawer .big.part{margin-top:clamp(24px,100vh - 620px,80px)}   /* second block: Service, About, Book a visit, Contact. Less space in short windows */
+/* Work: a click opens a small table, category on the left (216px, as the footer), its pages on the right */
+.wtog i{position:relative;width:16px;height:16px;flex:none}
+.wtog i::before,.wtog i::after{content:"";position:absolute;left:0;top:7.25px;width:16px;height:1.5px;border-radius:1px;background:currentColor;transition:transform var(--dur-ui) var(--ease)}
+.wtog i::after{transform:rotate(90deg)}
+.wtog[aria-expanded="true"] i::after{transform:none}
+.drawer .wsec{display:grid;grid-template-rows:0fr;visibility:hidden;font:400 var(--fs-body)/var(--lh-body) var(--font-display);transition:grid-template-rows var(--dur-ui) var(--ease),visibility 0s linear var(--dur-ui)}
+.drawer .wsec>div{min-height:0;overflow:hidden}
+.wtog[aria-expanded="true"]+.wsec{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows var(--dur-ui) var(--ease),visibility 0s}
+.drawer .wrow:first-child{padding-top:4px}
 .drawer .wrow{display:grid;grid-template-columns:216px 1fr;margin-bottom:20px}
 .drawer .wrow .cat{color:var(--fg2)}
 .drawer .wrow a{display:block;margin-bottom:5px}
 .drawer .wrow a:last-child{margin-bottom:0}
-.drawer .foot{display:grid;grid-template-columns:216px 1fr;font-size:var(--fs-label);line-height:16px;color:var(--fg2)}
+.drawer .foot{padding-top:28px;display:grid;grid-template-columns:216px 1fr;font-size:var(--fs-label);line-height:16px;color:var(--fg2)}
 .drawer .foot a{display:block}
-.drawer [aria-current="page"]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.drawer [aria-current="page"],.wtog .on{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 
 /* ---------- small type parts ---------- */
 .tag{display:inline-block;line-height:var(--lh-body);font-size:var(--fs-body);color:var(--fg)}
@@ -223,7 +231,7 @@ footer.site .mail{position:absolute;right:var(--m);bottom:0}
   .menu-open .hdr .title::before{content:"Universal Good";}
   .menu-open .hdr .title span{display:none}
   .drawer .big{font-size:26px;line-height:30px;margin-bottom:6px}
-  .drawer .wsec{margin:0 0 8px}
+  .drawer .big.part{margin-top:clamp(28px,8vh,64px)}
   .drawer .wrow{grid-template-columns:150px 1fr;margin-bottom:22px}
   .drawer .wrow a{margin-bottom:9px}
   .drawer .foot{grid-template-columns:150px 1fr}
@@ -308,22 +316,25 @@ body[data-page="home"] main{padding-top:0}
 .jr-open{padding:0 var(--m);margin-top:52px}
 .jr-note{margin:16px 0 0;color:var(--fg2);line-height:var(--lh-body)}
 .jr-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:88px var(--gap);padding:0 var(--m);margin-top:88px}
-.jr{display:block}
+.jr{display:flex;flex-direction:column}
 .jr img{width:100%;height:auto;background:var(--placeholder)}
-.jr time{color:var(--fg2)}
-.jr h2{margin:12px 0 0;font:400 var(--fs-statement)/var(--lh-statement) var(--font-display);letter-spacing:-.005em;text-wrap:balance}
-.jr-txt{margin-top:20px;line-height:var(--lh-body)}
-.jr p{margin:12px 0 0}
-.jr-more{display:inline-block;margin-top:4px;color:var(--fg2)}
+.jr time{display:block;font-size:13px;line-height:20px;color:var(--fg2)}
+.jr-txt{flex:1;display:flex;flex-direction:column;align-items:flex-start;margin-top:20px;line-height:var(--lh-body)}
+.jr p{margin:8px 0 0;text-wrap:balance}
+.jr-more{margin-top:auto;padding-top:6px;   /* at the bottom, so the links in a row share one line */
+  font-size:13px;line-height:20px;color:var(--fg2)}
 .jr:hover .jr-more{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.jr-sub{padding:0 var(--m);margin-top:120px}
-.jr-sub .btn{background:#ff6719;color:#fff;border-radius:8px}   /* Substack's own orange button */
+.jr-sub{padding:0 var(--m);margin-top:120px;text-align:center}
+.jr-sub .btn{background:#ff6719;color:var(--btn-fg);border-radius:8px}   /* Substack's orange, with dark text so it reads well */
 @media (hover:hover){.jr-sub .btn:not([disabled]):hover{background:#e8550a}}
 @media (max-width:899px){
   .jr-open{margin-top:var(--top-m)}
   .jr-list{grid-template-columns:minmax(0,1fr);row-gap:var(--section-m);margin-top:var(--section-m)}
   .jr-txt{margin-top:16px}
   .jr-sub{margin-top:var(--section-m)}
+}
+@media (min-width:1800px){
+  .jr time,.jr-more{font-size:15px;line-height:22px}
 }
 
 /* ---------- about ---------- */

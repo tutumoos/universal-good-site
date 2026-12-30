@@ -14,7 +14,8 @@ const T = DE ? {
   choose:'Choose a day', length:'About 45 minutes.', sending:'Sending…',
   sent:'Your booking request is sent. I’ll confirm the day and time by email.', fail:`Sorry, the booking didn’t go through. Please write to ${UG.MAIL}.`
 };
-const dayText = d => `${DAYS[d.getDay()]}, ${d.getDate()}${DE ? '.' : ''} ${MONTHS[d.getMonth()]}`;
+const dayText = d => `${DAYS[d.getDay()]}, ${d.getDate()}${DE ? '.' : ''} ${MONTHS[d.getMonth()]}`;   // read aloud by screen readers
+const dmy = d => [String(d.getDate()).padStart(2, '0'), String(d.getMonth() + 1).padStart(2, '0'), d.getFullYear()].join('.');   // DD.MM.YYYY
 const today = new Date(); today.setHours(0,0,0,0);
 let view = new Date(today.getFullYear(), today.getMonth(), 1);
 let day = null, time = null;
@@ -43,7 +44,7 @@ function renderCal(){
   grid.innerHTML = h;
 }
 function renderTimes(){
-  dateEl.textContent = day ? dayText(day) : T.choose;
+  dateEl.textContent = day ? `${DAYS[day.getDay()]}, ${dmy(day)}` : T.choose;
   slots.innerHTML = day ? TIMES.map(t => `<button type="button" class="slot" aria-pressed="${t === time}">${t}</button>`).join('') : '';
   update();
 }
@@ -69,7 +70,7 @@ prev.addEventListener('click', () => { view.setMonth(view.getMonth() - 1); rende
 next.addEventListener('click', () => { view.setMonth(view.getMonth() + 1); renderCal(); });
 go.addEventListener('click', async () => {
   if (go.disabled) return;
-  const enDay = `${EN_DAYS[day.getDay()]}, ${day.getDate()} ${EN_MONTHS[day.getMonth()]}`;   // the email to the studio is always in English
+  const enDay = `${EN_DAYS[day.getDay()]}, ${dmy(day)}`;   // the email to the studio is always in English
   const when = `${enDay}, ${time}`;
   go.disabled = true; note.textContent = T.sending;
   try {

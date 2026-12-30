@@ -2,6 +2,23 @@
 
 What changed on universalgood.de, newest first.
 
+## 30 December 2026
+
+### Menu, English and German
+- Two blocks with space between them. Work and Journal on top, then Service, Book a visit, About and Contact.
+- The list under Work is folded away and opens with a click. "All work" is its first line and leads to the Work page.
+
+### Journal, English and German
+- The orange button says only "Subscribe" (German "Abonnieren"), has dark text and sits in the middle of the page.
+- The titles under the pictures are gone, because the pictures already show them.
+- Dates and "Read on Substack" are smaller, and the links in a row stand on one line.
+
+### Book a visit, English and German
+- Dates are written as DD.MM.YYYY, also in the booking emails, which now include the year.
+
+### All pages
+- The footer says 2027.
+
 ## 29 December 2026
 
 ### Journal, English and German
