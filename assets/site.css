@@ -525,16 +525,21 @@ body[data-page="home"] main{padding-top:0}
 .sb-flower{position:fixed;top:16px;left:128px;width:24px;height:24px;z-index:calc(var(--z-header) + 1);animation:sb-turn 60s linear infinite;transition:opacity var(--dur-base) ease}
 .menu-open .sb-flower{opacity:0}
 @keyframes sb-turn{to{transform:rotate(360deg)}}
-.sb-open{--film:min(33vw,540px,(100svh - 90px)*.729);display:grid;grid-template-columns:minmax(0,var(--open)) minmax(var(--film),1fr);grid-template-rows:auto 1fr;column-gap:var(--gap);padding:30px var(--gap) 0 var(--m)}   /* text and Overview on the left, the painting film beside them */
+.sb-open{--film:min(33vw,540px,(100svh - 90px)*.729);display:grid;grid-template-columns:minmax(0,var(--open)) minmax(var(--film),1fr);grid-template-rows:auto 1fr;column-gap:var(--gap);padding:30px var(--gap) 0 var(--m)}   /* text and Overview on the left, four arrangements beside them */
 .sb-intro-text{position:relative;z-index:1}
 @media (min-width:1400px){.sb-open .sb-hero{white-space:nowrap}}   /* the headline stays on one line */
 .sb-over{margin-top:88px}
 .sb-over h2{margin-bottom:8px;font:400 var(--fs-body)/var(--lh-body) var(--font-body);color:var(--fg2)}
 .sb-over p{margin:0;max-width:var(--read);line-height:var(--lh-body)}
-.sb-film{grid-column:2;grid-row:1/3;justify-self:center;margin:-40px 0 -24px;display:block;width:var(--film);height:auto;aspect-ratio:1000/1372;
+.sb-xmas{grid-column:2;grid-row:1/3;justify-self:center;align-self:start;width:var(--film);margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}   /* the pictures have the page colour behind the flowers, so no frame shows */
+.sb-xmas img{display:block;width:100%;height:auto}
+.sb-xmas figcaption{grid-column:1/-1;font-size:13px;line-height:20px;color:var(--fg2);text-align:center}
+.sb-end{padding:64px var(--m) 0}
+.sb-film{margin:0 auto;display:block;width:min(100%,540px);height:auto;aspect-ratio:1000/1372;
   -webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(transparent,#000 6%,#000 96%,transparent);-webkit-mask-composite:source-in;
   mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent) intersect,linear-gradient(transparent,#000 6%,#000 96%,transparent)}   /* soft edges, so the ink has no frame */
 .sb .sb-hero{margin-top:16px;font:400 var(--fs-statement)/var(--lh-statement) var(--font-display);letter-spacing:-.005em}
+.sb .sb-sub{margin-top:12px;line-height:var(--lh-body)}
 .sb-beta{margin-top:32px}
 .sb-note{margin:16px 0 0;color:var(--fg2);line-height:var(--lh-body)}
 .sb-intro{margin:48px 0 0 var(--c2);max-width:614px;color:var(--fg2);line-height:var(--lh-body)}
@@ -569,7 +574,9 @@ body[data-page="home"] main{padding-top:0}
   .sb{--c2:0px}
   .sb-flower{position:static;display:block;width:96px;height:96px;margin:var(--top-m) 0 0 var(--m)}
   .sb-open{display:block;padding:var(--stack-m) var(--m) 0}
-  .sb-film{width:100%;margin:var(--stack-m) 0 0}
+  .sb-xmas{width:100%;gap:24px 13px;margin:var(--section-m) 0}
+  .sb-end{padding-top:var(--stack-m)}
+  .sb-film{width:100%}
   .sb-over{margin-top:var(--stack-m)}
   .sb-intro,.sb-beta{margin-top:24px}
   .sb-wide{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}

@@ -2,6 +2,13 @@
 
 What changed on universalgood.de, newest first.
 
+## 31 December 2026
+
+### Second Blossom, English and German
+- New title "A digital floral journal." with a subtitle about catching an idea and sketching it.
+- Overview and The inspiration are rewritten around the floral journal and paying attention.
+- Four arrangements made in the app during Christmas 2026 stand at the top. The ink blossom film moved down, under "What comes next".
+
 ## 30 December 2026
 
 ### Menu, English and German
